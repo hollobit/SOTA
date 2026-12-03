@@ -1,5 +1,9 @@
 # LLM Benchmark SOTA Dashboard — Work History
 
+## 2026-12-04 (Session 327): CellGemma, Amazon Ergo, Mi:dm K 3.0 Pro, Solar Mini 4.5
+
+Read 17 user-supplied links (the CellGemma report PDF, the Amazon Ergo launch post and HF card, AA, OpenRouter, Vals, KT Token Factory, Apple docs). Added 25 models, 171 benchmarks and 1,904 scores, never overwriting stored values. CellGemma's 32-setting perturbation benchmark is stored with author-retrained baselines on separate ids. Only Amazon's own runs from the Ergo table are kept; cells Amazon copied from other leaderboards are left out. AA's Intelligence Index moved to v5.0.2 and the Vals Index was re-scored, so both got new ids.
+
 ## 2026-11-19 (Session 326b): Gap sweep round 2
 
 Classified the 89 registered boards that had no linked scores and ingested the live ones (latest LMArena text/vision/search/document snapshots, AutoBaxBench, the official RoboCasa365 board on new `_2611` ids), finished the leftover safety/robotics boards, and added 142 more dataset-metadata entries. 17 models, 4 benchmarks and 170 scores, no existing value changed. Details are in Plans.md.

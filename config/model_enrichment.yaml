@@ -4627,3 +4627,44 @@ models:
     pricing:
       input: 4.0
       output: 20.0
+  google/cellgemma-e4b:
+    _sources:
+    - https://huggingface.co/google/cellgemma-e4b
+    - https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+    lineage:
+      base_model_id: google/gemma-4-e4b-it
+      training_method: continued pre-training on 564M single cells (500B tokens) + fine-tuning on 10 perturbation datasets; ~20K gene tokens added
+    links:
+      model_card: https://huggingface.co/google/cellgemma-e4b
+      paper: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  amazon/ergo-1.0:
+    architecture:
+      type: moe
+    _sources:
+    - https://huggingface.co/Amazon-FMR/Ergo
+    - https://www.aboutamazon.com/amazon-ergo
+    lineage:
+      base_model_id: amazon/ergo-1.0-base
+      training_method: post-trained (always-on reasoning) from the Ergo base model
+    links:
+      homepage: https://www.aboutamazon.com/amazon-ergo
+      model_card: https://huggingface.co/Amazon-FMR/Ergo
+    pricing:
+      input: 1.0
+      output: 3.0
+  upstage/solar-mini-4.5:
+    architecture:
+      type: moe
+    _sources:
+    - https://openrouter.ai/ko/upstage/solar-mini-4-5
+    pricing:
+      input: 0.1
+      output: 0.4
+  kt/midm-k3.0-pro-preview:
+    architecture:
+      type: moe
+    _sources:
+    - https://tokenfactory.kt.com/models/kt/midm-k-3.0-pro
+    pricing:
+      input: 0.2
+      output: 0.8

@@ -298,7 +298,10 @@ var FrontierCompare = {
         composite_aaii: [
             'aa_intelligence_index_v4_1', 'aa_intelligence_index',
             // 2026-09-23 S282 — AAII v4.3 (Sol 47.5 / Luna 37.3 / Astra 52.7 / Grok 4.7 46.5) + GDPval-AA v2.1 re-based Elo / normalized win rate
-            'aa_intelligence_index_v4_3', 'aa_intelligence_index_v5_0', 'vals_science_index', 'code_migration_v1_1_vals', 'aa_omniscience_v1_1_index', 'hle_diamond_aa', 'critpt_v2_hard_aa', 'vals_index_v2_2', 'gdpval_aa_v2_1_elo', 'gdpval_aa_v2_1',
+            'aa_intelligence_index_v4_3', 'aa_intelligence_index_v5_0',
+            // 2026-12-04 S327 — AA Index v5.0.2 (TB 4.1 replaces TB 4.0) + capability indices + Vals Index board of 2026-12-02
+            'aa_intelligence_index_v5_0_2', 'aa_capability_index_finance_accounting_v5_0_2', 'aa_capability_index_strategy_ops_v5_0_2', 'aa_capability_index_legal_v5_0_2', 'aa_capability_index_healthcare_medical_v5_0_2', 'aa_capability_index_engineering_v5_0_2', 'aa_capability_index_economics_v5_0_2', 'terminal_bench_4_1_aa', 'vals_index_v2_2_2612',
+            'vals_science_index', 'code_migration_v1_1_vals', 'aa_omniscience_v1_1_index', 'hle_diamond_aa', 'critpt_v2_hard_aa', 'vals_index_v2_2', 'gdpval_aa_v2_1_elo', 'gdpval_aa_v2_1',
             // 2026-09-24 S285 — LiveBench 2026-06-25 release, HLE official (CAISI), Epoch ECI component runs
             'livebench_2026_06_25', 'hle_caisi_official', 'gpqa_diamond_epoch', 'hle_epoch', 'frontiermath_tier4_v2',
             // 2026-11-11 S318 — leaderboard gap sweep: LiveBench 2026-11-06, CAIS HLE-Diamond, AA CritPt v2, Epoch GPQA v2 rescale, ALE v1.1 pass rate, DeepSWE v1.1 official board
@@ -412,6 +415,9 @@ var FrontierCompare = {
         'deepseek/deepseek-v4.1-flash',  // 2026-09-10 S278 — 552B CED MoE 8B/16B active; TB2.1 90.6, DeepSWE 74.2, CyberGym 88.1, Codeforces 3471
         'deepseek/deepseek-v4.1-flash-1017',  // 2026-10-17 S310 — V4.1-Flash minor update (deepseek-flash); TB4.0 42.3, DeepSWE 77.0, ProgramBench 29.1, HLE 42.6
         'minimax/m3.1-flash',  // 2026-10-19 S311 — MiniMax M3.1 Flash ($0.15/$0.60); AA II 42.4, DeepSWE 73.7, CyberGym 82.2, OSWorld 2.0 61.7, ALE 29.6
+        'amazon/ergo-1.0',  // 2026-12-01 S327 — Amazon Ergo 1.1T-A55B open weights; AA II v5.0.2 38.0, DeepSWE 74.2, TB4.0 46.2, FrontierSWE v2 31.5
+        'stepfun/step-5',  // 2026-11-30 S327 — Step 5 (600B-A27B); AA II v5.0.2
+        'baidu/ernie-5.5-flash-preview',  // 2026-11-23 S327 — ERNIE 5.5 Flash Preview (280B-A14B open weights); AA II v5.0.2
         'moonshot/kimi-k3.1-pro',  // 2026-10-23 S314 — Kimi K3.1 Pro (post-trained K3, $2/$10); AA II 55.1 (#4), TB4.0 65.7, SWE-Marathon 51.7, DeepSWE 75.5, BrowseComp 92.1
         'deepseek/deepseek-v4-pro',
         'deepseek/deepseek-v4-flash',
@@ -482,6 +488,8 @@ var FrontierCompare = {
         'upstage/solar-open2-250b',
         'upstage/solar-open-100b',
         'upstage/solar-pro-4',  // 2026-08-10 S241 — Korea flagship; AAII 42 (+27 vs Pro 3); Timeline frontier version-up currency
+        'upstage/solar-mini-4.5', // 2026-11-24 S327 — 34B-A3B, 524K ctx, $0.10/$0.40
+        'kt/midm-k3.0-pro-preview', // 2026-10-30 S327 — Mi:dm K 3.0 Pro (Preview) 120B-A12B hybrid Mamba/MoE; AA II v5.0.2 10.6
         'upstage/solar-mini-4', // 2026-09-22 S299 — 35B-A3B; AAII v4.3.2 24.05 (top 3B-active model on AA)
         'upstage/solar-pro-3',
         'google/gemma-4-31b',

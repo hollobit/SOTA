@@ -19,11 +19,11 @@ var Sovereign = {
                 'lg/exaone-4.0-32b', 'lg/exaone-4.0.1-32b', 'lg/exaone-4.0-1.2b',
                 'lg/exaone-deep-32b', 'lg/exaone-deep-7.8b', 'lg/exaone-deep-2.4b',
                 'lg/exaone-3.5-32b', 'lg/exaone-3.5-7.8b', 'lg/exaone-3.5-2.4b',
-                'upstage/solar-pro-4', 'upstage/solar-mini-4', 'upstage/solar-open2-250b', 'upstage/solar-pro-3', 'upstage/solar-open-100b',
+                'upstage/solar-pro-4', 'upstage/solar-mini-4.5', 'upstage/solar-mini-4', 'upstage/solar-open2-250b', 'upstage/solar-pro-3', 'upstage/solar-open-100b',
                 'upstage/solar-pro-2', 'upstage/solar-pro-2-preview',
                 'upstage/solar-pro', 'upstage/solar-mini', 'upstage/solar-docvision',
                 'skt/ax-k1', 'skt/ax-4.0', 'skt/ax-4.0-light', 'skt/ax-4.0-vl-light',
-                'kt/midm-k2.5-pro', 'kt/midm-2.0-base', 'kt/midm-2.0-mini',
+                'kt/midm-k3.0-pro-preview', 'kt/midm-k2.5-pro', 'kt/midm-2.0-base', 'kt/midm-2.0-mini',
                 'naver/hyperclova-x-think-32b', 'naver/hyperclova-x-think-14b',
                 'naver/hyperclova-x-seed-omni-8b', 'naver/hyperclova-x-seed-vision-3b',
                 'naver/hyperclova-x',
@@ -140,6 +140,7 @@ var Sovereign = {
                 'deepseek/deepseek-v4.1-flash', 'deepseek/deepseek-v4.1-flash-base',  // 2026-09-10 S278 — 552B CED MoE, TB2.1 90.6
                 'deepseek/deepseek-v4.1-flash-1017',  // 2026-10-17 S310 — minor update, TB4.0 42.3
                 'minimax/m3.1-flash',  // 2026-10-19 S311 — M3.1 Flash, AA II 42.4 (vs M3 29.2)
+                'stepfun/step-5', 'baidu/ernie-5.5-flash-preview', 'tencent/hy4-flash', 'inclusionai/ling-3.2-air', 'openbmb/minicpm5-15b-a2.5b',  // 2026-11/12 S327 — AA II v5.0.2 entries
                 'moonshot/kimi-k3.1-pro',  // 2026-10-23 S314 — K3.1 Pro, AA II 55.1 (vs K3 43.6); weights by Nov 4
                 'deepseek/deepseek-v3.2', 'deepseek/deepseek-v3.2-speciale',
                 'deepseek/deepseek-v3.1-terminus', 'deepseek/deepseek-v3',
@@ -610,13 +611,13 @@ var Sovereign = {
         'lg/exaone-deep-32b': '2025-03', 'lg/exaone-deep-7.8b': '2025-03', 'lg/exaone-deep-2.4b': '2025-03',
         'lg/exaone-3.5-32b': '2024-12', 'lg/exaone-3.5-7.8b': '2024-12', 'lg/exaone-3.5-2.4b': '2024-12',
         // Korea — Upstage
-        'upstage/solar-pro-4': '2026-08', 'upstage/solar-mini-4': '2026-09', 'upstage/solar-open2-250b': '2026-07', 'upstage/solar-pro-3': '2026-03', 'upstage/solar-open-100b': '2025-10',
+        'upstage/solar-pro-4': '2026-08', 'upstage/solar-mini-4.5': '2026-11', 'upstage/solar-mini-4': '2026-09', 'upstage/solar-open2-250b': '2026-07', 'upstage/solar-pro-3': '2026-03', 'upstage/solar-open-100b': '2025-10',
         'upstage/solar-pro-2': '2025-08', 'upstage/solar-pro-2-preview': '2025-06',
         'upstage/solar-pro': '2024-09', 'upstage/solar-mini': '2024-04', 'upstage/solar-docvision': '2025',
         // Korea — SKT
         'skt/ax-k1': '2026-01', 'skt/ax-4.0': '2025-07', 'skt/ax-4.0-light': '2025-07', 'skt/ax-4.0-vl-light': '2025-09',
         // Korea — KT
-        'kt/midm-k2.5-pro': '2025-10', 'kt/midm-2.0-base': '2025-07', 'kt/midm-2.0-mini': '2025-07',
+        'kt/midm-k3.0-pro-preview': '2026-10', 'kt/midm-k2.5-pro': '2025-10', 'kt/midm-2.0-base': '2025-07', 'kt/midm-2.0-mini': '2025-07',
         // Korea — Naver
         'naver/hyperclova-x-think-32b': '2025-12', 'naver/hyperclova-x-think-14b': '2025-06',
         'naver/hyperclova-x-seed-omni-8b': '2025-07', 'naver/hyperclova-x-seed-vision-3b': '2025-04',
@@ -1146,8 +1147,8 @@ var Sovereign = {
         'bytedance/seed-1.5-pro': 200, 'bytedance/seed-1.5-lite': 12,
         // Korean — variants without B in name
         'kakao/kanana-flag-32.5b': 32.5,
-        'kt/midm-k2.5-pro': 50, 'kt/midm-1.0': 11,
-        'upstage/solar-open2-250b': 250, 'upstage/solar-open-100b': 102, 'upstage/solar-mini-4': 35,
+        'kt/midm-k3.0-pro-preview': 120, 'kt/midm-k2.5-pro': 50, 'kt/midm-1.0': 11,
+        'upstage/solar-open2-250b': 250, 'upstage/solar-open-100b': 102, 'upstage/solar-mini-4': 35, 'upstage/solar-mini-4.5': 34,
         'alibaba/qwen3.8-max-preview': 2400, 'inclusionai/ling-3.0-flash': 124, 'poolside/laguna-s-2.1': 118,
         'naver/hyperclova-x': 100, 'naver/hyperclova-x-hcx-003': 80,
         'naver/hyperclova-x-dash': 8,

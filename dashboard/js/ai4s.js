@@ -101,7 +101,7 @@ var AI4S = {
                 || id.indexOf('microsoft/aurora-open') === 0;
         }},
         { key: 'bio-genomics', icon: '🧬', label: 'Bio / Genomics', match: function(id) {
-            return /(evo-1|evo-2|rfdiffusion|rosettafold|saprot|protgpt|genslms|scgpt|nucleotide-transformer|hyenadna|caduceus|alphamissense|alphagenome|chai-2|rnapro|esmc-|esmfold|esm2-|esm-2|esm-c|boltz-|protenix)/i.test(id)
+            return /(evo-1|evo-2|rfdiffusion|rosettafold|saprot|protgpt|genslms|scgpt|cellgemma|nucleotide-transformer|hyenadna|caduceus|alphamissense|alphagenome|chai-2|rnapro|esmc-|esmfold|esm2-|esm-2|esm-c|boltz-|protenix)/i.test(id)
                 || id.indexOf('nvidia-clara/rnapro') === 0
                 || id.indexOf('evolutionaryscale/') === 0
                 || id.indexOf('biohub/') === 0       // 2026-05 S146 — Biohub release of EvolutionaryScale team

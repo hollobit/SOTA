@@ -207,6 +207,8 @@ var CyberCoding = {
                 // 2026-09-23 S282
                 // 2026-11-19 S325/S325b
                 'cursorbench_4_1', 'swe_sweep_provider_harness', 'swe_sweep_mini_swe_harness', 'aa_coding_agents_index_2611',
+                // 2026-12-04 S327 — Amazon Ergo launch table (Amazon runs), Vibe Code Bench v1.1.1, AA TB 4.1
+                'fmr_bench_ai_swe', 'fmr_bench_ultra_long_horizon', 'fmr_bench_code_quality', 'deepswe_amazon_ergo_launch', 'terminal_bench_4_0_amazon_ergo_launch', 'programbench_almost_amazon_ergo_launch', 'vibe_code_bench_v1_1_1_vals', 'terminal_bench_4_1_aa',
                 'terminal_bench_4_0', 'frontiercode_2_0_aa', 'frontiercode_2_0', 'swe_sweep', 'terminal_bench_4', 'terminal_bench_4_0_aa', 'cursorbench_4_0', 'frontierswe_v2', 'frontierswe_v2_worst5', 'frontierswe_v2_best5', 'terminal_bench_4_1_cheating_adjusted', 'last_secure_code_bench_func_sec_pass_rate', 'last_secure_code_bench_all_granularity_secure_rate', 'aiiq_domain_cybersecurity_iq', 'aiiq_domain_software_engineering_iq', 'secureswe_openai', 'patchbench_openai', 'sandbox_bench_v2', 'deepbinary_total_estimated_bounty_usd', 'irregular_cyscenariobench_success_v2026_11', 'irregular_frontiercyber_solved_of_217', 'design_arena_models_website_elo', 'design_arena_models_uicomponent_elo', 'frontierswe_v2_implementation', 'frontierswe_v2_performance', 'frontierswe_v2_research', 'deepswe_v1_1_pass_at_1', 'livebench_v2_2026_11_06_coding', 'autobaxbench_easy', 'autobaxbench_medium', 'autobaxbench_hard', 'mimo_code_bench', 'mimo_visual_coding',
                 // 2026-09-23 S282b
                 'swe_atlas_qna_aa_codex', 'terminal_bench_4_0_aa_codex', 'deepswe_1_1_aa_codex', 'swe_bench_verified_codex_harness', 'swe_bench_verified_claude_code', 'swe_bench_verified_mini_swe_agent_harness', 'swe_bench_pro_codex_harness', 'swe_bench_pro_claude_code', 'swe_bench_pro_mini_swe_agent_harness', 'mimo_code_bench_mini_codex_harness', 'mimo_code_bench_mini_claude_code', 'mimo_code_bench_mini_mini_swe_agent_harness',
@@ -794,6 +796,7 @@ var CyberCoding = {
         'deepseek/deepseek-v4.1-flash',  // 2026-09-10 S278 — 552B CED MoE 8B/16B active; TB2.1 90.6, DeepSWE 74.2, CyberGym 88.1, Codeforces 3471
         'deepseek/deepseek-v4.1-flash-1017',  // 2026-10-17 S310 — V4.1-Flash minor update (deepseek-flash); TB4.0 42.3, DeepSWE 77.0, ProgramBench 29.1, HLE 42.6
         'minimax/m3.1-flash',  // 2026-10-19 S311 — MiniMax M3.1 Flash ($0.15/$0.60); AA II 42.4, DeepSWE 73.7, CyberGym 82.2, OSWorld 2.0 61.7, ALE 29.6
+        'amazon/ergo-1.0',  // 2026-12-01 S327 — Amazon Ergo (1.1T-A55B open weights): DeepSWE 74.2, TB4.0 46.2, FrontierSWE v2 31.5, FMR-Bench AI SWE 65.4
         'moonshot/kimi-k3.1-pro',  // 2026-10-23 S314 — Kimi K3.1 Pro (post-trained K3, $2/$10); AA II 55.1 (#4), TB4.0 65.7, SWE-Marathon 51.7, DeepSWE 75.5, BrowseComp 92.1
         'deepseek/deepseek-v4-pro-max',
         'deepseek/deepseek-v4-flash-0731',  // 2026-08-01 S220 — official 0731 release (AA Intelligence Index 50, Cybergym 76.7, DeepSWE 54.4)
