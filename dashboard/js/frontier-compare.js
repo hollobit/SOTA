@@ -302,6 +302,8 @@ var FrontierCompare = {
             // 2026-12-04 S327 — AA Index v5.0.2 (TB 4.1 replaces TB 4.0) + capability indices + Vals Index board of 2026-12-02
             'aa_intelligence_index_v5_0_2', 'aa_capability_index_finance_accounting_v5_0_2', 'aa_capability_index_strategy_ops_v5_0_2', 'aa_capability_index_legal_v5_0_2', 'aa_capability_index_healthcare_medical_v5_0_2', 'aa_capability_index_engineering_v5_0_2', 'aa_capability_index_economics_v5_0_2', 'terminal_bench_4_1_aa', 'vals_index_v2_2_2612',
             'vals_science_index', 'code_migration_v1_1_vals', 'aa_omniscience_v1_1_index', 'hle_diamond_aa', 'critpt_v2_hard_aa', 'vals_index_v2_2', 'gdpval_aa_v2_1_elo', 'gdpval_aa_v2_1',
+            // 2026-12-04 S327b — AA FrontierPhysics (23 frontier models)
+            'frontierphysics_aa',
             // 2026-09-24 S285 — LiveBench 2026-06-25 release, HLE official (CAISI), Epoch ECI component runs
             'livebench_2026_06_25', 'hle_caisi_official', 'gpqa_diamond_epoch', 'hle_epoch', 'frontiermath_tier4_v2',
             // 2026-11-11 S318 — leaderboard gap sweep: LiveBench 2026-11-06, CAIS HLE-Diamond, AA CritPt v2, Epoch GPQA v2 rescale, ALE v1.1 pass rate, DeepSWE v1.1 official board

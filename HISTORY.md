@@ -1,5 +1,8 @@
 # LLM Benchmark SOTA Dashboard — Work History
 
+## 2026-12-04 (Session 327b): S327 source gap audit
+- CellGemma report 15 more metric tables (all settings + TISCH2) and normalized-recovery figures; Ergo base-model loss/efficiency; AA FrontierPhysics + PersonalityBench indices + field fills; Vals per-task fills; Apple AFM 3 human-eval charts and TTS MOS; Solar Decide / Flash. +6 models, +520 benchmarks, +4,202 scores; 45 conflicts kept as stored.
+
 ## 2026-12-04 (Session 327): CellGemma, Amazon Ergo, Mi:dm K 3.0 Pro, Solar Mini 4.5
 
 Read 17 user-supplied links (the CellGemma report PDF, the Amazon Ergo launch post and HF card, AA, OpenRouter, Vals, KT Token Factory, Apple docs). Added 25 models, 171 benchmarks and 1,904 scores, never overwriting stored values. CellGemma's 32-setting perturbation benchmark is stored with author-retrained baselines on separate ids. Only Amazon's own runs from the Ergo table are kept; cells Amazon copied from other leaderboards are left out. AA's Intelligence Index moved to v5.0.2 and the Vals Index was re-scored, so both got new ids.

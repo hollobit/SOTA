@@ -3,6 +3,13 @@
 ## Current Status: Session 292b — sweep follow-ups: April–May gap, leftover papers, official boards (2026-10-03)
 **3,677 models · 6,204 benchmarks · 46,885 scores** (export counts; S179–S259 entries live in git log / changelog.json)
 
+### 2026-12-04 Session 327b — gap audit of the S327 sources (+6 models, +520 benchmarks, +4,202 scores)
+- CellGemma report: 15 more per-setting tables (A.10 k=10/50, A.11 overlap n=50/100/200/500/N, A.12 PR-AUC, A.14 direction, A.15 recall, A.16 Spearman LFC, A.17–A.20 MMD/W1 k=20/100) for all 32 settings + TISCH2 — 3,345 values each checked against its raw PDF line; Fig A.11 MMD/W1 normalized recovery; §2.2 Pearson Δ NR on the 6 shared cytokine settings.
+- Amazon Ergo charts: held-out loss + compute efficiency for the 4 remaining base models (DeepSeek V3.1/V3 Base, Nemotron 3 Ultra base, Nova 2 base — size not stated).
+- AA model objects: 23 unloaded fields filled (fill-only) + new `frontierphysics_aa` and 8 `aa_personality_bench_*_index` ids; Vals Index 2026-12-02 per-task values + EMB board; cached-input prices (Ergo/Mi:dm/Solar Mini 4.5).
+- Apple AFM 3 article: Fig 3–5 SxS preference charts (rendered SVG labels) + Table 1 TTS MOS; new `apple/afm-3-cloud-pro`. Upstage Solar Decide / Flash (System One tab).
+- 45 conflicts logged, not overwritten (mostly AA GDPval Elo / 3D Elo / HLE re-runs, Vals tax/legal/code migration board drift).
+
 ### 2026-12-04 Session 327 — CellGemma report, Amazon Ergo launch, Mi:dm K 3.0 Pro (Preview), Solar Mini 4.5, AA Index v5.0.2
 - `resource/zzzzzzzzzzzzzzzzzz_s327_cellgemma_ergo_midm_solar_2026_12_04_scores.json`: 25 new models, 171 new benchmarks, 1,904 scores; 0 overwrites, 115 differing values logged (mostly live AA speed/latency, Briefcase Elo drift, CritPt v2 Hard re-runs). DB 5,054 / 14,999 / 129,048. Builder: scratchpad `build_s327.py`.
 - CellGemma (`google/cellgemma-e4b`, ai4s, Apache 2.0, base gemma-4-E4B-it): report Tables A.9 (Pearson Δ), A.10 k=20/k=100 (DEG R²), A.13 (ROC-AUC) — all 32 settings incl. TISCH2 (read by hand, layout split); Fig 1b/2a Benchmark Score + Normalized Recovery; Fig 3a DE Spearman LFC / Overlap@100 NR; Table A.3 FLOPs/cell. Competitors retrained by the authors → `baseline/cellgemma-*` (10 ids); Upper Bound column skipped. **Intentionally not ingested**: the 15 secondary-metric appendix tables and ablations A.4–A.8. PDF archived `resource/google_cellgemma_report_2026-12-01.pdf`.
