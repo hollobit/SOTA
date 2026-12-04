@@ -120,6 +120,7 @@ var Sovereign = {
             models: [
                 // Alibaba Qwen — full param lineup
                 'alibaba/qwen4-max',  // 2026-11-16 S321 — Qwen4-Max (Vals Index 63.20, top Chinese model; ALE v1.1 46.7 #1)
+                'alibaba/qwen4-35b-a3b',  // 2026-12-04 S328 — first open Qwen4 (35B/3B MoE, 1M ctx, Apache 2.0; AA II v5.0.2 24.7)
                 'alibaba/qwen3.8-max-preview', 'alibaba/qwen3.7-max', 'alibaba/qwen3.7-max-20260517', 'alibaba/qwen3.7-max-preview', 'alibaba/qwen3.7-plus-preview',
                 'inclusionai/ling-3.0-flash',
                 'inclusionai/ling-3.0-flash-sante',  // 2026-09-09 S276 — health/medicine MoE on Ling-3.0-flash (MedXpertQA-Text 53.9, DiagnosisArena 83.8)
@@ -920,7 +921,7 @@ var Sovereign = {
         'china-mobile/jt-35b-flash': '2026-05',
         'xai/grok-text-to-speech': '2026-06',  // 2026-06-08 S58 — xAI TTS (AA TTS Arena #3 Elo 1208)
         'alibaba/fun-realtime-asr-preview': '2026-05',  // 2026-06-08 S58 — NEW AA Transcribe SOTA 1.7% WER
-        'google/medgemma-27b': '2025-07', 'google/medgemma-4b-pt': '2025-07', 'google/medgemma-1.5-4b': '2026-04',
+        'google/medgemma-27b': '2025-07', 'google/medgemma-4b-pt': '2025-07', 'google/medgemma-1.5-4b': '2026-04', 'google/medgemma-2-e4b-it': '2026-12', 'google/medgemma-2-26b-a4b-it': '2026-12', 'alibaba/qwen4-35b-a3b': '2026-12',
         'google/med-palm-2': '2023-05',
         'meta/muse-spark': '2026-04',
         'nvidia/nemotron-3-super': '2025-09',
@@ -1242,7 +1243,7 @@ var Sovereign = {
         'google/gemini-2.5-pro': 1000, 'google/gemma-4-31b': 31, 'google/gemma-4-26b-a4b': 26,
         'google/gemma-4-e2b-qat': 2, 'google/gemma-4-e4b-qat': 4, 'google/gemma-4-12b-qat': 12, 'google/gemma-4-26b-a4b-qat': 26,
         'china-mobile/jt-35b-flash': 35,
-        'google/medgemma-27b': 27, 'google/medgemma-4b-pt': 4, 'google/medgemma-1.5-4b': 4,
+        'google/medgemma-27b': 27, 'google/medgemma-4b-pt': 4, 'google/medgemma-1.5-4b': 4, 'google/medgemma-2-e4b-it': 4.5, 'google/medgemma-2-26b-a4b-it': 25.2, 'alibaba/qwen4-35b-a3b': 35,
         'google/med-palm-2': 340,
         'meta/muse-spark': 1500,
         'nvidia/nemotron-3-super': 70, 'nvidia/nemotron-3-ultra-550b-a55b': 550, 'nvidia/cosmos-policy-robocasa': 2,
