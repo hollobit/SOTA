@@ -722,6 +722,8 @@ var CyberCoding = {
         'openai/gpt-6.2-astra', 'openai/gpt-6.2-sol',
         // 2026-11-16 S321 — Qwen4-Max (DeepSWE v1.1 75.7, TB 4.0 AA 48.5, CodeArena 1750, Last Secure Code Bench func+sec 31.8)
         'alibaba/qwen4-max',
+        // 2026-12-04 S328 — Qwen4-35B-A3B open (DeepSWE v1.1 61.8, NL2Repo 51.7, TB 4.1 AA 21.2)
+        'alibaba/qwen4-35b-a3b',
         // 2026-10-06 S296 — Mistral Large 4 Preview (Cybench 93%, CyberGym-E2E reproduce+patch 82%, AA Cyber Index 50 successes with 0 safety blocks, Lakera B3 93.3; separate cyber-permissive build for vetted partners) + Claude Haiku 5.5 (TB 4.0 39.2, SWE-bench Pro 64.8, FrontierCode Main 46.4 at $0.10/$0.50)
         'mistral/mistral-large-4-preview', 'anthropic/claude-haiku-5.5',
         // 2026-10-09 S298 — trusted-access cyber variants (same weights, cyber safeguards relaxed): GPT-6 Sol Daybreak Blue (AA Cyber Index 68.7, #1, 0 safety blocks), Claude Opus 5.5 / Sonnet 5 Cyber Verification Program (Vals CyberBench 74.6 / 70.3 vs 55.4 / 61.9 default)

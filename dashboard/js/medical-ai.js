@@ -25,6 +25,7 @@ var MedicalAI = {
                 'google/medgemma-9b',
                 'google/medgemma-1.5-4b',
                 'google/medgemma-1.5-4b-multimodal',  // 2026-06-14 S116 — Jan 2026, 3D CT/MRI + EHRQA 89.6
+                'google/medgemma-2-26b-a4b-it', 'google/medgemma-2-e4b-it',  // 2026-12-04 S328 — MedGemma 2 (Gemma 4 base): MedAgentBench 86.3 / 53.3, MedCalc-Bench Verified 72.8 / 59.1, EHRQA 97.7 / 97.4
                 'google/medsiglip-448',  // 2026-06-14 S116 — Jul 2025 medical SigLIP
                 'google/amie-co-clinician-2026',  // 2026-06-14 S116 — RxQA MCQ 73.3 beats GPT-5.4
                 'openai/chatgpt-for-clinicians',  // 2026-06-14 S116 — May 2026 GPT-5.4 medical-tuned, HB Pro LA 59.0
@@ -885,13 +886,13 @@ var MedicalAI = {
         },
         {
             label: '🤖 Medical Agent Benchmarks',
-            note: 'AgentClinic (USMLE/NEJM 시뮬레이션) · MedAgentBench (NEJM AI 2025 EHR 환경) · MedAgentsBench (복잡 reasoning) · MultiMedQA · MedArena (Stanford HAI 클리니션 vote)',
-            benchmarks: ['agentclinic_medqa', 'agentclinic_nejm', 'medagentbench', 'medagentsbench', 'multimedqa', 'medarena_pref', 'medqa_vals_ai']
+            note: 'AgentClinic (USMLE/NEJM 시뮬레이션) · MedAgentBench (NEJM AI 2025 EHR 환경) · MedAgentsBench (복잡 reasoning) · MultiMedQA · MedArena (Stanford HAI 클리니션 vote) · AgentEHR · MedCalc-Bench Verified (MedGemma 2 카드, S328)',
+            benchmarks: ['agentclinic_medqa', 'agentclinic_nejm', 'medagentbench', 'medagentsbench', 'multimedqa', 'medarena_pref', 'medqa_vals_ai', 'agentehr_common_f1', 'agentehr_rare_f1', 'medcalc_bench_verified']
         },
         {
             label: '📋 EHR-grounded & Clinical Notes',
-            note: 'EHRNoteQA (MIMIC-IV) · MedRepBench (구조화된 medical 리포트 VLM eval) · ClinicalBench (LLM vs traditional ML on tabular)',
-            benchmarks: ['ehrnoteqa', 'medrepbench', 'clinicalbench']
+            note: 'EHRNoteQA (MIMIC-IV) · MedRepBench (구조화된 medical 리포트 VLM eval) · ClinicalBench (LLM vs traditional ML on tabular) · EHRQA 텍스트/FHIR · DischargeMe LLM-judge (MedGemma 2 카드, S328)',
+            benchmarks: ['ehrnoteqa', 'medrepbench', 'clinicalbench', 'ehrqa', 'ehrqa_fhir', 'dischargeme_course_summary_llm_judge', 'dischargeme_discharge_summary_llm_judge']
         },
         {
             label: '🔬 BMT Pathology / Imaging Benchmarks',
@@ -1505,6 +1506,8 @@ var MedicalAI = {
         'google/medgemma-27b': 27,
         'google/medgemma-9b': 9,
         'google/medgemma-1.5-4b': 4,
+        'google/medgemma-2-e4b-it': 4.5,
+        'google/medgemma-2-26b-a4b-it': 25.2,
         'saama/openbiollm-llama3-70b': 70,
         'saama/openbiollm-llama3-8b': 8,
         'biomistral/biomistral-7b': 7,

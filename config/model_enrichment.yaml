@@ -4668,3 +4668,35 @@ models:
     pricing:
       input: 0.2
       output: 0.8
+  alibaba/qwen4-35b-a3b:
+    architecture:
+      type: moe
+    _sources:
+    - https://huggingface.co/Qwen/Qwen4-35B-A3B
+    - https://artificialanalysis.ai/models/qwen4-35b-a3b
+    lineage:
+      training_method: pre-training and post-training on the Qwen4 hybrid architecture (Gated DeltaNet + Qwen Sparse Attention) introduced in Qwen3.8-Flash-Next
+    links:
+      model_card: https://huggingface.co/Qwen/Qwen4-35B-A3B
+      blog: https://huggingface.co/blog/qwen4
+    pricing:
+      input: 0.06
+      output: 0.36
+  google/medgemma-2-e4b-it:
+    _sources:
+    - https://huggingface.co/google/medgemma-2-E4B-it
+    lineage:
+      base_model_id: google/gemma-4-e4b-it
+      training_method: medical post-training from Gemma 4 E4B (de-identified/licensed medical text, QA, FHIR EHR, 2D/3D radiology, histopathology, ophthalmology, dermatology, audio); no architecture change
+    links:
+      model_card: https://huggingface.co/google/medgemma-2-E4B-it
+  google/medgemma-2-26b-a4b-it:
+    architecture:
+      type: moe
+    _sources:
+    - https://huggingface.co/google/medgemma-2-26B-A4B-it
+    lineage:
+      base_model_id: google/gemma-4-26b-a4b-it
+      training_method: medical post-training from Gemma 4 26B-A4B; no architecture change
+    links:
+      model_card: https://huggingface.co/google/medgemma-2-26B-A4B-it

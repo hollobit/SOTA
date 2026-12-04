@@ -1,0 +1,1723 @@
+{
+ "_meta": {
+  "session": "S328",
+  "collected_at": "2026-12-04",
+  "sources": [
+   "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "https://huggingface.co/blog/qwen4",
+   "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "https://huggingface.co/google/medgemma-2-E4B-it",
+   "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+  ],
+  "_note": "Qwen4-35B-A3B launch (model card figure + AA model object) and MedGemma 2 model-card tables. Fill-only; non-Qwen comparators in Qwen's chart go on *_rerun_qwen4_35b ids unless the card cites AA/Mercor."
+ },
+ "models": [
+  {
+   "id": "alibaba/qwen4-35b-a3b",
+   "vendor": "alibaba",
+   "name": "Qwen4-35B-A3B",
+   "type": "open",
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "parameters": "35B total / 3B active MoE (+20B n-gram embeddings, 2B MTP; ~57B stored)",
+   "release_date": "2026-12-04",
+   "context_window": 1048576,
+   "_note": "Alibaba Qwen open-weights (Apache 2.0) natively multimodal MoE, first open model of the Qwen4 series (architecture previewed in Qwen3.8-Flash-Next). 40 layers = 10 x (3 Gated DeltaNet + 1 Qwen Sparse Attention), 256 experts (8 routed + 1 shared), 4-branch gated residual, 20.5B per-layer n-gram embedding table at layer 2, 1-layer MTP drafter; native NVFP4 KV cache; reasoning_effort xhigh/high (default)/low/off. Qwen Cloud name qwen4-35b-a3b. AA evaluates the xhigh effort ('Qwen4 35B A3B (Xhigh)')."
+  },
+  {
+   "id": "google/medgemma-2-e4b-it",
+   "vendor": "google",
+   "name": "MedGemma 2 4B (E4B)",
+   "type": "medical",
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "parameters": "~8B total incl. per-layer embeddings / 4.5B effective (Gemma 4 E4B, 42 layers)",
+   "release_date": "2026-12-01",
+   "context_window": 131072,
+   "_note": "Google HAI-DEF open medical model (Health AI Developer Foundations terms, gated) post-trained from Gemma 4 E4B with no architecture change; text, images, 3D volumes, video and medical audio (300M audio encoder) in, text out; validated at 128K context; tool use (FHIR, SQL/Python), grounded answers. Model version 2.0.0."
+  },
+  {
+   "id": "google/medgemma-2-26b-a4b-it",
+   "vendor": "google",
+   "name": "MedGemma 2 26B MoE (A4B)",
+   "type": "medical",
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "parameters": "25.2B total / 3.8B active MoE (Gemma 4 26B-A4B, 30 layers, 128 experts: 8 active + 1 shared)",
+   "release_date": "2026-12-01",
+   "context_window": 262144,
+   "_note": "Google HAI-DEF open medical model post-trained from Gemma 4 26B-A4B; text, images, 3D volumes and video (no audio); 256K architectural context, validated at 128K. Hospital on-prem / private cloud target. Model version 2.0.0."
+  },
+  {
+   "id": "google/medasr",
+   "vendor": "google",
+   "name": "MedASR",
+   "type": "medical",
+   "modalities": [
+    "audio"
+   ],
+   "release_date": null,
+   "_note": "Google HAI-DEF medical speech-recognition model, the specialist reference column in the MedGemma 2 card's medical dictation WER table."
+  }
+ ],
+ "benchmarks": [
+  {
+   "id": "deepswe_1_1_rerun_qwen4_35b",
+   "name": "DeepSWE v1.1 — as reported by Qwen (Qwen4-35B-A3B card, comparator)",
+   "category": "coding",
+   "metric": "accuracy",
+   "description": "DeepSWE v1.1 value for a non-Qwen comparator as shown in Alibaba's Qwen4-35B-A3B model-card chart; harness and run not disclosed. Kept apart from deepswe_1_1 (Datacurve mini-swe-agent run)."
+  },
+  {
+   "id": "nl2repo_rerun_qwen4_35b",
+   "name": "NL2Repo — as reported by Qwen (Qwen4-35B-A3B card, comparator)",
+   "category": "coding",
+   "metric": "accuracy",
+   "description": "NL2Repo value for a non-Qwen comparator as shown in Alibaba's Qwen4-35B-A3B model-card chart (vendor run)."
+  },
+  {
+   "id": "healthbench_professional_rerun_qwen4_35b",
+   "name": "HealthBench Professional — as reported by Qwen (Qwen4-35B-A3B card, comparator)",
+   "category": "medical",
+   "metric": "accuracy",
+   "description": "HealthBench Professional value for a non-Qwen comparator as shown in Alibaba's Qwen4-35B-A3B model-card chart (vendor run, grader not disclosed)."
+  },
+  {
+   "id": "gpqa_diamond_rerun_qwen4_35b",
+   "name": "GPQA — as reported by Qwen (Qwen4-35B-A3B card, comparator)",
+   "category": "reasoning",
+   "metric": "accuracy",
+   "description": "GPQA (Diamond) value for a non-Qwen comparator as shown in Alibaba's Qwen4-35B-A3B model-card chart (vendor run)."
+  },
+  {
+   "id": "chartography_rerun_qwen4_35b",
+   "name": "Chartography — as reported by Qwen (Qwen4-35B-A3B card, comparator)",
+   "category": "multimodal",
+   "metric": "accuracy",
+   "description": "Chartography value for a non-Qwen comparator as shown in Alibaba's Qwen4-35B-A3B model-card chart (vendor run)."
+  },
+  {
+   "id": "chexpert_cxr_macrof1_top5",
+   "name": "CheXpert CXR — macro F1 (top 5 conditions)",
+   "category": "medical",
+   "metric": "f1",
+   "description": "Chest X-ray classification on CheXpert, macro F1 over the top 5 conditions, as used in the MedGemma model cards."
+  },
+  {
+   "id": "medcasereasoning_acc",
+   "name": "MedCaseReasoning — accuracy",
+   "category": "medical",
+   "metric": "accuracy",
+   "description": "MedCaseReasoning clinical case diagnostic reasoning (open-ended), accuracy as reported in the MedGemma 2 model card."
+  },
+  {
+   "id": "medcase_mcqa_acc",
+   "name": "MedCase (MCQA) — accuracy",
+   "category": "medical",
+   "metric": "accuracy",
+   "description": "MedCase multiple-choice clinical case questions, accuracy as reported in the MedGemma 2 model card."
+  },
+  {
+   "id": "agentehr_common_f1",
+   "name": "AgentEHR (common cases) — F1",
+   "category": "medical",
+   "metric": "f1",
+   "description": "AgentEHR agentic EHR retrieval/decision benchmark, common-case split, F1 (MedGemma 2 card)."
+  },
+  {
+   "id": "agentehr_rare_f1",
+   "name": "AgentEHR (rare cases) — F1",
+   "category": "medical",
+   "metric": "f1",
+   "description": "AgentEHR agentic EHR benchmark, rare-case split, F1 (MedGemma 2 card)."
+  },
+  {
+   "id": "clinseek_bench_f1",
+   "name": "ClinSeek-Bench (Google internal) — F1",
+   "category": "medical",
+   "metric": "f1",
+   "description": "Google internal clinical information-seeking agent benchmark, F1, evaluated without web search (MedGemma 2 card)."
+  },
+  {
+   "id": "medgemma2_grounded_clinical_qa_acc",
+   "name": "Grounded Clinical QA (Google internal) — accuracy",
+   "category": "medical",
+   "metric": "accuracy",
+   "description": "Google internal benchmark of source-grounded clinical question answering and faithfulness to supplied reference material (MedGemma 2 card)."
+  },
+  {
+   "id": "ehrqa_fhir",
+   "name": "EHRQA (FHIR records) — accuracy",
+   "category": "medical",
+   "metric": "accuracy",
+   "description": "Google internal EHR question answering over FHIR-formatted patient records (the text-record version is ehrqa). MedGemma 2 card."
+  },
+  {
+   "id": "dischargeme_course_summary_llm_judge",
+   "name": "DischargeMe — brief hospital course summary (LLM-judge composite 0–10)",
+   "category": "medical",
+   "metric": "score",
+   "description": "Discharge-summary generation on 2,000 DischargeMe test examples, brief hospital course section: equal-weighted mean of three LLM-judge scores (factuality, grounding, clarity) and length similarity, 0–10. Not comparable with the BioNLP 2024 shared-task composite. MedGemma 2 card."
+  },
+  {
+   "id": "dischargeme_discharge_summary_llm_judge",
+   "name": "DischargeMe — discharge instructions summary (LLM-judge composite 0–10)",
+   "category": "medical",
+   "metric": "score",
+   "description": "Discharge-summary generation on 2,000 DischargeMe test examples, discharge summary section; same LLM-judge composite (0–10). MedGemma 2 card."
+  },
+  {
+   "id": "medgemma2_ehr_dataset2_lab_pdf_json_macro_f1",
+   "name": "EHR Dataset 2 (raw PDF lab reports to JSON) — Macro F1 (Google internal)",
+   "category": "medical",
+   "metric": "f1",
+   "description": "Google internal structured-extraction benchmark: EHR Dataset 2 (raw PDF lab reports to JSON), Macro F1. MedGemma 2 card, Document understanding table."
+  },
+  {
+   "id": "medgemma2_ehr_dataset2_lab_pdf_json_micro_f1",
+   "name": "EHR Dataset 2 (raw PDF lab reports to JSON) — Micro F1 (Google internal)",
+   "category": "medical",
+   "metric": "f1",
+   "description": "Google internal structured-extraction benchmark: EHR Dataset 2 (raw PDF lab reports to JSON), Micro F1. MedGemma 2 card, Document understanding table."
+  },
+  {
+   "id": "medgemma2_ehr_dataset3_lab_pdf_json_macro_f1",
+   "name": "EHR Dataset 3 (raw PDF lab reports to JSON) — Macro F1 (Google internal)",
+   "category": "medical",
+   "metric": "f1",
+   "description": "Google internal structured-extraction benchmark: EHR Dataset 3 (raw PDF lab reports to JSON), Macro F1. MedGemma 2 card, Document understanding table."
+  },
+  {
+   "id": "medgemma2_ehr_dataset3_lab_pdf_json_micro_f1",
+   "name": "EHR Dataset 3 (raw PDF lab reports to JSON) — Micro F1 (Google internal)",
+   "category": "medical",
+   "metric": "f1",
+   "description": "Google internal structured-extraction benchmark: EHR Dataset 3 (raw PDF lab reports to JSON), Micro F1. MedGemma 2 card, Document understanding table."
+  },
+  {
+   "id": "medgemma2_prescription_dataset1_json_macro_f1",
+   "name": "Prescription Dataset 1 (prescriptions to JSON) — Macro F1 (Google internal)",
+   "category": "medical",
+   "metric": "f1",
+   "description": "Google internal structured-extraction benchmark: Prescription Dataset 1 (prescriptions to JSON), Macro F1. MedGemma 2 card, Document understanding table."
+  },
+  {
+   "id": "medgemma2_prescription_dataset1_json_micro_f1",
+   "name": "Prescription Dataset 1 (prescriptions to JSON) — Micro F1 (Google internal)",
+   "category": "medical",
+   "metric": "f1",
+   "description": "Google internal structured-extraction benchmark: Prescription Dataset 1 (prescriptions to JSON), Micro F1. MedGemma 2 card, Document understanding table."
+  },
+  {
+   "id": "medgemma2_audio_dataset1_radiology_wer_lower_better",
+   "name": "Medical dictation — radiology dictation — WER (%, lower is better; Google internal)",
+   "category": "medical",
+   "metric": "wer",
+   "description": "Word error rate on Google internal medical dictation set 'Audio Dataset 1', subset radiology dictation. MedGemma 2 card."
+  },
+  {
+   "id": "medgemma2_audio_dataset1_family_medicine_wer_lower_better",
+   "name": "Medical dictation — family medicine dictation — WER (%, lower is better; Google internal)",
+   "category": "medical",
+   "metric": "wer",
+   "description": "Word error rate on Google internal medical dictation set 'Audio Dataset 1', subset family medicine dictation. MedGemma 2 card."
+  },
+  {
+   "id": "medgemma2_audio_dataset1_general_internal_medicine_wer_lower_better",
+   "name": "Medical dictation — general and internal medicine dictation — WER (%, lower is better; Google internal)",
+   "category": "medical",
+   "metric": "wer",
+   "description": "Word error rate on Google internal medical dictation set 'Audio Dataset 1', subset general and internal medicine dictation. MedGemma 2 card."
+  },
+  {
+   "id": "medgemma2_audio_dataset1_internal_medicine_wer_lower_better",
+   "name": "Medical dictation — internal medicine dictation — WER (%, lower is better; Google internal)",
+   "category": "medical",
+   "metric": "wer",
+   "description": "Word error rate on Google internal medical dictation set 'Audio Dataset 1', subset internal medicine dictation. MedGemma 2 card."
+  },
+  {
+   "id": "eye_gaze_cxr_dictation_wer_lower_better",
+   "name": "Eye Gaze chest X-ray dictation — WER (%, lower is better)",
+   "category": "medical",
+   "metric": "wer",
+   "description": "Word error rate transcribing radiologist chest X-ray dictations from the Eye Gaze dataset. MedGemma 2 card."
+  }
+ ],
+ "scores": [
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "deepswe_1_1",
+   "score": 61.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'DeepSWE v1.1', bar 'Qwen4-35B-A3B' = 61.8. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "deepswe_1_1_rerun_qwen4_35b",
+   "score": 48.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'DeepSWE v1.1', bar 'Inkling2 Mini' = 48.2. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-flash-next",
+   "benchmark": "terminal_bench_4_1_aa",
+   "score": 24.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Terminal Bench 4.1', bar 'Qwen3.8-Flash-Next' = 24.2 (card footnote 1: cited from Artificial Analysis). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "terminal_bench_4_1_aa",
+   "score": 5.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Terminal Bench 4.1', bar 'Inkling2 Mini' = 5.6 (card footnote 1: cited from Artificial Analysis). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-flash-next",
+   "benchmark": "frontiercode_2_0_aa",
+   "score": 27.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'FrontierCode-AA 2.0', bar 'Qwen3.8-Flash-Next' = 27.1 (card footnote 1: cited from Artificial Analysis). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "frontiercode_2_0_aa",
+   "score": 15.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'FrontierCode-AA 2.0', bar 'Inkling2 Mini' = 15.1 (card footnote 1: cited from Artificial Analysis). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "nl2repo",
+   "score": 51.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'NL2Repo', bar 'Qwen4-35B-A3B' = 51.7. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-flash-next",
+   "benchmark": "nl2repo",
+   "score": 48.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'NL2Repo', bar 'Qwen3.8-Flash-Next' = 48.1. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "nl2repo_rerun_qwen4_35b",
+   "score": 41.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'NL2Repo', bar 'Inkling2 Mini' = 41.8. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "work360",
+   "score": 42.9,
+   "unit": "score",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Work360', bar 'Qwen4-35B-A3B' = 42.9 (card footnote 3: Qwen's built-in professional-workflow benchmark). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-flash-next",
+   "benchmark": "work360",
+   "score": 43.7,
+   "unit": "score",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Work360', bar 'Qwen3.8-Flash-Next' = 43.7 (card footnote 3: Qwen's built-in professional-workflow benchmark). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-27b",
+   "benchmark": "work360",
+   "score": 37.1,
+   "unit": "score",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Work360', bar 'Qwen3.8-27B' = 37.1 (card footnote 3: Qwen's built-in professional-workflow benchmark). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "work360",
+   "score": 30.4,
+   "unit": "score",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Work360', bar 'Inkling2 Mini' = 30.4 (card footnote 3: Qwen's built-in professional-workflow benchmark). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "apex_agents_v1_1_pass1",
+   "score": 59.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'APEX Agents v1.1', bar 'Qwen4-35B-A3B' = 59.0 (card footnote 2: cited from the Mercor leaderboard). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-flash-next",
+   "benchmark": "apex_agents_v1_1_pass1",
+   "score": 61.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'APEX Agents v1.1', bar 'Qwen3.8-Flash-Next' = 61.0 (card footnote 2: cited from the Mercor leaderboard). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "apex_agents_v1_1_pass1",
+   "score": 50.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'APEX Agents v1.1', bar 'Inkling2 Mini' = 50.9 (card footnote 2: cited from the Mercor leaderboard). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "aa_briefcase_v1_1",
+   "score": 1263.0,
+   "unit": "elo",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'AA-Briefcase v1.1 (Elo)', bar 'Inkling2 Mini' = 1263 (card footnote 1: cited from Artificial Analysis). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "automationbench_aa",
+   "score": 41.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'AutomationBench-AA', bar 'Inkling2 Mini' = 41.8 (card footnote 1: cited from Artificial Analysis). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "healthbench_professional",
+   "score": 47.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'HealthBench Professional', bar 'Qwen4-35B-A3B' = 47.4. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-flash-next",
+   "benchmark": "healthbench_professional",
+   "score": 34.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'HealthBench Professional', bar 'Qwen3.8-Flash-Next' = 34.8. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-27b",
+   "benchmark": "healthbench_professional",
+   "score": 29.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'HealthBench Professional', bar 'Qwen3.8-27B' = 29.8. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "healthbench_professional_rerun_qwen4_35b",
+   "score": 45.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'HealthBench Professional', bar 'Inkling2 Mini' = 45.7. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "gpqa_diamond",
+   "score": 86.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'GPQA', bar 'Qwen4-35B-A3B' = 86.9. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "gpqa_diamond_rerun_qwen4_35b",
+   "score": 86.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'GPQA', bar 'Inkling2 Mini' = 86.9. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "chartography",
+   "score": 27.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Chartography', bar 'Qwen4-35B-A3B' = 27.8 (card footnote 4: Qwen models run with min_pixels 4096x32x32). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-flash-next",
+   "benchmark": "chartography",
+   "score": 24.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Chartography', bar 'Qwen3.8-Flash-Next' = 24.6 (card footnote 4: Qwen models run with min_pixels 4096x32x32). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-27b",
+   "benchmark": "chartography",
+   "score": 27.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Chartography', bar 'Qwen3.8-27B' = 27.8 (card footnote 4: Qwen models run with min_pixels 4096x32x32). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "chartography_rerun_qwen4_35b",
+   "score": 22.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'Chartography', bar 'Inkling2 Mini' = 22.1 (card footnote 4: Qwen models run with min_pixels 4096x32x32). Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "qwen_video_index",
+   "score": 52.9,
+   "unit": "score",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'VideoIndex', bar 'Qwen4-35B-A3B' = 52.9. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-flash-next",
+   "benchmark": "qwen_video_index",
+   "score": 51.4,
+   "unit": "score",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'VideoIndex', bar 'Qwen3.8-Flash-Next' = 51.4. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen3.8-27b",
+   "benchmark": "qwen_video_index",
+   "score": 51.9,
+   "unit": "score",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'VideoIndex', bar 'Qwen3.8-27B' = 51.9. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "thinking-machines/inkling-2-mini",
+   "benchmark": "qwen_video_index",
+   "score": 44.0,
+   "unit": "score",
+   "_source": "https://huggingface.co/Qwen/Qwen4-35B-A3B (model card figure score.png)",
+   "_note": "Qwen4-35B-A3B model card benchmark figure, panel 'VideoIndex', bar 'Inkling2 Mini' = 44.0. Same values in the HF blog 'Welcome Qwen 4' Frontier List chart where shown."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_intelligence_index_v5_0_2",
+   "score": 24.714611,
+   "unit": "index",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field intelligenceIndex; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_capability_index_finance_accounting_v5_0_2",
+   "score": 39.507025,
+   "unit": "index",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field capabilities.financeAndAccounting; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_capability_index_strategy_ops_v5_0_2",
+   "score": 43.909768,
+   "unit": "index",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field capabilities.strategyAndOps; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_capability_index_legal_v5_0_2",
+   "score": 34.918149,
+   "unit": "index",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field capabilities.legal; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_capability_index_engineering_v5_0_2",
+   "score": 31.657299,
+   "unit": "index",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field capabilities.engineering; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_capability_index_economics_v5_0_2",
+   "score": 35.20185,
+   "unit": "index",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field capabilities.economics; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_ii_v5_0_2_cost_per_task_usd_lower_better",
+   "score": 0.55232,
+   "unit": "usd",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field intelligenceIndexCostPerTask.cost.total; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_ii_v5_0_2_time_per_task_s_lower_better",
+   "score": 859.983999,
+   "unit": "s",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field intelligenceIndexTimePerTask; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_ii_v5_0_2_output_tokens_per_task",
+   "score": 205074.918448,
+   "unit": "tokens",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field intelligenceIndexOutputTokensPerTask.output; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_ii_v5_0_2_cost_to_run_usd_lower_better",
+   "score": 356.088875,
+   "unit": "usd",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field intelligenceIndexCost.total; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "terminal_bench_4_1_aa",
+   "score": 21.212121,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field terminalBench41 x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "frontiercode_2_0_aa",
+   "score": 16.055404,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field frontierCode20 x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "automationbench_aa",
+   "score": 57.888163,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field automationBenchPartialScore x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_briefcase_v1_1",
+   "score": 1485.79,
+   "unit": "elo",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field briefcaseBreakdown.overall.elo; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_omniscience_v1_1_index",
+   "score": 2.366667,
+   "unit": "index",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field omniscience; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_omniscience_v1_1_acc",
+   "score": 18.933333,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field omniscienceAccuracy x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_omniscience_v1_1_hallucination_rate_lower_better",
+   "score": 20.435855,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field omniscienceHallucinationRate x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "gdp_pdf",
+   "score": 15.6,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field gdpPdfAllPass x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "terminal_bench_science_aa",
+   "score": 5.238095,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field terminalBenchScience x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "hle_diamond_aa",
+   "score": 11.1,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field hleDiamond x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "critpt_v2_hard_aa",
+   "score": 13.5,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field critptAgenticHard x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "mmmu_pro",
+   "score": 76.300578,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field mmmuPro x100; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_output_tps",
+   "score": 238.463644,
+   "unit": "tok/s",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field headline.outputSpeed; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_ttft_sec",
+   "score": 2.750555,
+   "unit": "s",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field headline.timeToFirstToken; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_time_to_first_answer_token_s_lower_better",
+   "score": 13.656722,
+   "unit": "s",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field headline.timeToFirstAnswerToken; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "input_price_per_mtok_lower_better",
+   "score": 0.06,
+   "unit": "usd",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field price1mInputTokens; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "output_price_per_mtok_lower_better",
+   "score": 0.36,
+   "unit": "usd",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field price1mOutputTokens; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_blended_price_usd_per_m",
+   "score": 0.0501,
+   "unit": "usd",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field price1mBlended7To2To1; first-party Alibaba endpoint."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "cached_input_price_per_mtok_lower_better",
+   "score": 0.003,
+   "unit": "usd",
+   "_source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+   "_note": "AA RSC model object read 2026-12-04, slug qwen4-35b-a3b, AA name 'Qwen4 35B A3B (Xhigh)' (xhigh effort; default effort high), field cacheHitPrice; first-party Alibaba endpoint."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "mimic_cxr_macrof1_top5",
+   "score": 86.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'MIMIC-CXR**' / Macro F1 (top 5 conditions), column 'MedGemma 2 4B' = 86.3."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "mimic_cxr_macrof1_top5",
+   "score": 89.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'MIMIC-CXR**' / Macro F1 (top 5 conditions), column 'MedGemma 1.5 4B' = 89.5."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "mimic_cxr_macrof1_top5",
+   "score": 74.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'MIMIC-CXR**' / Macro F1 (top 5 conditions), column 'Gemma 4 E4B' = 74.2."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "mimic_cxr_macrof1_top5",
+   "score": 89.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'MIMIC-CXR**' / Macro F1 (top 5 conditions), column 'MedGemma 2 26B MoE' = 89.8."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "mimic_cxr_macrof1_top5",
+   "score": 84.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'MIMIC-CXR**' / Macro F1 (top 5 conditions), column 'Gemma 4 26B' = 84.9."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "chexpert_cxr_macrof1_top5",
+   "score": 48.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'CheXpert CXR' / Macro F1 (top 5 conditions), column 'MedGemma 2 4B' = 48.8."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "chexpert_cxr_macrof1_top5",
+   "score": 48.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'CheXpert CXR' / Macro F1 (top 5 conditions), column 'MedGemma 1.5 4B' = 48.2."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "chexpert_cxr_macrof1_top5",
+   "score": 34.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'CheXpert CXR' / Macro F1 (top 5 conditions), column 'Gemma 4 E4B' = 34.9."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "chexpert_cxr_macrof1_top5",
+   "score": 51.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'CheXpert CXR' / Macro F1 (top 5 conditions), column 'MedGemma 2 26B MoE' = 51.2."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "chexpert_cxr_macrof1_top5",
+   "score": 49.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'CheXpert CXR' / Macro F1 (top 5 conditions), column 'Gemma 4 26B' = 49.3."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "pathmcqa",
+   "score": 63.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'PathMCQA* (histopathology)' / Accuracy, column 'MedGemma 2 4B' = 63.3."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "pathmcqa",
+   "score": 70.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'PathMCQA* (histopathology)' / Accuracy, column 'MedGemma 1.5 4B' = 70.0."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "pathmcqa",
+   "score": 42.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'PathMCQA* (histopathology)' / Accuracy, column 'Gemma 4 E4B' = 42.7."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "pathmcqa",
+   "score": 68.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'PathMCQA* (histopathology)' / Accuracy, column 'MedGemma 2 26B MoE' = 68.0."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "pathmcqa",
+   "score": 49.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'PathMCQA* (histopathology)' / Accuracy, column 'Gemma 4 26B' = 49.6."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "us_derm_mcqa",
+   "score": 68.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'US-DermMCQA*' / Accuracy, column 'MedGemma 2 4B' = 68.5."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "us_derm_mcqa",
+   "score": 73.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'US-DermMCQA*' / Accuracy, column 'MedGemma 1.5 4B' = 73.5."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "us_derm_mcqa",
+   "score": 62.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'US-DermMCQA*' / Accuracy, column 'Gemma 4 E4B' = 62.0."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "us_derm_mcqa",
+   "score": 77.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'US-DermMCQA*' / Accuracy, column 'MedGemma 2 26B MoE' = 77.2."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "us_derm_mcqa",
+   "score": 70.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'US-DermMCQA*' / Accuracy, column 'Gemma 4 26B' = 70.2."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "ms_cxr_t_macro_acc",
+   "score": 65.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'MS-CXR-T' / Macro accuracy, column 'MedGemma 2 4B' = 65.1."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "ms_cxr_t_macro_acc",
+   "score": 62.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'MS-CXR-T' / Macro accuracy, column 'Gemma 4 E4B' = 62.1."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "ms_cxr_t_macro_acc",
+   "score": 65.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'MS-CXR-T' / Macro accuracy, column 'MedGemma 2 26B MoE' = 65.7."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "ms_cxr_t_macro_acc",
+   "score": 63.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'MS-CXR-T' / Macro accuracy, column 'Gemma 4 26B' = 63.0."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "chest_imagenome_iou",
+   "score": 53.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'Chest ImaGenome: Anatomy bounding box detection' / Intersection over union, column 'MedGemma 2 4B' = 53.7."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "chest_imagenome_iou",
+   "score": 21.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'Chest ImaGenome: Anatomy bounding box detection' / Intersection over union, column 'Gemma 4 E4B' = 21.5."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "chest_imagenome_iou",
+   "score": 54.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'Chest ImaGenome: Anatomy bounding box detection' / Intersection over union, column 'MedGemma 2 26B MoE' = 54.2."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "chest_imagenome_iou",
+   "score": 34.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Imaging evaluations', row 'Chest ImaGenome: Anatomy bounding box detection' / Intersection over union, column 'Gemma 4 26B' = 34.1."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medqa",
+   "score": 82.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MedQA (4-op)' / Accuracy, column 'MedGemma 2 4B' = 82.3."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medqa",
+   "score": 74.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MedQA (4-op)' / Accuracy, column 'Gemma 4 E4B' = 74.0."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medmcqa",
+   "score": 63.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MedMCQA' / Accuracy, column 'MedGemma 2 4B' = 63.8."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medmcqa",
+   "score": 62.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MedMCQA' / Accuracy, column 'Gemma 4 E4B' = 62.6."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "pubmedqa",
+   "score": 78.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'PubMedQA' / Accuracy, column 'MedGemma 2 4B' = 78.6."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "pubmedqa",
+   "score": 73.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'PubMedQA' / Accuracy, column 'Gemma 4 E4B' = 73.0."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "mmlu_med",
+   "score": 81.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MMLU Med' / Macro accuracy, column 'MedGemma 2 4B' = 81.6."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "mmlu_med",
+   "score": 79.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MMLU Med' / Macro accuracy, column 'Gemma 4 E4B' = 79.0."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "afrimed_qa",
+   "score": 68.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'AfriMed-QA' / Accuracy, column 'MedGemma 2 4B' = 68.3."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "afrimed_qa",
+   "score": 66.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'AfriMed-QA' / Accuracy, column 'Gemma 4 E4B' = 66.9."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medcasereasoning_acc",
+   "score": 23.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MedCaseReasoning' / Accuracy, column 'MedGemma 2 4B' = 23.2."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medcasereasoning_acc",
+   "score": 20.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MedCaseReasoning' / Accuracy, column 'Gemma 4 E4B' = 20.7."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medcase_mcqa_acc",
+   "score": 44.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MedCase (MCQA)' / Accuracy, column 'MedGemma 2 4B' = 44.6."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medcase_mcqa_acc",
+   "score": 38.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Text evaluations (optimized for 4B)', row 'MedCase (MCQA)' / Accuracy, column 'Gemma 4 E4B' = 38.7."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medagentbench",
+   "score": 53.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'MedAgentBench' / Success rate, column 'MedGemma 2 4B' = 53.3."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medagentbench",
+   "score": 48.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'MedAgentBench' / Success rate, column 'Gemma 4 E4B' = 48.7."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "medagentbench",
+   "score": 86.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'MedAgentBench' / Success rate, column 'MedGemma 2 26B MoE' = 86.3."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "medagentbench",
+   "score": 81.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'MedAgentBench' / Success rate, column 'Gemma 4 26B' = 81.3."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "agentehr_common_f1",
+   "score": 27.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'AgentEHR (common)' / F1, column 'MedGemma 2 4B' = 27.7."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "agentehr_common_f1",
+   "score": 10.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'AgentEHR (common)' / F1, column 'Gemma 4 E4B' = 10.2."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "agentehr_common_f1",
+   "score": 30.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'AgentEHR (common)' / F1, column 'MedGemma 2 26B MoE' = 30.7."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "agentehr_common_f1",
+   "score": 23.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'AgentEHR (common)' / F1, column 'Gemma 4 26B' = 23.5."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "agentehr_rare_f1",
+   "score": 23.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'AgentEHR (rare)' / F1, column 'MedGemma 2 4B' = 23.3."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "agentehr_rare_f1",
+   "score": 7.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'AgentEHR (rare)' / F1, column 'Gemma 4 E4B' = 7.1."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "agentehr_rare_f1",
+   "score": 26.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'AgentEHR (rare)' / F1, column 'MedGemma 2 26B MoE' = 26.5."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "agentehr_rare_f1",
+   "score": 22.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'AgentEHR (rare)' / F1, column 'Gemma 4 26B' = 22.5."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "clinseek_bench_f1",
+   "score": 44.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'ClinSeek-Bench*' / F1, column 'MedGemma 2 4B' = 44.0."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "clinseek_bench_f1",
+   "score": 33.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'ClinSeek-Bench*' / F1, column 'Gemma 4 E4B' = 33.5."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "clinseek_bench_f1",
+   "score": 49.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'ClinSeek-Bench*' / F1, column 'MedGemma 2 26B MoE' = 49.1."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "clinseek_bench_f1",
+   "score": 47.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'ClinSeek-Bench*' / F1, column 'Gemma 4 26B' = 47.2."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medcalc_bench_verified",
+   "score": 59.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'MedCalc-Bench Verified' / Accuracy, column 'MedGemma 2 4B' = 59.1."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medcalc_bench_verified",
+   "score": 37.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'MedCalc-Bench Verified' / Accuracy, column 'Gemma 4 E4B' = 37.9."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "medcalc_bench_verified",
+   "score": 72.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'MedCalc-Bench Verified' / Accuracy, column 'MedGemma 2 26B MoE' = 72.8."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "medcalc_bench_verified",
+   "score": 66.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Agentic tool use evaluations', row 'MedCalc-Bench Verified' / Accuracy, column 'Gemma 4 26B' = 66.2."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_grounded_clinical_qa_acc",
+   "score": 94.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Grounding evaluations', row 'Grounded Clinical QA*' / Accuracy, column 'MedGemma 2 4B' = 94.8."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "medgemma2_grounded_clinical_qa_acc",
+   "score": 13.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Grounding evaluations', row 'Grounded Clinical QA*' / Accuracy, column 'MedGemma 1.5 4B' = 13.1."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_grounded_clinical_qa_acc",
+   "score": 85.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Grounding evaluations', row 'Grounded Clinical QA*' / Accuracy, column 'Gemma 4 E4B' = 85.2."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "medgemma2_grounded_clinical_qa_acc",
+   "score": 95.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Grounding evaluations', row 'Grounded Clinical QA*' / Accuracy, column 'MedGemma 2 26B MoE' = 95.6."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "medgemma2_grounded_clinical_qa_acc",
+   "score": 90.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Grounding evaluations', row 'Grounded Clinical QA*' / Accuracy, column 'Gemma 4 26B' = 90.8."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "ehrqa",
+   "score": 97.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRQA* (text)' / Accuracy, column 'MedGemma 2 4B' = 97.4."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "ehrqa",
+   "score": 97.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRQA* (text)' / Accuracy, column 'Gemma 4 E4B' = 97.1."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "ehrqa",
+   "score": 97.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRQA* (text)' / Accuracy, column 'MedGemma 2 26B MoE' = 97.7."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "ehrqa",
+   "score": 97.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRQA* (text)' / Accuracy, column 'Gemma 4 26B' = 97.0."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "ehrqa_fhir",
+   "score": 95.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRQA* (FHIR)' / Accuracy, column 'MedGemma 2 4B' = 95.6."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "ehrqa_fhir",
+   "score": 58.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRQA* (FHIR)' / Accuracy, column 'MedGemma 1.5 4B' = 58.0."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "ehrqa_fhir",
+   "score": 94.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRQA* (FHIR)' / Accuracy, column 'Gemma 4 E4B' = 94.6."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "ehrqa_fhir",
+   "score": 95.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRQA* (FHIR)' / Accuracy, column 'MedGemma 2 26B MoE' = 95.2."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "ehrqa_fhir",
+   "score": 94.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRQA* (FHIR)' / Accuracy, column 'Gemma 4 26B' = 94.7."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "ehrnoteqa",
+   "score": 93.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRNoteQA' / Accuracy, column 'MedGemma 2 4B' = 93.7."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "ehrnoteqa",
+   "score": 80.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRNoteQA' / Accuracy, column 'MedGemma 1.5 4B' = 80.4."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "ehrnoteqa",
+   "score": 92.1,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRNoteQA' / Accuracy, column 'Gemma 4 E4B' = 92.1."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "ehrnoteqa",
+   "score": 95.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRNoteQA' / Accuracy, column 'MedGemma 2 26B MoE' = 95.0."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "ehrnoteqa",
+   "score": 94.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'EHRNoteQA' / Accuracy, column 'Gemma 4 26B' = 94.3."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "dischargeme_course_summary_llm_judge",
+   "score": 7.08,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (course summary)' / Composite score (0–10), column 'MedGemma 2 4B' = 7.08."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "dischargeme_course_summary_llm_judge",
+   "score": 5.93,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (course summary)' / Composite score (0–10), column 'MedGemma 1.5 4B' = 5.93."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "dischargeme_course_summary_llm_judge",
+   "score": 7.09,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (course summary)' / Composite score (0–10), column 'Gemma 4 E4B' = 7.09."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "dischargeme_course_summary_llm_judge",
+   "score": 7.29,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (course summary)' / Composite score (0–10), column 'MedGemma 2 26B MoE' = 7.29."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "dischargeme_course_summary_llm_judge",
+   "score": 7.31,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (course summary)' / Composite score (0–10), column 'Gemma 4 26B' = 7.31."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "dischargeme_discharge_summary_llm_judge",
+   "score": 7.35,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (discharge summary)' / Composite score (0–10), column 'MedGemma 2 4B' = 7.35."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "dischargeme_discharge_summary_llm_judge",
+   "score": 4.59,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (discharge summary)' / Composite score (0–10), column 'MedGemma 1.5 4B' = 4.59."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "dischargeme_discharge_summary_llm_judge",
+   "score": 7.26,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (discharge summary)' / Composite score (0–10), column 'Gemma 4 E4B' = 7.26."
+  },
+  {
+   "model": "google/medgemma-2-26b-a4b-it",
+   "benchmark": "dischargeme_discharge_summary_llm_judge",
+   "score": 7.58,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (discharge summary)' / Composite score (0–10), column 'MedGemma 2 26B MoE' = 7.58."
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it",
+   "benchmark": "dischargeme_discharge_summary_llm_judge",
+   "score": 7.49,
+   "unit": "score",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical record evaluations', row 'DischargeMe** (discharge summary)' / Composite score (0–10), column 'Gemma 4 26B' = 7.49."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_ehr_dataset2_lab_pdf_json_macro_f1",
+   "score": 94.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 2* (raw PDF lab reports to JSON)' / Macro F1, column 'MedGemma 2 4B' = 94.0."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "medgemma2_ehr_dataset2_lab_pdf_json_macro_f1",
+   "score": 91.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 2* (raw PDF lab reports to JSON)' / Macro F1, column 'MedGemma 1.5 4B' = 91.0."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_ehr_dataset2_lab_pdf_json_macro_f1",
+   "score": 93.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 2* (raw PDF lab reports to JSON)' / Macro F1, column 'Gemma 4 E4B' = 93.4."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_ehr_dataset2_lab_pdf_json_micro_f1",
+   "score": 92.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 2* (raw PDF lab reports to JSON)' / Micro F1, column 'MedGemma 2 4B' = 92.6."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "medgemma2_ehr_dataset2_lab_pdf_json_micro_f1",
+   "score": 88.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 2* (raw PDF lab reports to JSON)' / Micro F1, column 'MedGemma 1.5 4B' = 88.0."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_ehr_dataset2_lab_pdf_json_micro_f1",
+   "score": 92.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 2* (raw PDF lab reports to JSON)' / Micro F1, column 'Gemma 4 E4B' = 92.5."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_ehr_dataset3_lab_pdf_json_macro_f1",
+   "score": 85.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 3* (raw PDF lab reports to JSON)' / Macro F1, column 'MedGemma 2 4B' = 85.0."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "medgemma2_ehr_dataset3_lab_pdf_json_macro_f1",
+   "score": 71.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 3* (raw PDF lab reports to JSON)' / Macro F1, column 'MedGemma 1.5 4B' = 71.0."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_ehr_dataset3_lab_pdf_json_macro_f1",
+   "score": 78.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 3* (raw PDF lab reports to JSON)' / Macro F1, column 'Gemma 4 E4B' = 78.6."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_ehr_dataset3_lab_pdf_json_micro_f1",
+   "score": 85.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 3* (raw PDF lab reports to JSON)' / Micro F1, column 'MedGemma 2 4B' = 85.9."
+  },
+  {
+   "model": "google/medgemma-1.5-4b-multimodal",
+   "benchmark": "medgemma2_ehr_dataset3_lab_pdf_json_micro_f1",
+   "score": 70.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 3* (raw PDF lab reports to JSON)' / Micro F1, column 'MedGemma 1.5 4B' = 70.0."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_ehr_dataset3_lab_pdf_json_micro_f1",
+   "score": 78.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'EHR Dataset 3* (raw PDF lab reports to JSON)' / Micro F1, column 'Gemma 4 E4B' = 78.7."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_prescription_dataset1_json_macro_f1",
+   "score": 83.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'Prescription Dataset 1* (prescriptions to JSON)' / Macro F1, column 'MedGemma 2 4B' = 83.3."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_prescription_dataset1_json_macro_f1",
+   "score": 83.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'Prescription Dataset 1* (prescriptions to JSON)' / Macro F1, column 'Gemma 4 E4B' = 83.3."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_prescription_dataset1_json_micro_f1",
+   "score": 83.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'Prescription Dataset 1* (prescriptions to JSON)' / Micro F1, column 'MedGemma 2 4B' = 83.8."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_prescription_dataset1_json_micro_f1",
+   "score": 83.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Document understanding evaluations (optimized for 4B)', row 'Prescription Dataset 1* (prescriptions to JSON)' / Micro F1, column 'Gemma 4 E4B' = 83.7."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_audio_dataset1_radiology_wer_lower_better",
+   "score": 10.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (radiology dictation)' / WER (%) ↓, column 'MedGemma 2 4B' = 10.6."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_audio_dataset1_radiology_wer_lower_better",
+   "score": 27.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (radiology dictation)' / WER (%) ↓, column 'Gemma 4 E4B' = 27.2."
+  },
+  {
+   "model": "google/medasr",
+   "benchmark": "medgemma2_audio_dataset1_radiology_wer_lower_better",
+   "score": 5.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (radiology dictation)' / WER (%) ↓, column 'MedASR' = 5.4."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_audio_dataset1_family_medicine_wer_lower_better",
+   "score": 11.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (family medicine dictation)' / WER (%) ↓, column 'MedGemma 2 4B' = 11.9."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_audio_dataset1_family_medicine_wer_lower_better",
+   "score": 28.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (family medicine dictation)' / WER (%) ↓, column 'Gemma 4 E4B' = 28.4."
+  },
+  {
+   "model": "google/medasr",
+   "benchmark": "medgemma2_audio_dataset1_family_medicine_wer_lower_better",
+   "score": 7.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (family medicine dictation)' / WER (%) ↓, column 'MedASR' = 7.3."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_audio_dataset1_general_internal_medicine_wer_lower_better",
+   "score": 15.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (general and internal medicine dictation)' / WER (%) ↓, column 'MedGemma 2 4B' = 15.9."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_audio_dataset1_general_internal_medicine_wer_lower_better",
+   "score": 29.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (general and internal medicine dictation)' / WER (%) ↓, column 'Gemma 4 E4B' = 29.5."
+  },
+  {
+   "model": "google/medasr",
+   "benchmark": "medgemma2_audio_dataset1_general_internal_medicine_wer_lower_better",
+   "score": 9.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (general and internal medicine dictation)' / WER (%) ↓, column 'MedASR' = 9.5."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "medgemma2_audio_dataset1_internal_medicine_wer_lower_better",
+   "score": 17.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (internal medicine dictation)' / WER (%) ↓, column 'MedGemma 2 4B' = 17.6."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "medgemma2_audio_dataset1_internal_medicine_wer_lower_better",
+   "score": 43.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (internal medicine dictation)' / WER (%) ↓, column 'Gemma 4 E4B' = 43.2."
+  },
+  {
+   "model": "google/medasr",
+   "benchmark": "medgemma2_audio_dataset1_internal_medicine_wer_lower_better",
+   "score": 10.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Audio Dataset 1* (internal medicine dictation)' / WER (%) ↓, column 'MedASR' = 10.2."
+  },
+  {
+   "model": "google/medgemma-2-e4b-it",
+   "benchmark": "eye_gaze_cxr_dictation_wer_lower_better",
+   "score": 7.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Eye Gaze (chest X-ray dictation)' / WER (%) ↓, column 'MedGemma 2 4B' = 7.3."
+  },
+  {
+   "model": "google/gemma-4-e4b-it",
+   "benchmark": "eye_gaze_cxr_dictation_wer_lower_better",
+   "score": 24.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Eye Gaze (chest X-ray dictation)' / WER (%) ↓, column 'Gemma 4 E4B' = 24.2."
+  },
+  {
+   "model": "google/medasr",
+   "benchmark": "eye_gaze_cxr_dictation_wer_lower_better",
+   "score": 5.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/google/medgemma-2-E4B-it",
+   "_note": "MedGemma 2 model card (HF google/medgemma-2-E4B-it, identical on google/medgemma-2-26B-A4B-it), table 'Medical audio evaluations (available in 4B only)', row 'Eye Gaze (chest X-ray dictation)' / WER (%) ↓, column 'MedASR' = 5.2."
+  }
+ ]
+}

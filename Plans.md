@@ -3,6 +3,13 @@
 ## Current Status: Session 292b — sweep follow-ups: April–May gap, leftover papers, official boards (2026-10-03)
 **3,677 models · 6,204 benchmarks · 46,885 scores** (export counts; S179–S259 entries live in git log / changelog.json)
 
+### 2026-12-04 Session 328 — Qwen4-35B-A3B (first open Qwen4) + MedGemma 2 (E4B / 26B-A4B) (+4 models, +26 benchmarks, +183 scores)
+- Qwen4-35B-A3B (`alibaba/qwen4-35b-a3b`, Apache 2.0, 35B/3B MoE + 20B n-gram + 2B MTP, 1M ctx): model-card figure (12 panels × 4 models; read from the 5400×3600 PNG, blog Frontier List chart matches) + AA model object (II v5.0.2 24.7, TB 4.1 21.2, FrontierCode-AA 2.0 16.1, Briefcase 1486, AutomationBench 57.9, MMMU-Pro 76.3, $0.06/$0.36). Inkling 2 Mini values from Qwen's chart on `*_rerun_qwen4_35b` ids unless the card cites AA/Mercor.
+- MedGemma 2 (`google/medgemma-2-e4b-it`, `google/medgemma-2-26b-a4b-it`; HAI-DEF, Gemma 4 base): all 7 card tables (imaging, text, agentic, grounding, EHR, document extraction, dictation WER) incl. MedGemma 1.5 4B / Gemma 4 E4B / Gemma 4 26B / MedASR columns; 16 new medical ids (AgentEHR, ClinSeek, EHRQA-FHIR, DischargeMe LLM-judge, internal extraction/dictation sets).
+- Not ingested: kingy.ai local 12-attempt tests, HF blog TRL cyber-defense demo (12 tasks), Ollama's differing 26B agent numbers, OrcaRouter commentary (no new values), Vertex Model Garden (login).
+- 3 conflicts kept as stored: AA Briefcase drift for Qwen3.8-Flash-Next / 27B (card 1567 / 1391 vs DB 1597.21 / 1403.13), MMLU Med 69.6 vs 69.7 (MedGemma 1.5).
+- Dashboard: Medical (MedGemma 2 + agent/EHR suites), Cyber-Coding, Sovereign CN, Frontier Compare (Qwen4-35B-A3B), enrichment lineage.
+
 ### 2026-12-04 Session 327b — gap audit of the S327 sources (+6 models, +520 benchmarks, +4,202 scores)
 - CellGemma report: 15 more per-setting tables (A.10 k=10/50, A.11 overlap n=50/100/200/500/N, A.12 PR-AUC, A.14 direction, A.15 recall, A.16 Spearman LFC, A.17–A.20 MMD/W1 k=20/100) for all 32 settings + TISCH2 — 3,345 values each checked against its raw PDF line; Fig A.11 MMD/W1 normalized recovery; §2.2 Pearson Δ NR on the 6 shared cytokine settings.
 - Amazon Ergo charts: held-out loss + compute efficiency for the 4 remaining base models (DeepSeek V3.1/V3 Base, Nemotron 3 Ultra base, Nova 2 base — size not stated).

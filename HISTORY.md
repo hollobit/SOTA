@@ -1,5 +1,8 @@
 # LLM Benchmark SOTA Dashboard — Work History
 
+## 2026-12-04 (Session 328): Qwen4-35B-A3B, MedGemma 2
+- Qwen4-35B-A3B model-card benchmark figure + AA model object; MedGemma 2 E4B / 26B-A4B card tables (7 tables, imaging to dictation). +4 models, +26 benchmarks, +183 scores; 3 conflicts kept as stored.
+
 ## 2026-12-04 (Session 327b): S327 source gap audit
 - CellGemma report 15 more metric tables (all settings + TISCH2) and normalized-recovery figures; Ergo base-model loss/efficiency; AA FrontierPhysics + PersonalityBench indices + field fills; Vals per-task fills; Apple AFM 3 human-eval charts and TTS MOS; Solar Decide / Flash. +6 models, +520 benchmarks, +4,202 scores; 45 conflicts kept as stored.
 

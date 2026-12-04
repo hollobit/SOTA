@@ -460,6 +460,7 @@ var FrontierCompare = {
         'alibaba/qwen3.8-max',  // 2026-07-19 S231 — Qwen3.8-Max flagship (Terminal-Bench 2.1 86.6, GPQA-D 92.6, multimodal); Timeline frontier currency
         'alibaba/qwen3.8-flash-next',  // 2026-08-26 S251 — Qwen3.8-Flash-Next (125B/6B hybrid GDN+QSA MoE, GPQA-D 91.7, LiveCodeBench-v6 91.9); Timeline frontier
         'alibaba/qwen3.8-2.4t-a95b',  // 2026-08-15 S245 — Qwen3.8-2.4T-A95B open-weight base (2.4T total / 95B active MoE); Timeline frontier
+        'alibaba/qwen4-35b-a3b',  // 2026-12-04 S328 — first open Qwen4 (35B/3B MoE + 20B n-gram, 1M ctx, Apache 2.0): DeepSWE v1.1 61.8, AA II v5.0.2 24.7; Timeline frontier
         'alibaba/qwen3.8-27b',  // 2026-08-15 S245 — Qwen3.8-27B dense/mid-size; Timeline frontier
         'alibaba/qwen3.7-max',
         'alibaba/qwen3.7-max-preview',
