@@ -25,10 +25,16 @@ window.Price = (function () {
     // real coverage among priced models are shown (computed in init()); the
     // dropdown/axis show the category in parentheses after the name.
     var METRICS = [
-        // 종합 (composite) — first entry is the dropdown default
+        // 종합 (composite) — first entry is the dropdown default.
+        // AA v5.0.2 is the live AA version (S329); v5.0 keeps the wider
+        // pre-v5.0.2 roster, v4.3 the Sept–Oct 2026 roster.
+        ['aa_intelligence_index_v5_0_2', 'AA Intelligence Index v5.0.2', '종합'],
+        ['aa_intelligence_index_v5_0', 'AA Intelligence Index v5.0', '종합'],
         ['aa_intelligence_index_v4_3', 'AA Intelligence Index v4.3', '종합'],
         ['aa_intelligence_index',    'AA Intelligence Index (AAII)', '종합'],
         ['aa_intelligence_index_v4_2', 'AA Intelligence Index v4.2', '종합'],
+        ['vals_index_v2_3',          'Vals Index v2.3', '종합'],
+        ['vals_index_v2_2_2612',     'Vals Index v2.2 (2612)', '종합'],
         ['epoch_capabilities_index', 'Epoch Capabilities Index (ECI)', '종합'],
         ['llm_stats_index',          'LLM-Stats Index', '종합'],
         // 추론 (reasoning)
@@ -40,6 +46,9 @@ window.Price = (function () {
         ['frontiermath',             'FrontierMath', '추론'],
         ['livebench',                'LiveBench', '추론'],
         ['critpt',                   'CritPt', '추론'],
+        ['critpt_v2_hard_aa',        'CritPt v2 Hard (AA)', '추론'],
+        ['hle_diamond_aa',           'HLE Diamond (AA)', '추론'],
+        ['aa_omniscience_v1_1_index', 'AA Omniscience v1.1 (지식·환각)', '추론'],
         ['simplebench',              'SimpleBench', '추론'],
         // 코딩 (coding)
         ['swe_bench_verified',       'SWE-bench Verified', '코딩'],
@@ -49,11 +58,18 @@ window.Price = (function () {
         ['aider_polyglot',           'Aider Polyglot', '코딩'],
         ['deepswe_1_1',              'DeepSWE 1.1', '코딩'],
         ['terminal_bench_4_0_aa',    'Terminal-Bench 4.0 (AA)', '코딩'],
+        ['terminal_bench_4_1_aa',    'Terminal-Bench 4.1 (AA)', '코딩'],
+        ['terminal_bench_4_1_cheating_adjusted', 'Terminal-Bench 4.1 (cheating-adjusted)', '코딩'],
+        ['aa_coding_agents_index_2611', 'AA Coding Agents Index (2611)', '코딩'],
         // 에이전트 (agent)
         ['gaia',                     'GAIA', '에이전트'],
         ['osworld_verified',         'OSWorld-Verified', '에이전트'],
         ['browsecomp',               'BrowseComp', '에이전트'],
         ['tau2_telecom',             'τ²-Bench Telecom', '에이전트'],
+        ['tau2_banking_aa',          'τ²-Bench Banking (AA)', '에이전트'],
+        ['gdpval_aa_v2_1_elo',       'GDPval-AA v2.1 (Elo)', '에이전트'],
+        ['aa_briefcase_v1_1',        'AA Briefcase v1.1', '에이전트'],
+        ['apex_agents_v1_1_pass1',   'APEX-Agents v1.1 (pass@1)', '에이전트'],
         // 사이버 (cyber)
         ['aa_cyber_index_v1',        'AA Cyber Index v1', '사이버'],
         ['cybench',                  'Cybench (CTF)', '사이버'],
@@ -289,7 +305,7 @@ window.Price = (function () {
         _wire();
         if (!_scoreIdx[PRICE_IDS.output]) _scoreIdx = _idx(App && App.data ? App.data.scores : []);
 
-        var metric = _val('price-metric', 'aa_intelligence_index_v4_3');
+        var metric = _val('price-metric', 'aa_intelligence_index_v5_0_2');
         var basis  = _val('price-basis', 'output');
         var months = parseInt(_val('price-period', '12'), 10) || 12;
         var vendorF = _val('price-vendor', 'all');

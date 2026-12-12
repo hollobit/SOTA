@@ -3,6 +3,13 @@
 ## Current Status: Session 292b — sweep follow-ups: April–May gap, leftover papers, official boards (2026-10-03)
 **3,677 models · 6,204 benchmarks · 46,885 scores** (export counts; S179–S259 entries live in git log / changelog.json)
 
+### 2026-12-12 Session 330 — Price tab refresh: official pricing re-check, price fixes, AA v5.0.2 default metric (80 price rows, 28 models)
+- Checked stored prices against the OpenAI, Google, Anthropic and xAI pricing pages and the OpenRouter models API (read 2026-12-12).
+- Fixed: GPT-5.6 Sol/Terra/Luna Pro had output and cached-input swapped in the S275 file (corrected in place); Gemini 4 Argon introductory $2/$10 ended → $4/$20/$0.20 (deprecated 2026-12-15, routes to Carbon); Sonnet 5.5 effort entries cached $0.20 → $0.10.
+- Filled: GPT-6.3 Astra low–xhigh, GPT-5.6 *-max, Grok 4.7 medium, Gemini 3.7 Flash low/medium, Mistral Large 4 Preview high, Kimi K3.1 Pro high (base-model rates), Gemini 3.8 Live, 9 OpenRouter-only prices.
+- Not changed: 54 open-weight models whose OpenRouter default routed price differs (provider routing churn); Gemini Robotics ER 2 keeps $2/$10 (page shows a $1/$5 promo through 2026-12-31); GPT-6.3 Astra Persistent (no separate rate published).
+- Price tab: default Y metric AA II v5.0.2; added AA v5.0, Vals Index v2.3 / v2.2 (2612), CritPt v2 Hard (AA), HLE Diamond (AA), AA Omniscience v1.1, TB 4.1 (AA, cheating-adjusted), AA Coding Agents (2611), τ²-Banking (AA), GDPval-AA v2.1, AA Briefcase v1.1, APEX-Agents v1.1.
+
 ### 2026-12-12 Session 329 — GPT-6.3 Astra (card + launch + AA/Vals/OpenRouter/Plotly), Kakao Kanana-2-o 1.3B + Kanana-2-v-decide 3B (+12 models, +191 benchmarks, +813 scores)
 - GPT-6.3 Astra (`openai/gpt-6.3-astra` = max; `-low/-medium/-high/-xhigh`; `-persistent` = Persistent mode 24h): system card Tables 2–26 + prose (bio Tables 6/7 by workflow phase, updated cyber refusal/utility = new `_v2` ids, ExploitBench Internal Port rescored as Chrome ACE = new id, audio/video safety, refreshed user-flagged factuality set, Static Alignment Auditing + eval-awareness columns, CoT-Control Hard-Math). Launch table with cost per task, medium-effort AA charts, TB 4.1 per-effort Vega data (GPT-6.2 Astra effort entries too), LVBench, KernelGen 1P v4, internal open math problems. AA object (II v5.0.2 64.03), Vals page (27 tasks, Vals Index v2.3 71.74), OpenRouter batch/cache-write prices, Plotly DAB 39/43.
 - Comparator re-reports that differ from stored rows → `*_rerun_gpt63_card` (74 rows: GPQA, SHP2, Sandbox Bench, prod_disallowed / U18 / image-input re-grades, HealthBench Professional length-adjusted, Table 24 alignment, CoT-Control).

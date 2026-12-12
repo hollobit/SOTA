@@ -1,5 +1,8 @@
 # LLM Benchmark SOTA Dashboard — Work History
 
+## 2026-12-12 (Session 330): Price tab refresh
+- Official pricing pages (OpenAI, Google, Anthropic, xAI) + OpenRouter re-checked: GPT-5.6 Pro swapped prices fixed, Gemini 4 Argon post-promo $4/$20, Sonnet 5.5 effort cache rate, 28 models filled or corrected (80 rows). Price tab default metric AA II v5.0.2 plus 16 newer metrics.
+
 ## 2026-12-12 (Session 329): GPT-6.3 Astra, Kanana-2-o / Kanana-2-v-decide
 - GPT-6.3 Astra system card (Tables 2–26), launch post charts, AA, Vals, OpenRouter, Plotly DAB; per-effort and Persistent-mode entries; comparator re-reports on *_rerun_gpt63_card. Kakao Kanana-2-o-1.3b card tables and Kanana-2-v-decide decision results. +12 models, +191 benchmarks, +813 scores; 18 conflicts kept as stored.
 
