@@ -1,5 +1,8 @@
 # LLM Benchmark SOTA Dashboard — Work History
 
+## 2026-12-12 (Session 329): GPT-6.3 Astra, Kanana-2-o / Kanana-2-v-decide
+- GPT-6.3 Astra system card (Tables 2–26), launch post charts, AA, Vals, OpenRouter, Plotly DAB; per-effort and Persistent-mode entries; comparator re-reports on *_rerun_gpt63_card. Kakao Kanana-2-o-1.3b card tables and Kanana-2-v-decide decision results. +12 models, +191 benchmarks, +813 scores; 18 conflicts kept as stored.
+
 ## 2026-12-04 (Session 328): Qwen4-35B-A3B, MedGemma 2
 - Qwen4-35B-A3B model-card benchmark figure + AA model object; MedGemma 2 E4B / 26B-A4B card tables (7 tables, imaging to dictation). +4 models, +26 benchmarks, +183 scores; 3 conflicts kept as stored.
 

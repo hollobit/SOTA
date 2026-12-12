@@ -34,6 +34,8 @@ var Sovereign = {
                 // 2026-07-27 S212f — Kanana 2 SLM (1.3B/3B, base+instruct)
                 'kakao/kanana-2-3b-instruct', 'kakao/kanana-2-3b-base',
                 'kakao/kanana-2-1.3b-instruct', 'kakao/kanana-2-1.3b-base',
+                // 2026-12-11 S329 — Kanana-2-o 1.3B on-device omni (KoOCRBench 93.36, KMMAU 76.32, KoALa 70.60) + 2026-11-06 Kanana-2-v-decide 3B decision model
+                'kakao/kanana-2-o-1.3b', 'kakao/kanana-2-v-decide-3b-2611',
                 // 2026-08-02 S226 — recently-added Korean models missing from Sovereign
                 'kakao/kanana-2-30b-a3b-instruct-2601',  // Kanana 2 30B-A3B instruct flagship (13 scores)
                 'naver/hyperclova-x-seed-think-14b',     // Naver HyperCLOVA-X SEED Think 14B, May 2026 (15 scores)
@@ -633,6 +635,7 @@ var Sovereign = {
         'lg/k-exaone-2.0-750b-a37b': '2026-07-31',
         'krafton/ax-k2-raon-speech-21b-a3b': '2026-07',
         'kakao/kanana-2-1.3b-instruct': '2026-07-27', 'kakao/kanana-2-1.3b-base': '2026-07-27',
+        'kakao/kanana-2-o-1.3b': '2026-12-11', 'kakao/kanana-2-v-decide-3b-2611': '2026-11-06',
         // Korea — others
         'ncsoft/varco-vision-2.0-14b': '2025-07', 'ncsoft/llama-varco-8b': '2024-09',
         'trillionlabs/tri-70b': '2026-06', 'trillionlabs/tri-21b': '2025-02', 'trillionlabs/tri-7b': '2025-04',
@@ -1129,6 +1132,7 @@ var Sovereign = {
         'lg/k-exaone-2.0-750b-a37b': 750,
         'krafton/ax-k2-raon-speech-21b-a3b': 21,
         'kakao/kanana-2-1.3b-instruct': 1.3, 'kakao/kanana-2-1.3b-base': 1.3,
+        'kakao/kanana-2-o-1.3b': 1.53, 'kakao/kanana-2-v-decide-3b-2611': 3.67,
         // AI21 Jamba family — names don't carry the size suffix
         'ai21/jamba-large-1.5': 398, 'ai21/jamba-large-1.7': 398,
         'ai21/jamba-1.6-large': 398, 'ai21/jamba-1.6-mini': 52,

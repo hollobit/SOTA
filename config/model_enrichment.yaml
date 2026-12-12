@@ -4700,3 +4700,54 @@ models:
       training_method: medical post-training from Gemma 4 26B-A4B; no architecture change
     links:
       model_card: https://huggingface.co/google/medgemma-2-26B-A4B-it
+  openai/gpt-6.3-astra:
+    _sources:
+    - https://openrouter.ai/openai/gpt-6.3-astra
+    - https://deploymentsafety.openai.com/gpt-6-3-astra
+    links:
+      homepage: https://openai.com
+      system_card: https://deploymentsafety.openai.com/gpt-6-3-astra
+      blog: https://openai.com/index/introducing-gpt-6-3-astra/
+    pricing:
+      input: 8.0
+      output: 40.0
+      cached_input: 0.4
+      cache_write: 10.0
+      long_context_over_272k_input: 16.0
+      long_context_over_272k_output: 60.0
+      batch_input: 4.0
+      batch_output: 20.0
+    safety:
+      openai_preparedness_cyber: critical
+      openai_preparedness_bio: high
+      openai_preparedness_ai_self_improvement: high
+  openai/gpt-6.3-astra-persistent:
+    _sources:
+    - https://deploymentsafety.openai.com/gpt-6-3-astra
+    lineage:
+      base_model_id: openai/gpt-6.3-astra
+      training_method: same weights as GPT-6.3 Astra; Persistent mode lets one request run longer than the Max effort budget (OpenAI evaluations used a 24-hour simulated-time budget)
+    pricing:
+      input: 8.0
+      output: 40.0
+  kakao/kanana-2-o-1.3b:
+    _sources:
+    - https://huggingface.co/kakaocorp/kanana-2-o-1.3b
+    lineage:
+      base_model_id: kakao/kanana-2-1.3b-instruct
+      training_method: omnimodal extension of Kanana-2-1.3B-instruct with kanana-2-vision-encoder-tiny (98.7M) and kanana-2-audio-encoder-tiny (122M) plus projectors; speech, image and tool-calling instruction tuning
+    links:
+      model_card: https://huggingface.co/kakaocorp/kanana-2-o-1.3b
+      blog: https://tech.kakao.com/posts/853
+    license_terms:
+      name: Kanana Open License
+  kakao/kanana-2-v-decide-3b-2611:
+    _sources:
+    - https://huggingface.co/kakaocorp/kanana-2-v-decide-3b-2611
+    lineage:
+      training_method: decision (System One) model built on Kanana-2-v-3b (Kanana-2-3b LM + 0.49B Kanana vision encoder); answers by softmax over cosine similarity of question/state and answer embeddings, no text generation
+    links:
+      model_card: https://huggingface.co/kakaocorp/kanana-2-v-decide-3b-2611
+      blog: https://tech.kakao.com/posts/846
+    license_terms:
+      name: Kanana Open License

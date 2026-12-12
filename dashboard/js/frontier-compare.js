@@ -334,6 +334,7 @@ var FrontierCompare = {
         // 2026-11-18 S325
         'google/gemini-4-neon',  // 2026-11-18 — Gemini 4 Neon (adapted from Carbon); base = xhigh: AAII v5.0.1 61.4 (#3), AA Coding Agent Index 58.6 (#1, Antigravity CLI), Vals Index 70.87 (#2), SWE-sweep 39.0 (provider harness), GraphWalks 95.2, SEC-bench Pro 90.5, WebExploitBench 51.26, AA-Briefcase presentation 1771; $3/$15
         // 2026-11-17 S322
+        'openai/gpt-6.3-astra',  // 2026-12-11 S329 — AA II v5.0.2 64.0 (max), Vals Index v2.3 71.74 (#1), TB 4.1 67.3, Harvey LAB-AA 17.5, LVBench 90.6 with native video; SEC-Bench Pro 89.89, ExploitBench Internal Port 90.0, KernelGen 1P 90.04, NanoGPT 89.43, OECI 171.8; Persistent mode (24h); $8/$40
         'openai/gpt-6.2-astra',  // 2026-11-17 — AAII v5 62.1 (max), ALE v1.1 77.61, TB-Science 77.1, Vals Science 68.4, BenchCAD 82.5, AA-3D Elo 1318 (#1); SEC-Bench Pro 86.75, ExploitBench Internal Port 53.5; first OpenAI release at High AI self-improvement; $8/$40
         'openai/gpt-6.2-sol',  // 2026-11-17 — AAII v5 57.3 (max), ALE v1.1 73.04, TB-Science 68.0, SEC-Bench Pro 88.34, ExploitBench Internal Port 50.5; Plotly DataAnalyticsBench 40/43; $2/$10 (same as GPT-6.1 Sol)
         // 2026-11-16 S321

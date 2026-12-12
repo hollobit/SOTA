@@ -720,6 +720,8 @@ var CyberCoding = {
         'google/gemini-4-neon',
         // 2026-11-17 S322 — GPT-6.2 Astra / Sol (SEC-Bench Pro 86.75 / 88.34, ExploitBench Internal Port 53.5 / 50.5, Sandbox Bench v2 36.4 / 25.0, PatchBench 79.7 / 75.6, SecureSWE 65.7 / 55.6)
         'openai/gpt-6.2-astra', 'openai/gpt-6.2-sol',
+        // 2026-12-11 S329 — GPT-6.3 Astra (Critical cyber: SEC-Bench Pro 89.89, ExploitBench Internal Port Chrome ACE 90.0, Sandbox Bench 29.5 / 40.9 persistent; TB 4.1 67.3 launch / 71.72 Vals / 66.2 AA, FrontierCode-AA 2.0 48.4, Vals Code Migration 91.83)
+        'openai/gpt-6.3-astra', 'openai/gpt-6.3-astra-persistent',
         // 2026-11-16 S321 — Qwen4-Max (DeepSWE v1.1 75.7, TB 4.0 AA 48.5, CodeArena 1750, Last Secure Code Bench func+sec 31.8)
         'alibaba/qwen4-max',
         // 2026-12-04 S328 — Qwen4-35B-A3B open (DeepSWE v1.1 61.8, NL2Repo 51.7, TB 4.1 AA 21.2)
