@@ -3,6 +3,13 @@
 ## Current Status: Session 292b — sweep follow-ups: April–May gap, leftover papers, official boards (2026-10-03)
 **3,677 models · 6,204 benchmarks · 46,885 scores** (export counts; S179–S259 entries live in git log / changelog.json)
 
+### 2026-12-13 Session 331 — RSI-Exam 1.0 + Mini-Frontier-Lab (+3 models, +54 benchmarks, +694 scores)
+- RSI-Exam 1.0 (`rsi_exam_v1_0_*`; 80 tasks, starter 0 / reference 60 / ceiling 100, 19 systems): Table 2 (all/public/private + 6 domains), Table 3 placement (first/top-2/bottom-2/last/avg rank), Fig 6 domain z-scores, Fig 7 visible mean + visible→hidden decrease (Sol 49.0 / Argon 49.4 labels resolved by the printed decrease), Fig 10 low-scoring rollouts (sum 205), Fig 12 strong-start (4 systems), site effdata10 cost/time/output tokens, Sec 5.5 agent steps (4 systems). Kept separate from RSI-Exam 0.1 (88 tasks, 0.6 reference).
+- Mini-Frontier-Lab (`mfl_*`; Meta, 29 LLM R&D tasks on one 8-GPU node): Frontier score / rate pass@1 / pass@2 / median hours / cost per trial from the site data (9 agents incl. Gemini 4 Neon, 26/29 tasks graded), paper Table 2 medians (turns, tokens), Fig 7 stage averages, Table 11 full-loop checkpoint (mini-AA, GSM8K, IFEval, HumanEval, chat win rate, bpb, agent hours), Table 3 meta-task changes.
+- New models: `minimax/m4` (2026-12-03, 2.74T/66B MoE, weights pending), `zhipu/glm-5.4` (2026-11-23, Loop Transformer), `bytedance/doubao-seed-evolving` (rolling id; separate from seed-evolving-0909).
+- Not ingested: MFL Table 14 (other boards' scores, secondary), RSI-Exam per-task scores (HF rollouts), jev-engineering working note (no model scores; Resources reference only). Follow-up: MiniMax M4 technical report benchmarks (PDF stored, not yet read).
+- Dashboard: Agent tab (RSI-Exam 1.0 / MFL ids + 3 models), Frontier Compare / Timeline (MiniMax M4, GLM-5.4), Resources (5 entries), seed_sources (9 URLs).
+
 ### 2026-12-12 Session 330 — Price tab refresh: official pricing re-check, price fixes, AA v5.0.2 default metric (80 price rows, 28 models)
 - Checked stored prices against the OpenAI, Google, Anthropic and xAI pricing pages and the OpenRouter models API (read 2026-12-12).
 - Fixed: GPT-5.6 Sol/Terra/Luna Pro had output and cached-input swapped in the S275 file (corrected in place); Gemini 4 Argon introductory $2/$10 ended → $4/$20/$0.20 (deprecated 2026-12-15, routes to Carbon); Sonnet 5.5 effort entries cached $0.20 → $0.10.

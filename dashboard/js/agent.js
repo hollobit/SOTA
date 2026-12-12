@@ -421,6 +421,9 @@ var Agent = (function() {
                 'forte', 'rwsearch', 'aa_briefcase',
                 // 2026-07-09 S176 — Agents' Last Exam ALE-V1 + GPT-5.6 card general/AI-R&D benches
                 'agents_last_exam', 'agents_last_exam_score', 'agents_last_exam_v1_1', 'toolathlon', 'posttrainbench_lite',
+                // 2026-12-13 S331 — RSI-Exam 1.0 (80 tasks, 0/60/100 scale) + Mini-Frontier-Lab (Meta, 29 LLM R&D tasks on 8 GPUs)
+                'rsi_exam_v1_0_full', 'rsi_exam_v1_0_public', 'rsi_exam_v1_0_private', 'rsi_exam_v1_0_visible_to_hidden_drop_pct_lower_better', 'rsi_exam_v1_0_avg_spend_usd_lower_better',
+                'mfl_frontier_score', 'mfl_frontier_rate_pass1', 'mfl_fullloop_mini_aa_index', 'mfl_metatask_mean_change',
                 'rsi_index', 'internal_research_debugging', 'kernelgen_1p', 'big_finance_bench', 'management_consulting_tasks_internal',
                 // 2026-07-10 S180 — backfilled arxiv agentic benches (CoffeeBench in coding; these two here)
                 'rng_bench', 'mapf_frozenlake',
@@ -524,6 +527,10 @@ var Agent = (function() {
         'minimax/m3',
         // 2026-10-19 S311 — MiniMax M3.1 Flash (AutomationBench 62.2, BankerToolBench 76.2, ALE 29.6, OSWorld 2.0 61.7)
         'minimax/m3.1-flash',
+        // 2026-12-13 S331 — RSI-Exam 1.0 systems new to the DB (MiniMax M4 36.1, GLM-5.4 35.2, Doubao-Seed-Evolving 27.3)
+        'minimax/m4',
+        'zhipu/glm-5.4',
+        'bytedance/doubao-seed-evolving',
         // 2026-10-23 S314 — Kimi K3.1 Pro (GDPval-AA 1846 #3, AutomationBench-AA 73.3, OfficeQA Pro v2 64.4, BrowseComp 92.1)
         'moonshot/kimi-k3.1-pro',
         // 2026-06-09 S65 — Claude Fable 5 + Mythos 5 (Toolathlon 61.7 NEW SOTA, OSWorld 85 NEW SOTA, BrowseComp 88)
@@ -602,6 +609,9 @@ var Agent = (function() {
         { id: 'aa_agentic_index',     label: 'AA Agentic Index' },
         { id: 'vals_index_sep2026',   label: 'Vals Index v2.1' },
         { id: 'arena_agent_net_improvement', label: 'Agent Arena (net improvement %)' },
+        // 2026-12-13 S331 — RSI benchmarks
+        { id: 'rsi_exam_v1_0_full',   label: 'RSI-Exam 1.0 (80 tasks)' },
+        { id: 'mfl_frontier_score',   label: 'Mini-Frontier-Lab (Frontier score)' },
         { id: 'tobench_avg',          label: 'TOBench' },
         { id: 'dynamicmcpbench_pass1', label: 'DynamicMCPBench' },
         { id: 'thinkingbox_bench',    label: 'ThinkingBox-Bench' },

@@ -417,6 +417,7 @@ var FrontierCompare = {
         'deepseek/deepseek-v4-pro-0813',  // 2026-08-13 S242 — SWE-Verified 73.6, SWE-Pro 52.1, Terminal-2 59.1; $0.435/$0.87, 1M ctx
         'deepseek/deepseek-v4.1-flash',  // 2026-09-10 S278 — 552B CED MoE 8B/16B active; TB2.1 90.6, DeepSWE 74.2, CyberGym 88.1, Codeforces 3471
         'deepseek/deepseek-v4.1-flash-1017',  // 2026-10-17 S310 — V4.1-Flash minor update (deepseek-flash); TB4.0 42.3, DeepSWE 77.0, ProgramBench 29.1, HLE 42.6
+        'minimax/m4',  // 2026-12-03 S331 — MiniMax M4 (2.74T/66B MoE, 1M ctx, weights pending); RSI-Exam 1.0 36.1 (#11), strong-start mean change -1.1
         'minimax/m3.1-flash',  // 2026-10-19 S311 — MiniMax M3.1 Flash ($0.15/$0.60); AA II 42.4, DeepSWE 73.7, CyberGym 82.2, OSWorld 2.0 61.7, ALE 29.6
         'amazon/ergo-1.0',  // 2026-12-01 S327 — Amazon Ergo 1.1T-A55B open weights; AA II v5.0.2 38.0, DeepSWE 74.2, TB4.0 46.2, FrontierSWE v2 31.5
         'stepfun/step-5',  // 2026-11-30 S327 — Step 5 (600B-A27B); AA II v5.0.2
@@ -455,6 +456,7 @@ var FrontierCompare = {
         'moonshot/kimi-k2.5',
         'zhipu/glm-5',
         'zhipu/glm-5.1',
+        'zhipu/glm-5.4',  // 2026-11-23 S331 — GLM-5.4 Loop Transformer flagship (Coding Plan 11-23, API 12-02); RSI-Exam 1.0 35.2 (#13, open-weight at paper release)
         'zhipu/glm-5.3',  // 2026-08-14 S246 — frontier coding + emergent cyber; GDPval-AA Elo 1769, Terminal-Bench 2.1 88.2, CyberGym 84.5, ExploitBench 54.4
         'zhipu/glm-5.3-flash',  // 2026-08-26 S253 — first multimodal GLM-5 (320B/18B MoE, 1M ctx, MIT); GDPval-AA Elo 1773, Terminal-Bench 2.1 84.3, GPQA-D 91.2
         'zhipu/glm-5.2',  // 2026-06-17 S137 — AAII v4.1 51 open-weights leader (744B/40B MoE MIT)

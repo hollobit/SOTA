@@ -1,5 +1,8 @@
 # LLM Benchmark SOTA Dashboard — Work History
 
+## 2026-12-13 (Session 331): RSI-Exam 1.0, Mini-Frontier-Lab, MiniMax M4 / GLM-5.4 / Doubao-Seed-Evolving
+- RSI-Exam 1.0 (arXiv 2612.12838 + rsi-exam.ai effdata10) and Mini-Frontier-Lab (Meta, arXiv 2612.17333 + mini-frontier-lab.ai data): 3 new models, 54 new benchmarks, 694 scores. Paper PDFs and the MiniMax M4 technical report stored in resource/.
+
 ## 2026-12-12 (Session 330): Price tab refresh
 - Official pricing pages (OpenAI, Google, Anthropic, xAI) + OpenRouter re-checked: GPT-5.6 Pro swapped prices fixed, Gemini 4 Argon post-promo $4/$20, Sonnet 5.5 effort cache rate, 28 models filled or corrected (80 rows). Price tab default metric AA II v5.0.2 plus 16 newer metrics.
 
