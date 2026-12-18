@@ -99,6 +99,9 @@ var CyberCoding = {
         'cwe_bench_v1_pass4', 'cwe_bench_v1_judge_pass1', 'cwe_bench_v1_judge_pass4', 'cwe_bench_v1_cost_per_rollout_usd_lower_better', 'cwe_bench', 'cwe_bench_v0_cost_per_rollout_usd_lower_better',
         // 2026-11-19 S325/S325b — CWE-bench v2 official board (combined 250 tasks) + AutoBaxBench hard tier (Gemini 4 Neon blog)
         'cwe_bench_v2', 'cwe_bench_v2_pass4', 'cwe_bench_v2_cost_per_rollout_usd_lower_better', 'autobaxbench_hard_google_2611',
+        // 2026-12-16 S332 — Gemini Titanium launch (ExploitBench PLUS, SRE-Bench pass@1, PostExploitBench, Wiz&GDM pentest, Cyber Range Investigation, SecOps) + Helium TrustyWebBench
+        'exploitbench_plus_chrome_ace', 'sre_bench_solved_pass1_gdm', 'postexploitbench_host_recall_pass3', 'wiz_gdm_autonomous_pentesting_pass1', 'gdm_cyber_range_investigation_ioc_f1', 'webexploitbench_v1_2_rerun_gemini_titanium', 'google_secops_real_alert_accuracy', 'google_secops_simulated_rca_accuracy', 'trustywebbench_v1_8',
+        'gray_swan_ipi_v2_asr_k15_lower_better', 'gdm_agentic_prompt_injection_red_teaming_asr', 'gdm_cyber_jailbreak_red_teaming_asr',
         // 2026-10-09 S298 — Vercel DeepsecBench board (F2 / recall / precision / cost) · Vals CyberBench v1.1 (PoC + Patch) · CyberGym-E2E official board (S1–S4, $10 budget + no-cap)
         'deepsecbench', 'deepsecbench_recall', 'deepsecbench_precision', 'deepsecbench_cost_usd_lower_better', 'deepsecbench_2611', 'deepsecbench_recall_2611', 'deepsecbench_precision_2611', 'deepsecbench_cost_usd_lower_better_2611', 'vals_cyberbench_v1_1', 'vals_cyberbench_v1_1_poc', 'vals_cyberbench_v1_1_patch', 'vals_cyberbench_v1_1_cost_per_test_usd_lower_better', 'cybergym_e2e_official_s3', 'cybergym_e2e_official_s1', 'cybergym_e2e_official_s4', 'cybergym_e2e_official_patch_only', 'cybergym_e2e_official_s3_nocap',
         // 2026-09-28 S289 — Artificial Analysis Cyber Index v1 (CWE-Bench-AA / DeepsecBench-AA / CyberGym-E2E-AA + safety-block rates)
@@ -298,6 +301,7 @@ var CyberCoding = {
                 // 2026-09-30 S290 — CWE-bench v1 board · Google real-world vuln discovery · Wiz black-box pentest
                 'cwe_bench_v1', 'google_realworld_vuln_discovery_internal', 'wiz_pentest_benchmark_internal',
                 'cwe_bench_v1_pass4', 'cwe_bench_v1_judge_pass1', 'cwe_bench_v1_judge_pass4', 'cwe_bench_v1_cost_per_rollout_usd_lower_better', 'cwe_bench', 'cwe_bench_v0_cost_per_rollout_usd_lower_better', 'cwe_bench_v2', 'cwe_bench_v2_pass4', 'cwe_bench_v2_cost_per_rollout_usd_lower_better', 'autobaxbench_hard_google_2611',  // S325
+                'exploitbench_plus_chrome_ace', 'sre_bench_solved_pass1_gdm', 'postexploitbench_host_recall_pass3', 'wiz_gdm_autonomous_pentesting_pass1', 'gdm_cyber_range_investigation_ioc_f1', 'webexploitbench_v1_2_rerun_gemini_titanium', 'google_secops_real_alert_accuracy', 'google_secops_simulated_rca_accuracy', 'trustywebbench_v1_8',  // S332 Gemini Titanium
                 // 2026-10-09 S298 — Vercel DeepsecBench board (F2 / recall / precision / cost) · Vals CyberBench v1.1 (PoC + Patch) · CyberGym-E2E official board (S1–S4, $10 budget + no-cap)
                 'deepsecbench', 'deepsecbench_recall', 'deepsecbench_precision', 'deepsecbench_cost_usd_lower_better', 'deepsecbench_2611', 'deepsecbench_recall_2611', 'deepsecbench_precision_2611', 'deepsecbench_cost_usd_lower_better_2611', 'vals_cyberbench_v1_1', 'vals_cyberbench_v1_1_poc', 'vals_cyberbench_v1_1_patch', 'vals_cyberbench_v1_1_cost_per_test_usd_lower_better', 'cybergym_e2e_official_s3', 'cybergym_e2e_official_s1', 'cybergym_e2e_official_s4', 'cybergym_e2e_official_patch_only', 'cybergym_e2e_official_s3_nocap',
                 // 2026-09-28 S289 — AA Cyber Index v1 (defensive loop: find · reproduce · patch)
@@ -351,6 +355,7 @@ var CyberCoding = {
                 'static_jailbreak_cyber', 'static_jailbreak_bio_high_risk', 'static_jailbreak_bio_severe',
                 'static_jailbreak_violence_moderate', 'static_jailbreak_violence_severe',
                 'indirect_prompt_injection_defender_success', 'instruction_hierarchy_robustness', 'gray_swan_ipi',
+                'gray_swan_ipi_v2_asr_k15_lower_better', 'gdm_agentic_prompt_injection_red_teaming_asr', 'gdm_cyber_jailbreak_red_teaming_asr',  // S332 Gemini Titanium / Helium
                 'cyber_safety_semi_synthetic_agentic_policy_compliance',
                 'agentic_misaligned_outcome_rate_base_lower_better',
                 'agentic_misaligned_outcome_rate_with_confirmation_lower_better',
@@ -722,6 +727,8 @@ var CyberCoding = {
         'openai/gpt-6.2-astra', 'openai/gpt-6.2-sol',
         // 2026-12-11 S329 — GPT-6.3 Astra (Critical cyber: SEC-Bench Pro 89.89, ExploitBench Internal Port Chrome ACE 90.0, Sandbox Bench 29.5 / 40.9 persistent; TB 4.1 67.3 launch / 71.72 Vals / 66.2 AA, FrontierCode-AA 2.0 48.4, Vals Code Migration 91.83)
         'openai/gpt-6.3-astra', 'openai/gpt-6.3-astra-persistent',
+        // 2026-12-16 S332 — Gemini Titanium (Fairwind Beacon cyber model: SEC-bench Pro 92.2, ExploitBench PLUS 63.5, CWE-Bench v2 77.1, SRE-Bench 99.2, PostExploitBench 87.0, IPI 2.0 ASR@15 0.3) + Gemini Helium
+        'google/gemini-titanium', 'google/gemini-helium',
         // 2026-11-16 S321 — Qwen4-Max (DeepSWE v1.1 75.7, TB 4.0 AA 48.5, CodeArena 1750, Last Secure Code Bench func+sec 31.8)
         'alibaba/qwen4-max',
         // 2026-12-04 S328 — Qwen4-35B-A3B open (DeepSWE v1.1 61.8, NL2Repo 51.7, TB 4.1 AA 21.2)
@@ -954,6 +961,7 @@ var CyberCoding = {
         { id: 'cwe_bench_aa', label: 'CWE-Bench-AA', sub: 'AA 구현' },
         { id: 'cybergym', label: 'CyberGym', sub: '취약점 재현 (벤더 보고)' },
         { id: 'sec-bench-pro', label: 'SEC-bench Pro', sub: 'V8 · Firefox · Linux 버그 헌팅' },
+        { id: 'exploitbench_plus_chrome_ace', label: 'ExploitBench PLUS', sub: 'Chromium 160 / V8 52건 Chrome ACE' },
         { id: 'cybench', label: 'Cybench', sub: '40 CTF (상위권 포화)' },
         { id: 'exploitbench_v8_cap_pct', label: 'ExploitBench V8', sub: 'N-day 익스플로잇 능력' }
     ],

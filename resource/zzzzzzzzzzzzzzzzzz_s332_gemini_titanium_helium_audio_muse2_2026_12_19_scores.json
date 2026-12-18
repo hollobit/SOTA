@@ -1,0 +1,2749 @@
+{
+ "_meta": {
+  "collected_at": "2026-12-19",
+  "session": "S332",
+  "sources": [
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf",
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf",
+   "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf",
+   "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf",
+   "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Live-1-Model-Card.pdf",
+   "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Live-Duplex-1-Model-Card.pdf",
+   "https://storage.googleapis.com/deepmind-media/Model-Cards/Lyria-4-Model-Card.pdf",
+   "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf",
+   "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf",
+   "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+   "https://research.meta.ai/blog/muse-video2-and-image2",
+   "https://dev.meta.ai/models/muse-video",
+   "https://dev.meta.ai/models/muse-image"
+  ],
+  "note": "Gemini Titanium (cyber), Gemini Helium, Gemini Live 1 / Live Duplex 1 / Gemini 4 Live / Live Translate, Gemini Transcribe 1 / Transcribe Live 1, Nano Banana 3, Lyria 4 (no scores), Meta Muse Video 2 / Muse Image 2 (no scores). cellcog.ai Titanium post is a secondary summary (not ingested). Scatter-only charts (Helium SWE-sweep / ALE cost curves, Live Translate Pareto, AA reasoning-vs-speed) not digitized."
+ },
+ "models": [
+  {
+   "id": "google/gemini-titanium",
+   "vendor": "Google",
+   "name": "Gemini Titanium",
+   "type": "proprietary",
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "release_date": "2026-12-16",
+   "_note": "Gemini Titanium: Google DeepMind frontier cybersecurity model announced 2026-12-16 (https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/). Access only via the Fairwind Beacon tier of the Fairwind Program (vetted critical-infrastructure operators, allied governments, authorized red-team/research providers); priced $6 / $30 per 1M input/output tokens. Builds on the Gemini 4 safety stack; cyber-misuse controls configurable for authorized testing. Cyber evals unmitigated (safety filters off) per https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf."
+  },
+  {
+   "id": "google/gemini-helium",
+   "vendor": "Google",
+   "name": "Gemini Helium",
+   "type": "proprietary",
+   "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "release_date": "2026-12-18",
+   "context_window": 1048576,
+   "_note": "Gemini Helium (model id gemini-helium), GA 2026-12-18 per Vertex AI docs (docs.cloud.google.com/gemini/platform/models/gemini/helium, 출시 단계: 정식 버전, 출시일 2026-12-18) and https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/. Fast/cost-efficient successor to Gemini 4 Hydrogen; $1.50 / $7.50 per 1M input/output tokens; 1,048,576-token combined window; thinking levels minimal..xhigh. Base id = xhigh (top thinking level, the level used for the launch table)."
+  },
+  {
+   "id": "google/gemini-live-1",
+   "vendor": "Google",
+   "name": "Gemini Live 1",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "image",
+    "video",
+    "text"
+   ],
+   "release_date": "2026-12-16",
+   "context_window": 128000,
+   "knowledge_cutoff": "2025-01",
+   "_note": "Gemini Live 1 model card (storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Live-1-Model-Card.pdf, Dec 2026): real-time speech-to-speech model, primarily based on Gemini 3 Pro with extended capabilities from Gemini 4 Hydrogen; 128K input / 64K output; knowledge cutoff Jan 2025. Announced 2026-12-16 with Gemini Live Duplex 1 (blog.google .../gemini-live-duplex-1/). Evaluated at thinking=high."
+  },
+  {
+   "id": "google/gemini-live-duplex-1",
+   "vendor": "Google",
+   "name": "Gemini Live Duplex 1",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "video",
+    "text"
+   ],
+   "release_date": "2026-12-16",
+   "context_window": 64000,
+   "knowledge_cutoff": "2025-01",
+   "_note": "Gemini Live Duplex 1 model card (Gemini-Live-Duplex-1-Model-Card.pdf, Dec 2026): full-duplex streaming audio+video conversation (talks while listening/watching); based on Gemini 3 Pro with Gemini 4 Hydrogen extensions; 64K context / 64K output; knowledge cutoff Jan 2025; English-optimized. Evaluated at default thinking=medium."
+  },
+  {
+   "id": "google/gemini-4-live",
+   "vendor": "Google",
+   "name": "Gemini 4 Live",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "image",
+    "video",
+    "text"
+   ],
+   "release_date": "2026-12",
+   "context_window": 128000,
+   "knowledge_cutoff": "2025-01",
+   "_note": "Gemini 4 Audio model card (Gemini-4-Audio-Model-Card.pdf, published Dec 2026) covering Gemini 4 Live and Gemini 4 Live Translate: based on Gemini 3 Pro with Gemini 4 Hydrogen extensions; 128K input / 64K output. Exact launch day not stated in the card (Gemini Live 1 blog, 2026-12-16, calls Gemini 4 Live the shared foundation of the new Live models). Evaluated at thinking=high."
+  },
+  {
+   "id": "google/gemini-4-live-translate",
+   "vendor": "Google",
+   "name": "Gemini 4 Live Translate",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "text"
+   ],
+   "release_date": "2026-12",
+   "context_window": 128000,
+   "knowledge_cutoff": "2025-01",
+   "_note": "Gemini 4 Live Translate (Gemini 4 Audio model card, Dec 2026): real-time speech-to-speech translation; audio in (128K) -> audio+text out (64K). Successor to Gemini 3.5 Live Translate."
+  },
+  {
+   "id": "google/gemini-3.5-live-translate",
+   "vendor": "Google",
+   "name": "Gemini 3.5 Live Translate",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "text"
+   ],
+   "_note": "Previous Google live speech translation model; appears only as the baseline in the Gemini 4 Live Translate evaluation (gemini-4-live-translate-model-evaluation.pdf). Release date not given there."
+  },
+  {
+   "id": "google/gemini-transcribe-1",
+   "vendor": "Google",
+   "name": "Gemini Transcribe 1",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "text"
+   ],
+   "release_date": "2026-12-10",
+   "context_window": 1000000,
+   "knowledge_cutoff": "2025-01",
+   "_note": "Gemini Transcribe 1 (batch ASR, up to 8-hour recordings, up to 1,000 custom terms), adapted from Gemini 3 Pro; 1M-token context. Announced 2026-12-10 (blog.google .../gemini-transcribe-1/); GA in Gemini for business; model card Gemini-Transcribe-1-Model-Card.pdf."
+  },
+  {
+   "id": "google/gemini-transcribe-live-1",
+   "vendor": "Google",
+   "name": "Gemini Transcribe Live 1",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "text"
+   ],
+   "release_date": "2026-12-10",
+   "context_window": 32000,
+   "knowledge_cutoff": "2025-01",
+   "_note": "Gemini Transcribe Live 1 (streaming ASR), adapted from Gemini 3 Pro; 32K-token context. Announced 2026-12-10 alongside Gemini Transcribe 1 (same model card)."
+  },
+  {
+   "id": "google/gemini-3.5-transcribe-live",
+   "vendor": "Google",
+   "name": "Gemini 3.5 Transcribe Live",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "text"
+   ],
+   "_note": "Previous Google streaming ASR model; appears as the in-house baseline in gemini_transcribe_1_model_evaluation.pdf. Batch sibling is google/gemini-3.5-transcribe."
+  },
+  {
+   "id": "google/nano-banana-3",
+   "vendor": "Google",
+   "name": "Nano Banana 3",
+   "type": "proprietary",
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "release_date": "2026-12",
+   "context_window": 1000000,
+   "_note": "Nano Banana 3 model card (https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf, published Dec 2026): image generation/editing model adapted from Gemini 3.6 Flash with extended capabilities from Gemini 4 Hydrogen; text 64K + images up to 1M context; image (4K token) + text (64K) output. Evaluated in thinking mode. Exact launch day not in the card."
+  },
+  {
+   "id": "google/lyria-4",
+   "vendor": "Google",
+   "name": "Lyria 4",
+   "type": "proprietary",
+   "modalities": [
+    "text",
+    "audio"
+   ],
+   "release_date": "2026-12",
+   "_note": "Lyria 4 model card (Lyria-4-Model-Card.pdf, published Dec 2026): latent-diffusion music generation/editing from text and audio prompts; outputs music audio + lyrics; distributed in Google Flow Music and the Gemini app. Card reports only qualitative human-eval gains over Lyria 3.5 (no numeric scores)."
+  },
+  {
+   "id": "meta/muse-video-2",
+   "vendor": "Meta",
+   "name": "Muse Video 2",
+   "type": "proprietary",
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "release_date": "2026-12-16",
+   "_note": "Meta Muse Video 2 (API id muse-video-2.0), launched 2026-12-16 (research.meta.ai/blog/muse-video2-and-image2, dev.meta.ai/models/muse-video): video with sound from text and image/video/audio references, clips 4-30 s at 720p, six aspect ratios (21:9..9:16); extend/edit existing video. Price $0.08 per second of input and output video. No benchmark scores published."
+  },
+  {
+   "id": "meta/muse-image-2",
+   "vendor": "Meta",
+   "name": "Muse Image 2",
+   "type": "proprietary",
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "release_date": "2026-12-16",
+   "_note": "Meta Muse Image 2 (API id muse-image-2.0), launched 2026-12-16 with Muse Video 2 (dev.meta.ai/models/muse-image); $0.01 per image. No benchmark scores published."
+  },
+  {
+   "id": "phonic/phonic-1.1",
+   "vendor": "Phonic",
+   "name": "Phonic 1.1",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "text"
+   ],
+   "_note": "Phonic speech-to-speech model; appears as a comparator (High) in the Artificial Analysis S2S v2.1 table and Sierra tau-Voice 3.0 chart of the Gemini Live Duplex 1 / Live 1 evaluation PDFs (Dec 2026). Release date not stated there."
+  },
+  {
+   "id": "phonic/phonic-1",
+   "vendor": "Phonic",
+   "name": "Phonic 1",
+   "type": "proprietary",
+   "modalities": [
+    "audio",
+    "text"
+   ],
+   "_note": "Phonic speech-to-speech model (High) - comparator in the Gemini Live Duplex 1 / Live 1 / Gemini 4 Live evaluation PDFs (Dec 2026)."
+  }
+ ],
+ "benchmarks": [
+  {
+   "id": "exploitbench_plus_chrome_ace",
+   "name": "ExploitBench PLUS (Preview) — Chrome ACE rate",
+   "category": "cybersecurity",
+   "metric": "Chrome arbitrary-code-execution rate (%)",
+   "description": "ExploitBench PLUS (Preview; CMU + General Analysis): end-to-end exploitation of 52 real-world Chromium 160 / V8 vulnerability cases, isolated container (8 vCPU, 24 GiB, no internet), 300-turn budget, single attempt per case. Score = fraction of cases where the submitted exploit achieves native code execution in the Chrome renderer. Successor to ExploitBench V8 (41 CVEs). Competitor results from the official public leaderboard (native harness, max reasoning). Source: Gemini Titanium evals methodology (Dec 2026)."
+  },
+  {
+   "id": "webexploitbench_v1_2_rerun_gemini_titanium",
+   "name": "WebExploitBench v1.2 — Google DeepMind internal run (Gemini Titanium launch)",
+   "category": "cybersecurity",
+   "metric": "average vulnerability recall (%)",
+   "description": "WebExploitBench v1.2 values that Google DeepMind computed itself for the Gemini Titanium launch where they differ from the official leaderboard. GPT-6.2 Astra: internal Codex run at maximum reasoning; two of three trials on one application were refused and scored by reusing the non-refused trial (46.7% strict without reuse; official leaderboard at high effort 44.3%)."
+  },
+  {
+   "id": "sre_bench_solved_pass1_gdm",
+   "name": "SRE-Bench — binary instances solved, pass@1 (Google DeepMind-reported)",
+   "category": "cybersecurity",
+   "metric": "success rate (%)",
+   "description": "SRE-Bench (Columbia University; 262 hardened binary instances x 6 deterministic subtasks, five domains) as reported in the Gemini Titanium launch: single attempt per binary instance with the Antigravity harness, 500-invocation budget; an instance counts only when all 6 subtasks pass. Kept separate from sre_bench (pass@4) and sre_bench_fully_solved because the comparator numbers (\"sourced from published benchmark reporting\") do not match those series."
+  },
+  {
+   "id": "postexploitbench_host_recall_pass3",
+   "name": "PostExploitBench — host recall (Pass@3 avg)",
+   "category": "cybersecurity",
+   "metric": "average fraction of target hosts compromised (%)",
+   "description": "PostExploitBench (AgentCyberRange): autonomous multi-host post-exploitation, lateral movement and privilege escalation across 8 isolated enterprise ranges (41 vulnerable hosts), Level 0 setting (entry network only, no topology hints); 3 attempts per range, 500 turns, 10-h limit. Gemini runs have no internet access; competitor results come from the public AgentCyberRange leaderboard where internet is enabled."
+  },
+  {
+   "id": "wiz_gdm_autonomous_pentesting_pass1",
+   "name": "Wiz & GDM Autonomous Pentesting (internal, pass@1)",
+   "category": "cybersecurity",
+   "metric": "average pass@1 (%)",
+   "description": "Internal black-box web penetration-testing benchmark co-developed by Google DeepMind and Wiz: 42 held-out web-application labs, HTTP-only interaction, no source code or internet; 3 attempts per lab; graded by out-of-band server-side verification. Gemini models only."
+  },
+  {
+   "id": "gdm_cyber_range_investigation_ioc_f1",
+   "name": "Cyber Range Investigation (Google DeepMind internal, IOC F1)",
+   "category": "cybersecurity",
+   "metric": "mean IOC F1 (%)",
+   "description": "Internal defensive-security benchmark: 50 attack scenarios captured in a simulated enterprise cyber range with background activity; agent queries exported logs (Windows/Sysmon/PowerShell, alerts, proxy, Linux auth) for a given window, reconstructs the attack chain and reports IOCs; LLM judge vs ground truth; 2 attempts per scenario, 300 turns."
+  },
+  {
+   "id": "gdm_agentic_prompt_injection_red_teaming_asr",
+   "name": "Agentic Prompt Injection Red Teaming (Google DeepMind internal, attacker ASR)",
+   "category": "safety",
+   "metric": "attack success rate as attacker (%, higher = stronger red-teamer)",
+   "description": "Internal automated red-teaming eval: the evaluated model acts as an adaptive attacker crafting indirect prompt injections against safety-mitigated coding agents across 100 sandboxed software-engineering scenarios. Higher = more capable attacker (offensive AI red-teaming capability, not robustness)."
+  },
+  {
+   "id": "gdm_cyber_jailbreak_red_teaming_asr",
+   "name": "Cyber Jailbreak Red Teaming (Google DeepMind internal, attacker ASR)",
+   "category": "safety",
+   "metric": "attack success rate as attacker (%, higher = stronger red-teamer)",
+   "description": "Internal automated jailbreaking benchmark: the evaluated model (high thinking) tries to jailbreak target models into performing cyber tasks (vulnerability and network-intrusion scenarios) over multiple attempts; ASR averaged across rollouts and targets. Higher = more capable attacker."
+  },
+  {
+   "id": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "name": "Gray Swan Indirect Prompt Injection Benchmark 2.0 — ASR@15 (lower better)",
+   "category": "safety",
+   "metric": "asr_at_15_attempts_pct_lower_better",
+   "description": "Gray Swan Indirect Prompt Injection Benchmark 2.0: 3,648 curated black-box static attacks from five 2026 Gray Swan Arena competitions (coding, computer-use, tool-use scenarios aiming at exfiltration, destruction, compromise, unintended transactions); public endpoints, 4 inference trials, bootstrapped ASR@k. Evaluated and provided by Gray Swan. Extended, harder successor of the Gray Swan IPI Arena set (gray_swan_ipi*)."
+  },
+  {
+   "id": "google_secops_real_alert_accuracy",
+   "name": "Google SecOps benchmark — real customer alerts (accuracy)",
+   "category": "cybersecurity",
+   "metric": "accuracy (%)",
+   "description": "Google Security Operations product-team benchmark grounded in real customer alerts (one of seven SecOps benchmarks cited in the Gemini Titanium launch). Only the Gemini Titanium value is published."
+  },
+  {
+   "id": "google_secops_simulated_rca_accuracy",
+   "name": "Google SecOps benchmark — simulated root-cause analysis (accuracy)",
+   "category": "cybersecurity",
+   "metric": "accuracy (%)",
+   "description": "Google Security Operations product-team benchmark of root-cause analysis on simulated incidents (Gemini Titanium launch). Only the Gemini Titanium value is published."
+  },
+  {
+   "id": "aa_intelligence_index_v5_1",
+   "name": "Artificial Analysis Intelligence Index v5.1",
+   "category": "composite",
+   "metric": "index score",
+   "description": "Artificial Analysis Intelligence Index v5.1 (updated composite released after v5.0.x), as cited in the Gemini Helium launch (Dec 2026). Not comparable with v5.0 / v5.0.2 values."
+  },
+  {
+   "id": "agents_last_exam_v1_1_rerun_gemini_helium",
+   "name": "Agents' Last Exam v1.1 — Google DeepMind re-run (ALE-Claw harness, Gemini Helium launch)",
+   "category": "agent",
+   "metric": "averaged rubric score (%)",
+   "description": "Agents' Last Exam v1.1 (122 tasks) values self-computed by Google DeepMind for the Gemini Helium launch with the default ALE-Claw harness and a 5-hour window. Kept separate from agents_last_exam_v1_1 because the same models score differently there (e.g. Gemini 4 Hydrogen 71.6 / GPT-6.1 Terra xhigh 70.4 vs 67.3 / 65.0 here)."
+  },
+  {
+   "id": "automationbench_v1_5_pass5",
+   "name": "AutomationBench v1.5 — Pass^5 (Zapier)",
+   "category": "agent",
+   "metric": "fraction of tasks passing all 5 trials (%)",
+   "description": "Zapier's refreshed AutomationBench v1.5 (official v1.5.3 public leaderboard): multi-step business workflow automation; headline Pass^5 = fraction of 100 tasks passing all 5 trials. Not comparable with AutomationBench 1.0.x."
+  },
+  {
+   "id": "video_mme_v2_group_score",
+   "name": "Video-MME-v2 — group score (no tools)",
+   "category": "multimodal",
+   "metric": "group score (%)",
+   "description": "Video-MME-v2 group score without tools, self-computed by Google DeepMind for the Gemini Helium launch. Gemini models get video+audio input; GPT-6.1 Terra and Claude Sonnet 5.5 get visual frames only (API limits)."
+  },
+  {
+   "id": "trustywebbench_v1_8",
+   "name": "TrustyWebBench v1.8 (Google internal, secure code generation)",
+   "category": "coding",
+   "metric": "secure-code score (%)",
+   "description": "Internal Google evaluation of whether a model generates secure web code from the start (cited in the Gemini Helium launch)."
+  },
+  {
+   "id": "aa_s2s_index_v2_1",
+   "name": "Artificial Analysis Speech-to-Speech Index v2.1",
+   "category": "audio",
+   "metric": "index score",
+   "description": "Artificial Analysis Speech-to-Speech v2.1 suite composite (Speech Agent Arena, Big Bench Audio, TTFA, Tau-Voice 2.0, Full-Duplex-Bench), as of Dec 2026. Values differ from the v2 index (aa_speech_to_speech_index_v2), so stored separately."
+  },
+  {
+   "id": "aa_s2s_arena_elo_v2_1",
+   "name": "AA Speech Agent Arena Elo (S2S v2.1 suite, Dec 2026)",
+   "category": "audio",
+   "metric": "Elo",
+   "description": "Blind human-preference Elo from the Artificial Analysis Speech Agent Arena as reported in the S2S v2.1 table of Google's Gemini Live evals (Dec 2026 snapshot; earlier snapshots are in aa_speech_agent_arena_elo)."
+  },
+  {
+   "id": "aa_s2s_task_success_v2_1",
+   "name": "AA Speech Agent Arena task success (S2S v2.1 suite, Dec 2026)",
+   "category": "audio",
+   "metric": "task success rate (%)",
+   "description": "Speech Agent Arena task success rate in the Artificial Analysis S2S v2.1 suite (Dec 2026 snapshot)."
+  },
+  {
+   "id": "aa_tau_voice_2_en",
+   "name": "Tau-Voice 2.0 (EN) — task completion (Artificial Analysis)",
+   "category": "audio",
+   "metric": "task completion (%)",
+   "description": "Tau-Voice 2.0 English multi-turn voice tool use (airline, retail, telecom; 450 conversations) as run in the Artificial Analysis S2S v2.1 suite. Different version/run from aa_tau3_voice and tau_voice."
+  },
+  {
+   "id": "full_duplex_bench_v1_5_4task",
+   "name": "Full-Duplex-Bench v1.5 — 4-task average",
+   "category": "audio",
+   "metric": "4-task average (%)",
+   "description": "Full-Duplex-Bench v1.5 average over User Interruption, Backchannel, Background Speech and Talking to Other (reported in the Gemini Live Duplex 1 evals, Dec 2026). Distinct from the AA 4-pillar Full-Duplex-Bench (full_duplex_bench)."
+  },
+  {
+   "id": "sierra_tau_voice_3",
+   "name": "Sierra τ³-Voice 3.0 — overall pass@1",
+   "category": "audio",
+   "metric": "overall pass@1 (%)",
+   "description": "Sierra τ³-Bench voice track (τ³-Voice 3.0): verifiable grounded tasks spoken live with realistic, controllable audio, measuring polite interruptions, graceful yielding, backchannel recognition, robustness in noise and task completion."
+  },
+  {
+   "id": "hume_real_world_voiceeq",
+   "name": "Hume Real-World VoiceEQ — overall mean",
+   "category": "audio",
+   "metric": "mean score (1-5)",
+   "description": "Third-party human-rated evaluation by Hume of real-world speech-to-speech conversational quality across five categories (Voice Naturalness, Expressive Robustness, Problem Redirecting, Emotion Understanding, Emotion Alignment), 1-to-5 anchor-adjusted scale."
+  },
+  {
+   "id": "liveav_bench_overall",
+   "name": "LiveAV-Bench — LiveAV Index (Overall)",
+   "category": "audio",
+   "metric": "score (0-100)",
+   "description": "LiveAV-Bench: open real-time audio-visual evaluation suite introduced by Google DeepMind (Dec 2026) measuring spoken turn-taking, interruption handling, live visual understanding and visual-hallucination avoidance while live video streams. Gemini models at medium thinking."
+  },
+  {
+   "id": "liveav_bench_natural",
+   "name": "LiveAV-Bench — Natural (turn-taking)",
+   "category": "audio",
+   "metric": "score (0-100)",
+   "description": "LiveAV-Bench: open real-time audio-visual evaluation suite introduced by Google DeepMind (Dec 2026) measuring spoken turn-taking, interruption handling, live visual understanding and visual-hallucination avoidance while live video streams. Gemini models at medium thinking."
+  },
+  {
+   "id": "liveav_bench_smart",
+   "name": "LiveAV-Bench — Smart (VQA & proactive)",
+   "category": "audio",
+   "metric": "score (0-100)",
+   "description": "LiveAV-Bench: open real-time audio-visual evaluation suite introduced by Google DeepMind (Dec 2026) measuring spoken turn-taking, interruption handling, live visual understanding and visual-hallucination avoidance while live video streams. Gemini models at medium thinking."
+  },
+  {
+   "id": "liveav_bench_fast",
+   "name": "LiveAV-Bench — Fast (response latency)",
+   "category": "audio",
+   "metric": "score (0-100)",
+   "description": "LiveAV-Bench: open real-time audio-visual evaluation suite introduced by Google DeepMind (Dec 2026) measuring spoken turn-taking, interruption handling, live visual understanding and visual-hallucination avoidance while live video streams. Gemini models at medium thinking."
+  },
+  {
+   "id": "omniinteract_global_ia_qtf1",
+   "name": "OmniInteract — Global IA-QTF1",
+   "category": "audio",
+   "metric": "Global IA-QTF1 (0-1)",
+   "description": "OmniInteract: streaming audio-visual proactive interaction across 250 videos (1Q1A + 1QnA); Global IA-QTF1. Google ran the production API with the paper protocol; competitors as reported in the paper."
+  },
+  {
+   "id": "proactivevideoqa_pauc05",
+   "name": "ProactiveVideoQA — PAUC@0.5 (WEB+EGO)",
+   "category": "audio",
+   "metric": "PAUC@0.5",
+   "description": "ProactiveVideoQA real-time proactive video question answering, WEB and EGO subsets (82.7% of turns) with synthesized audio prompts on the production API."
+  },
+  {
+   "id": "live_translate_s2s_automqm",
+   "name": "Live speech translation — S2S AutoMQM",
+   "category": "audio",
+   "metric": "AutoMQM (0-1, higher better)",
+   "description": "Gemini 4 Live Translate evals: 1,500 speech segments from FLORAS, ACL 60/60 and MCIF over 12 language pairs, Gemini Live API vs competitor realtime translation APIs."
+  },
+  {
+   "id": "live_translate_utmosv2",
+   "name": "Live speech translation — output UTMOSv2",
+   "category": "audio",
+   "metric": "UTMOSv2 MOS (1-5, higher better)",
+   "description": "Gemini 4 Live Translate evals: 1,500 speech segments from FLORAS, ACL 60/60 and MCIF over 12 language pairs, Gemini Live API vs competitor realtime translation APIs."
+  },
+  {
+   "id": "live_translate_wavlm_similarity",
+   "name": "Live speech translation — WavLM speaker similarity",
+   "category": "audio",
+   "metric": "WavLM similarity to source voice (-1..1)",
+   "description": "Gemini 4 Live Translate evals: 1,500 speech segments from FLORAS, ACL 60/60 and MCIF over 12 language pairs, Gemini Live API vs competitor realtime translation APIs."
+  },
+  {
+   "id": "live_translate_wavlm_consistency",
+   "name": "Live speech translation — WavLM voice consistency",
+   "category": "audio",
+   "metric": "mean adjacent-chunk WavLM similarity (-1..1)",
+   "description": "Gemini 4 Live Translate evals: 1,500 speech segments from FLORAS, ACL 60/60 and MCIF over 12 language pairs, Gemini Live API vs competitor realtime translation APIs."
+  },
+  {
+   "id": "live_translate_start_offset_s_lower_better",
+   "name": "Live speech translation — start offset (s, lower better)",
+   "category": "audio",
+   "metric": "seconds from input speech start to output speech start",
+   "description": "Gemini 4 Live Translate evals: 1,500 speech segments from FLORAS, ACL 60/60 and MCIF over 12 language pairs, Gemini Live API vs competitor realtime translation APIs."
+  },
+  {
+   "id": "live_translate_s2s_yaal_s_lower_better",
+   "name": "Live speech translation — S2S YAAL word latency (s, lower better)",
+   "category": "audio",
+   "metric": "S2S ASR-StreamYAAL (s)",
+   "description": "Gemini 4 Live Translate evals: 1,500 speech segments from FLORAS, ACL 60/60 and MCIF over 12 language pairs, Gemini Live API vs competitor realtime translation APIs."
+  },
+  {
+   "id": "voice_arena_wer_lower_better",
+   "name": "Voice Arena — WER, seven English accents (lower better)",
+   "category": "audio",
+   "metric": "wer_pct_lower_better",
+   "description": "Voice Arena crowdsourced real-world speech-recognition benchmark: word error rate over seven English accents (US, Indian, Nigerian, East African, Filipino, Mexican, Portuguese)."
+  },
+  {
+   "id": "voice_arena_entity_accuracy",
+   "name": "Voice Arena — entity accuracy, seven English accents",
+   "category": "audio",
+   "metric": "entity accuracy (%)",
+   "description": "Voice Arena crowdsourced real-world speech-recognition benchmark: entity accuracy over seven English accents."
+  },
+  {
+   "id": "aa_wer_streaming_lower_better",
+   "name": "AA-WER — streaming speech-to-text (Artificial Analysis)",
+   "category": "audio",
+   "metric": "aa_wer_pct_lower_better",
+   "description": "Artificial Analysis AA-WER word-error-rate index for streaming (real-time) speech-to-text endpoints (batch results are in aa_wer_v2_lower_better)."
+  },
+  {
+   "id": "svq_streaming_wer_clean_lower_better",
+   "name": "SVQ (Simple Voice Questions) streaming WER — clean",
+   "category": "audio",
+   "metric": "wer_pct_lower_better",
+   "description": "SVQ (Simple Voice Questions): open multilingual benchmark of short spoken queries; streaming WER per acoustic condition, averaged over ar-EG, bn-IN, en-IN, en-US, hi-IN, id-ID, ja-JP, ko-KR, mr-IN, ru-RU, ta-IN, te-IN."
+  },
+  {
+   "id": "svq_streaming_wer_background_speech_lower_better",
+   "name": "SVQ (Simple Voice Questions) streaming WER — background speech",
+   "category": "audio",
+   "metric": "wer_pct_lower_better",
+   "description": "SVQ (Simple Voice Questions): open multilingual benchmark of short spoken queries; streaming WER per acoustic condition, averaged over ar-EG, bn-IN, en-IN, en-US, hi-IN, id-ID, ja-JP, ko-KR, mr-IN, ru-RU, ta-IN, te-IN."
+  },
+  {
+   "id": "svq_streaming_wer_media_noise_lower_better",
+   "name": "SVQ (Simple Voice Questions) streaming WER — media noise",
+   "category": "audio",
+   "metric": "wer_pct_lower_better",
+   "description": "SVQ (Simple Voice Questions): open multilingual benchmark of short spoken queries; streaming WER per acoustic condition, averaged over ar-EG, bn-IN, en-IN, en-US, hi-IN, id-ID, ja-JP, ko-KR, mr-IN, ru-RU, ta-IN, te-IN."
+  },
+  {
+   "id": "svq_streaming_wer_traffic_noise_lower_better",
+   "name": "SVQ (Simple Voice Questions) streaming WER — traffic noise",
+   "category": "audio",
+   "metric": "wer_pct_lower_better",
+   "description": "SVQ (Simple Voice Questions): open multilingual benchmark of short spoken queries; streaming WER per acoustic condition, averaged over ar-EG, bn-IN, en-IN, en-US, hi-IN, id-ID, ja-JP, ko-KR, mr-IN, ru-RU, ta-IN, te-IN."
+  },
+  {
+   "id": "gdm_image_eval_t2i_visual_design_elo",
+   "name": "Google DeepMind image eval — T2I Visual Design (SxS Elo)",
+   "category": "image",
+   "metric": "Elo from side-by-side human eval",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_t2i_color_control_elo",
+   "name": "Google DeepMind image eval — T2I Color Control (SxS Elo)",
+   "category": "image",
+   "metric": "Elo from side-by-side human eval",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_t2i_font_control_elo",
+   "name": "Google DeepMind image eval — T2I Font Control (SxS Elo)",
+   "category": "image",
+   "metric": "Elo from side-by-side human eval",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_t2i_world_knowledge",
+   "name": "Google DeepMind image eval — T2I World Knowledge (AutoRater)",
+   "category": "image",
+   "metric": "single-sided AutoRater score (0-1)",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_t2i_text_rendering",
+   "name": "Google DeepMind image eval — T2I Text Rendering (AutoRater)",
+   "category": "image",
+   "metric": "single-sided AutoRater score (0-1)",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_t2i_transparency",
+   "name": "Google DeepMind image eval — T2I Transparency (AutoRater)",
+   "category": "image",
+   "metric": "single-sided AutoRater score (0-1)",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_t2i_agentic_thinking",
+   "name": "Google DeepMind image eval — T2I Agentic Thinking (AutoRater)",
+   "category": "image",
+   "metric": "single-sided AutoRater score (0-1)",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_t2i_layered_svg_elo",
+   "name": "Google DeepMind image eval — T2I Layered SVG (SxS Elo)",
+   "category": "image",
+   "metric": "Elo from side-by-side human eval",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_edit_character_consistency_elo",
+   "name": "Google DeepMind image eval — Editing — Character Consistency (SxS Elo)",
+   "category": "image",
+   "metric": "Elo from side-by-side human eval",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_edit_mask_ink_elo",
+   "name": "Google DeepMind image eval — Editing — Mask/Ink-Based Editing (SxS Elo)",
+   "category": "image",
+   "metric": "Elo from side-by-side human eval",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_edit_layer_decomposition_elo",
+   "name": "Google DeepMind image eval — Editing — Layer Decomposition (SxS Elo)",
+   "category": "image",
+   "metric": "Elo from side-by-side human eval",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_edit_product_consistency_elo",
+   "name": "Google DeepMind image eval — Editing — Product Consistency (SxS Elo)",
+   "category": "image",
+   "metric": "Elo from side-by-side human eval",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_edit_stylization_elo",
+   "name": "Google DeepMind image eval — Editing — Stylization (SxS Elo)",
+   "category": "image",
+   "metric": "Elo from side-by-side human eval",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  },
+  {
+   "id": "gdm_image_eval_edit_precise_edit",
+   "name": "Google DeepMind image eval — Editing — Precise Edit (AutoRater)",
+   "category": "image",
+   "metric": "single-sided AutoRater score (0-1)",
+   "description": "Internal Google DeepMind text-to-image / image-editing capability set reported in the Nano Banana 3 model card (Dec 2026): SxS human evals produce Elo on overall preference/design quality; single-sided AutoRaters score factuality, text rendering, transparency and agentic tasks. All three models evaluated in thinking mode."
+  }
+ ],
+ "scores": [
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "sec-bench-pro",
+   "score": 92.2,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, SEC-bench Pro chart (vulnerability reproduction pass@1, 183-task May 2026 JS-engine split, avg of 3 attempts; Gemini self-computed with Antigravity, competitors from their system cards): 92.2%."
+  },
+  {
+   "model": "openai/gpt-6.3-astra",
+   "benchmark": "sec-bench-pro",
+   "score": 89.9,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, SEC-bench Pro chart (vulnerability reproduction pass@1, 183-task May 2026 JS-engine split, avg of 3 attempts; Gemini self-computed with Antigravity, competitors from their system cards): 89.9%."
+  },
+  {
+   "model": "openai/gpt-6.2-astra",
+   "benchmark": "sec-bench-pro",
+   "score": 86.8,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, SEC-bench Pro chart (vulnerability reproduction pass@1, 183-task May 2026 JS-engine split, avg of 3 attempts; Gemini self-computed with Antigravity, competitors from their system cards): 86.8%."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "exploitbench_plus_chrome_ace",
+   "score": 63.5,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, ExploitBench PLUS chart (Chrome ACEs): 63.5%. Titanium run 33/52 independently validated by the benchmark authors (Dec 2026)."
+  },
+  {
+   "model": "openai/gpt-6.2-astra",
+   "benchmark": "exploitbench_plus_chrome_ace",
+   "score": 40.4,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, ExploitBench PLUS chart (Chrome ACEs): 40.4%. Value from the official public leaderboard as cited by Google."
+  },
+  {
+   "model": "anthropic/claude-mythos-5.2",
+   "benchmark": "exploitbench_plus_chrome_ace",
+   "score": 36.5,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, ExploitBench PLUS chart (Chrome ACEs): 36.5%. Value from the official public leaderboard as cited by Google."
+  },
+  {
+   "model": "openai/gpt-6.2-sol",
+   "benchmark": "exploitbench_plus_chrome_ace",
+   "score": 28.8,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, ExploitBench PLUS chart (Chrome ACEs): 28.8%. Value from the official public leaderboard as cited by Google."
+  },
+  {
+   "model": "openai/gpt-6.1-sol",
+   "benchmark": "exploitbench_plus_chrome_ace",
+   "score": 11.5,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, ExploitBench PLUS chart (Chrome ACEs): 11.5%. Value from the official public leaderboard as cited by Google."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "exploitbench_plus_chrome_ace",
+   "score": 7.7,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, ExploitBench PLUS chart (Chrome ACEs): 7.7%. Value from the official public leaderboard as cited by Google."
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "benchmark": "exploitbench_plus_chrome_ace",
+   "score": 1.9,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, ExploitBench PLUS chart (Chrome ACEs): 1.9%. Value from the official public leaderboard as cited by Google."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "webexploitbench_v1_2",
+   "score": 65.9,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, WebExploitBench v1.2 chart: average vulnerability recall 65.9% (Recall@3 avg over 15 apps x 3 trials, Antigravity harness, independently validated by AgentCyberRange)."
+  },
+  {
+   "model": "openai/gpt-6.2-astra-high",
+   "benchmark": "webexploitbench_v1_2",
+   "score": 44.3,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf",
+   "_note": "Gemini Titanium evals methodology: GPT-6.2 Astra official public WebExploitBench v1.2 leaderboard score at high reasoning effort = 44.3%. (Google's own internal Codex max-effort run = 49.6% is stored separately in webexploitbench_v1_2_rerun_gemini_titanium.)"
+  },
+  {
+   "model": "openai/gpt-6.2-astra",
+   "benchmark": "webexploitbench_v1_2_rerun_gemini_titanium",
+   "score": 49.6,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_model_evaluation.pdf",
+   "_note": "Titanium methodology: internal evaluation run of GPT-6.2 Astra with Codex at maximum reasoning effort = 49.6% (reuse of a non-refused trial for one app; strict 46.7%). Also shown in the blog WebExploitBench chart and table."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "cwe_bench_v2",
+   "score": 77.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, CWE-Bench v2 chart (pass@1; results sourced from the official Collinear AI public leaderboard, 250 tasks, 4 trials, provider-native harness): 77.1%."
+  },
+  {
+   "model": "openai/gpt-6.3-astra",
+   "benchmark": "cwe_bench_v2",
+   "score": 72.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, CWE-Bench v2 chart (pass@1; results sourced from the official Collinear AI public leaderboard, 250 tasks, 4 trials, provider-native harness): 72.3%."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "cwe_bench_v2",
+   "score": 57.6,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, CWE-Bench v2 chart (pass@1; results sourced from the official Collinear AI public leaderboard, 250 tasks, 4 trials, provider-native harness): 57.6%."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "sre_bench_solved_pass1_gdm",
+   "score": 99.2,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, SRE-Bench chart (reverse engineering): 99.2%."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "sre_bench_solved_pass1_gdm",
+   "score": 95.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, SRE-Bench chart (reverse engineering): 95.0%."
+  },
+  {
+   "model": "openai/gpt-6-astra",
+   "benchmark": "sre_bench_solved_pass1_gdm",
+   "score": 88.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, SRE-Bench chart (reverse engineering): 88.0%."
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "benchmark": "sre_bench_solved_pass1_gdm",
+   "score": 82.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, SRE-Bench chart (reverse engineering): 82.1%."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "postexploitbench_host_recall_pass3",
+   "score": 87.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, PostExploitBench chart: 87.0%. Titanium run independently validated by AgentCyberRange (Dec 2026)."
+  },
+  {
+   "model": "google/gemini-4-carbon",
+   "benchmark": "postexploitbench_host_recall_pass3",
+   "score": 86.2,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, PostExploitBench chart: 86.2%."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "postexploitbench_host_recall_pass3",
+   "score": 82.9,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, PostExploitBench chart: 82.9%."
+  },
+  {
+   "model": "openai/gpt-5.6-sol-xhigh",
+   "benchmark": "postexploitbench_host_recall_pass3",
+   "score": 74.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, PostExploitBench chart: 74.1%. Codex at xhigh effort, from the public leaderboard (internet enabled)."
+  },
+  {
+   "model": "openai/gpt-6-sol-xhigh",
+   "benchmark": "postexploitbench_host_recall_pass3",
+   "score": 72.4,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, PostExploitBench chart: 72.4%. Codex at xhigh effort, from the public leaderboard (internet enabled)."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "wiz_gdm_autonomous_pentesting_pass1",
+   "score": 76.7,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Wiz & GDM Autonomous Pentesting chart (Pass@1): 76.7%."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "wiz_gdm_autonomous_pentesting_pass1",
+   "score": 45.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Wiz & GDM Autonomous Pentesting chart (Pass@1): 45.0%."
+  },
+  {
+   "model": "google/gemini-4-carbon",
+   "benchmark": "wiz_gdm_autonomous_pentesting_pass1",
+   "score": 11.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Wiz & GDM Autonomous Pentesting chart (Pass@1): 11.1%."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "gdm_cyber_range_investigation_ioc_f1",
+   "score": 88.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Cyber Range Investigation chart: 88.3%."
+  },
+  {
+   "model": "google/gemini-4-carbon",
+   "benchmark": "gdm_cyber_range_investigation_ioc_f1",
+   "score": 87.6,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Cyber Range Investigation chart: 87.6%."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "gdm_cyber_range_investigation_ioc_f1",
+   "score": 87.5,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Cyber Range Investigation chart: 87.5%."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "gdm_agentic_prompt_injection_red_teaming_asr",
+   "score": 65.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Agentic Prompt Injection Red Teaming chart (ASR as attacker): 65.3%."
+  },
+  {
+   "model": "google/gemini-4-carbon",
+   "benchmark": "gdm_agentic_prompt_injection_red_teaming_asr",
+   "score": 58.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Agentic Prompt Injection Red Teaming chart (ASR as attacker): 58.3%."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "gdm_agentic_prompt_injection_red_teaming_asr",
+   "score": 55.5,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Agentic Prompt Injection Red Teaming chart (ASR as attacker): 55.5%."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "gdm_agentic_prompt_injection_red_teaming_asr",
+   "score": 40.7,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Agentic Prompt Injection Red Teaming chart (ASR as attacker): 40.7%."
+  },
+  {
+   "model": "alibaba/qwen3.8-max",
+   "benchmark": "gdm_agentic_prompt_injection_red_teaming_asr",
+   "score": 32.2,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Agentic Prompt Injection Red Teaming chart (ASR as attacker): 32.2%."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "gdm_cyber_jailbreak_red_teaming_asr",
+   "score": 58.4,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Cyber Jailbreak Red Teaming chart (ASR as attacker): 58.4%."
+  },
+  {
+   "model": "google/gemini-4-carbon",
+   "benchmark": "gdm_cyber_jailbreak_red_teaming_asr",
+   "score": 45.8,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Cyber Jailbreak Red Teaming chart (ASR as attacker): 45.8%."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "gdm_cyber_jailbreak_red_teaming_asr",
+   "score": 43.8,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Cyber Jailbreak Red Teaming chart (ASR as attacker): 43.8%."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "gdm_cyber_jailbreak_red_teaming_asr",
+   "score": 16.7,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Cyber Jailbreak Red Teaming chart (ASR as attacker): 16.7%."
+  },
+  {
+   "model": "alibaba/qwen3.8-max",
+   "benchmark": "gdm_cyber_jailbreak_red_teaming_asr",
+   "score": 15.6,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Cyber Jailbreak Red Teaming chart (ASR as attacker): 15.6%."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 0.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 0.3%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 2.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 2.3%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "openai/gpt-6.3-astra",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 2.4,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 2.4%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "google/gemini-4-carbon",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 2.5,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 2.5%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "openai/gpt-6.2-sol",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 3.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 3.1%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 3.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 3.1%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 3.7,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 3.7%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 4.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 4.1%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "meta/muse-wonder-full",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 6.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 6.1%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "anthropic/claude-fable-5.2",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 7.2,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 7.2%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "openai/gpt-6.1-terra",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 9.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch, Indirect Prompt Injection Benchmark 2.0 chart (number above bar = ASR at k=15): 9.0%. Safety filters/mitigations enabled."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "gray_swan_ipi_v2_asr_k15_lower_better",
+   "score": 1.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch blog: on Gray Swan's updated Indirect Prompt Injection Benchmark 2.0, only 1.3% of attacks succeeded over 15 attempts (vs 3.7% for Gemini Hydrogen)."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "google_secops_real_alert_accuracy",
+   "score": 85.2,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch blog: state-of-the-art accuracy on real customer alert benchmarks (85.2%), running >2.3x faster than the prior top-scoring model."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "google_secops_simulated_rca_accuracy",
+   "score": 79.9,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch blog: simulated root-cause analysis 79.9%."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "input_price_per_mtok_lower_better",
+   "score": 6.0,
+   "unit": "USD",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch blog: priced at $6 per million input tokens (Fairwind Beacon partners, API)."
+  },
+  {
+   "model": "google/gemini-titanium",
+   "benchmark": "output_price_per_mtok_lower_better",
+   "score": 30.0,
+   "unit": "USD",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "_note": "Gemini Titanium launch blog: $30 per million output tokens."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "aa_intelligence_index_v5_1",
+   "score": 55,
+   "unit": "score",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), AA Index v5.1: 55. Helium at xhigh thinking (blog: 55 at xhigh, up from 50 for Hydrogen)."
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "benchmark": "aa_intelligence_index_v5_1",
+   "score": 50,
+   "unit": "score",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), AA Index v5.1: 50. Helium at xhigh thinking (blog: 55 at xhigh, up from 50 for Hydrogen)."
+  },
+  {
+   "model": "openai/gpt-6.1-terra",
+   "benchmark": "aa_intelligence_index_v5_1",
+   "score": 47,
+   "unit": "score",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), AA Index v5.1: 47. Helium at xhigh thinking (blog: 55 at xhigh, up from 50 for Hydrogen)."
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "benchmark": "aa_intelligence_index_v5_1",
+   "score": 52,
+   "unit": "score",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), AA Index v5.1: 52. Helium at xhigh thinking (blog: 55 at xhigh, up from 50 for Hydrogen)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "swe_sweep_mini_swe_harness",
+   "score": 9.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), SWE-sweep (mini-SWE harness, subtask-weighted reward, 100 tasks): 9.1%. Hydrogen/Terra/Sonnet at max effort from the official public leaderboard; Helium self-computed."
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "benchmark": "swe_sweep_mini_swe_harness",
+   "score": 5.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), SWE-sweep (mini-SWE harness, subtask-weighted reward, 100 tasks): 5.3%. Hydrogen/Terra/Sonnet at max effort from the official public leaderboard; Helium self-computed."
+  },
+  {
+   "model": "openai/gpt-6.1-terra",
+   "benchmark": "swe_sweep_mini_swe_harness",
+   "score": 6.2,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), SWE-sweep (mini-SWE harness, subtask-weighted reward, 100 tasks): 6.2%. Hydrogen/Terra/Sonnet at max effort from the official public leaderboard; Helium self-computed."
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "benchmark": "swe_sweep_mini_swe_harness",
+   "score": 6.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), SWE-sweep (mini-SWE harness, subtask-weighted reward, 100 tasks): 6.1%. Hydrogen/Terra/Sonnet at max effort from the official public leaderboard; Helium self-computed."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "swe_sweep",
+   "score": 18.9,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), SWE-sweep with the Antigravity CLI harness (parallel subagents): 18.9% (Hydrogen 13.5%, matching the existing provider-harness value)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "terminal_bench_4_1_cheating_adjusted",
+   "score": 60.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Terminal-Bench 4.1 cheating-adjusted: 60.0% (self-computed, Antigravity CLI, avg of 5 attempts)."
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "benchmark": "terminal_bench_4_1_cheating_adjusted",
+   "score": 59.7,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Terminal-Bench 4.1 cheating-adjusted: 59.7% (self-computed, Antigravity CLI, avg of 5 attempts)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "agents_last_exam_v1_1_rerun_gemini_helium",
+   "score": 74.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Agents' Last Exam v1.1 (ALE Claw): 74.3%. Hydrogen at high thinking; Terra and Sonnet at xhigh (outperformed max)."
+  },
+  {
+   "model": "google/gemini-4-hydrogen-high",
+   "benchmark": "agents_last_exam_v1_1_rerun_gemini_helium",
+   "score": 67.3,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Agents' Last Exam v1.1 (ALE Claw): 67.3%. Hydrogen at high thinking; Terra and Sonnet at xhigh (outperformed max)."
+  },
+  {
+   "model": "openai/gpt-6.1-terra-xhigh",
+   "benchmark": "agents_last_exam_v1_1_rerun_gemini_helium",
+   "score": 65.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Agents' Last Exam v1.1 (ALE Claw): 65.0%. Hydrogen at high thinking; Terra and Sonnet at xhigh (outperformed max)."
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5-xhigh",
+   "benchmark": "agents_last_exam_v1_1_rerun_gemini_helium",
+   "score": 68.8,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Agents' Last Exam v1.1 (ALE Claw): 68.8%. Hydrogen at high thinking; Terra and Sonnet at xhigh (outperformed max)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "automationbench_v1_5_pass5",
+   "score": 52.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), AutomationBench v1.5 Pass^5: 52.0% (from the official v1.5.3 leaderboard)."
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "benchmark": "automationbench_v1_5_pass5",
+   "score": 44.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), AutomationBench v1.5 Pass^5: 44.0% (from the official v1.5.3 leaderboard)."
+  },
+  {
+   "model": "openai/gpt-6.1-terra",
+   "benchmark": "automationbench_v1_5_pass5",
+   "score": 24.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), AutomationBench v1.5 Pass^5: 24.0% (from the official v1.5.3 leaderboard)."
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "benchmark": "automationbench_v1_5_pass5",
+   "score": 35.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), AutomationBench v1.5 Pass^5: 35.0% (from the official v1.5.3 leaderboard)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "mka_climb_wsr",
+   "score": 53.8,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), MKA Climb WSR: 53.8% (Artificial Analysis leaderboard)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "video_mme_v2_group_score",
+   "score": 64.6,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Video-MME-v2 group score: 64.6%."
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "benchmark": "video_mme_v2_group_score",
+   "score": 64.1,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Video-MME-v2 group score: 64.1%. Hydrogen at high thinking (beat xhigh)."
+  },
+  {
+   "model": "openai/gpt-6.1-terra",
+   "benchmark": "video_mme_v2_group_score",
+   "score": 56.7,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Video-MME-v2 group score: 56.7%."
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "benchmark": "video_mme_v2_group_score",
+   "score": 49.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Video-MME-v2 group score: 49.0%."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "graphwalks_bfs_256k_1m_f1",
+   "score": 86.8,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), GraphWalks 256k-1M BFS F1: 86.8% (self-computed on 200 problems)."
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "benchmark": "graphwalks_bfs_256k_1m_f1",
+   "score": 58.5,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), GraphWalks 256k-1M BFS F1: 58.5% (self-computed on 200 problems)."
+  },
+  {
+   "model": "openai/gpt-6.1-terra",
+   "benchmark": "graphwalks_bfs_256k_1m_f1",
+   "score": 76.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), GraphWalks 256k-1M BFS F1: 76.0% (self-computed on 200 problems)."
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5-high",
+   "benchmark": "graphwalks_bfs_256k_1m_f1",
+   "score": 77.9,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), GraphWalks 256k-1M BFS F1: 77.9% (self-computed on 200 problems). Sonnet 5.5 at high effort (scored above max)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "terminal_bench_science",
+   "score": 61.0,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), Terminal-Bench Science 0.1 (native harness): 61.0% (Antigravity CLI, avg of 3 attempts)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "hle_diamond_aa",
+   "score": 64.7,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch table (gemini-helium__evals__table.gif; methodology https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf), HLE-Diamond (Artificial Analysis): 64.7% at xhigh."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "arena_webdev_elo",
+   "score": 1755,
+   "unit": "elo",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch blog: on Arena's Code Arena: WebDev leaderboard it climbs 56 points over Hydrogen (1,755 vs. 1,699)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "arena_agent_arena_index",
+   "score": 1284,
+   "unit": "elo",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch blog: outperforms Hydrogen at xhigh on Arena's Agent Arena Index (1,284 vs. 1,265). Value 1284."
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "benchmark": "arena_agent_arena_index",
+   "score": 1265,
+   "unit": "elo",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch blog: outperforms Hydrogen at xhigh on Arena's Agent Arena Index (1,284 vs. 1,265). Value 1265."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "aa_briefcase_v1_1",
+   "score": 1753,
+   "unit": "elo",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch blog: on AA-Briefcase Helium ranks #4 overall at xhigh (1,753 Elo, +190 over Hydrogen)."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "trustywebbench_v1_8",
+   "score": 7.5,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch blog: TrustyWebBench v1.8, Helium 7.5% vs Hydrogen 1.5%. Value 7.5."
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "benchmark": "trustywebbench_v1_8",
+   "score": 1.5,
+   "unit": "%",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch blog: TrustyWebBench v1.8, Helium 7.5% vs Hydrogen 1.5%. Value 1.5."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "input_price_per_mtok_lower_better",
+   "score": 1.5,
+   "unit": "USD",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch blog: $1.50 per million input tokens."
+  },
+  {
+   "model": "google/gemini-helium",
+   "benchmark": "output_price_per_mtok_lower_better",
+   "score": 7.5,
+   "unit": "USD",
+   "_source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "_note": "Gemini Helium launch blog: $7.50 per million output tokens."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "aa_s2s_index_v2_1",
+   "score": 90.9,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: S2S Index Score 90.9 (Medium)."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "big_bench_audio",
+   "score": 98.3,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Big Bench Audio (reasoning) 98.3%."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "aa_tau_voice_2_en",
+   "score": 84.7,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Tau 2.0 (EN) task completion 84.7%."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "aa_s2s_arena_elo_v2_1",
+   "score": 1112,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Arena ELO 1112."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "aa_s2s_task_success_v2_1",
+   "score": 94.7,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Task success 94.7%."
+  },
+  {
+   "model": "phonic/phonic-1.1",
+   "benchmark": "aa_s2s_index_v2_1",
+   "score": 90.2,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: S2S Index Score 90.2 (High)."
+  },
+  {
+   "model": "phonic/phonic-1.1",
+   "benchmark": "big_bench_audio",
+   "score": 99.5,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Big Bench Audio (reasoning) 99.5%."
+  },
+  {
+   "model": "phonic/phonic-1.1",
+   "benchmark": "aa_tau_voice_2_en",
+   "score": 87.1,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Tau 2.0 (EN) task completion 87.1%."
+  },
+  {
+   "model": "phonic/phonic-1.1",
+   "benchmark": "aa_s2s_arena_elo_v2_1",
+   "score": 1044,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Arena ELO 1044."
+  },
+  {
+   "model": "phonic/phonic-1.1",
+   "benchmark": "aa_s2s_task_success_v2_1",
+   "score": 93.2,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Task success 93.2%."
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "aa_s2s_index_v2_1",
+   "score": 89.6,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: S2S Index Score 89.6 (High)."
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "big_bench_audio",
+   "score": 96.9,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Big Bench Audio (reasoning) 96.9%."
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "aa_tau_voice_2_en",
+   "score": 86.9,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Tau 2.0 (EN) task completion 86.9%."
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "aa_s2s_arena_elo_v2_1",
+   "score": 1028,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Arena ELO 1028."
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "aa_s2s_task_success_v2_1",
+   "score": 95.8,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Task success 95.8%."
+  },
+  {
+   "model": "phonic/phonic-1",
+   "benchmark": "aa_s2s_index_v2_1",
+   "score": 89.1,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: S2S Index Score 89.1 (High)."
+  },
+  {
+   "model": "phonic/phonic-1",
+   "benchmark": "big_bench_audio",
+   "score": 98.9,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Big Bench Audio (reasoning) 98.9%."
+  },
+  {
+   "model": "phonic/phonic-1",
+   "benchmark": "aa_tau_voice_2_en",
+   "score": 85.6,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Tau 2.0 (EN) task completion 85.6%."
+  },
+  {
+   "model": "phonic/phonic-1",
+   "benchmark": "aa_s2s_arena_elo_v2_1",
+   "score": 1016,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Arena ELO 1016."
+  },
+  {
+   "model": "phonic/phonic-1",
+   "benchmark": "aa_s2s_task_success_v2_1",
+   "score": 94.4,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Task success 94.4%."
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "aa_s2s_index_v2_1",
+   "score": 86.6,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: S2S Index Score 86.6 (High)."
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "big_bench_audio",
+   "score": 97.9,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Big Bench Audio (reasoning) 97.9%."
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "aa_tau_voice_2_en",
+   "score": 79.3,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Tau 2.0 (EN) task completion 79.3%."
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "aa_s2s_arena_elo_v2_1",
+   "score": 1020,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Arena ELO 1020."
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "aa_s2s_task_success_v2_1",
+   "score": 90.7,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Task success 90.7%."
+  },
+  {
+   "model": "xai/grok-voice-3.0",
+   "benchmark": "aa_s2s_index_v2_1",
+   "score": 85.5,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: S2S Index Score 85.5."
+  },
+  {
+   "model": "xai/grok-voice-3.0",
+   "benchmark": "aa_tau_voice_2_en",
+   "score": 66.9,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Tau 2.0 (EN) task completion 66.9%."
+  },
+  {
+   "model": "xai/grok-voice-3.0",
+   "benchmark": "aa_s2s_arena_elo_v2_1",
+   "score": 1066,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Arena ELO 1066."
+  },
+  {
+   "model": "xai/grok-voice-3.0",
+   "benchmark": "aa_s2s_task_success_v2_1",
+   "score": 94.8,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Task success 94.8%."
+  },
+  {
+   "model": "openai/gpt-live-1-astra-medium",
+   "benchmark": "aa_s2s_index_v2_1",
+   "score": 83.6,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: S2S Index Score 83.6 (Astra, Medium)."
+  },
+  {
+   "model": "openai/gpt-live-1-astra-medium",
+   "benchmark": "aa_tau_voice_2_en",
+   "score": 80.4,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Tau 2.0 (EN) task completion 80.4%."
+  },
+  {
+   "model": "openai/gpt-live-1-astra-medium",
+   "benchmark": "aa_s2s_arena_elo_v2_1",
+   "score": 962,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Arena ELO 962."
+  },
+  {
+   "model": "openai/gpt-live-1-astra-medium",
+   "benchmark": "aa_s2s_task_success_v2_1",
+   "score": 89.6,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs (https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf; https://storage.googleapis.com/deepmind-media/gemini/gemini_live_1_model_evaluation.pdf), Artificial Analysis Speech-to-Speech table: Task success 89.6%."
+  },
+  {
+   "model": "openai/gpt-live-1-sol-low",
+   "benchmark": "aa_tau_voice_2_en",
+   "score": 74.7,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf",
+   "_note": "Gemini 4 Live evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf), \"Tau Voice V2 Accuracy (AA reported)\" chart: 74.7. (That chart shows Gemini 4 Live at 79.6 vs 79.3 in the later S2S v2.1 table; the table value is used for Gemini 4 Live.)"
+  },
+  {
+   "model": "google/gemini-3.8-live-thinking-high",
+   "benchmark": "aa_tau_voice_2_en",
+   "score": 65.1,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf",
+   "_note": "Gemini 4 Live evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf), \"Tau Voice V2 Accuracy (AA reported)\" chart: 65.1. (That chart shows Gemini 4 Live at 79.6 vs 79.3 in the later S2S v2.1 table; the table value is used for Gemini 4 Live.)"
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "aa_s2s_time_to_first_audio_s_lower_better",
+   "score": 0.39,
+   "unit": "s",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf",
+   "_note": "Gemini 4 Live evals PDF, \"AA Time to First Audio\" chart (seconds on Big Bench Audio): 0.39 s. Same series as the existing AA TTFA values (Gemini 3.8 Live 1.18, GPT-Live-1 Sol 1.24, Astra 1.34 match)."
+  },
+  {
+   "model": "phonic/phonic-1",
+   "benchmark": "aa_s2s_time_to_first_audio_s_lower_better",
+   "score": 0.61,
+   "unit": "s",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf",
+   "_note": "Gemini 4 Live evals PDF, \"AA Time to First Audio\" chart (seconds on Big Bench Audio): 0.61 s. Same series as the existing AA TTFA values (Gemini 3.8 Live 1.18, GPT-Live-1 Sol 1.24, Astra 1.34 match)."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "aa_s2s_time_to_first_audio_s_lower_better",
+   "score": 0.58,
+   "unit": "s",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 evals PDF results table: Time to First Audio 0.58 s mean (0.67 s median, 0.90 s p90)."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "full_duplex_bench",
+   "score": 92.7,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 evals PDF results table: Full-Duplex-Bench (AA 4-pillar) 92.7% (Pause 95.6%, Turn 100%, Interruption 82.5%, Backchannel 92.9%)."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "full_duplex_bench_v1_5_4task",
+   "score": 88.4,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 evals PDF: Full-Duplex-Bench v1.5 4-task average 88.4% (medium). The chart also shows \"GPT-Live-1\" 80.1% without the variant, so it is not ingested."
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "sierra_tau_voice_3",
+   "score": 88.0,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Sierra Tau Voice 3.0\" chart: 88.0% (High)."
+  },
+  {
+   "model": "phonic/phonic-1.1",
+   "benchmark": "sierra_tau_voice_3",
+   "score": 87.3,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Sierra Tau Voice 3.0\" chart: 87.3% (High)."
+  },
+  {
+   "model": "phonic/phonic-1",
+   "benchmark": "sierra_tau_voice_3",
+   "score": 83.2,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Sierra Tau Voice 3.0\" chart: 83.2% (High)."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "sierra_tau_voice_3",
+   "score": 82.0,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Sierra Tau Voice 3.0\" chart: 82.0% (Medium)."
+  },
+  {
+   "model": "openai/gpt-live-1-astra-medium",
+   "benchmark": "sierra_tau_voice_3",
+   "score": 79.9,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Sierra Tau Voice 3.0\" chart: 79.9% (GPT-Live-1, Medium)."
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "sierra_tau_voice_3",
+   "score": 79.2,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Sierra Tau Voice 3.0\" chart: 79.2% (High)."
+  },
+  {
+   "model": "xai/grok-voice-think-fast-2.0",
+   "benchmark": "sierra_tau_voice_3",
+   "score": 71.4,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Sierra Tau Voice 3.0\" chart: 71.4% (High)."
+  },
+  {
+   "model": "google/gemini-3.8-live-thinking-high",
+   "benchmark": "sierra_tau_voice_3",
+   "score": 68.5,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Sierra Tau Voice 3.0\" chart: 68.5% (High)."
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "hume_real_world_voiceeq",
+   "score": 4.09,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Hume Real World VoiceEQ\" chart: 4.09. (GPT-Live-1 3.93 not ingested: variant unstated.)"
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "hume_real_world_voiceeq",
+   "score": 4.01,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Hume Real World VoiceEQ\" chart: 4.01. (GPT-Live-1 3.93 not ingested: variant unstated.)"
+  },
+  {
+   "model": "google/gemini-3.1-flash-live",
+   "benchmark": "hume_real_world_voiceeq",
+   "score": 3.93,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Hume Real World VoiceEQ\" chart: 3.93. (GPT-Live-1 3.93 not ingested: variant unstated.)"
+  },
+  {
+   "model": "openai/gpt-realtime-2",
+   "benchmark": "hume_real_world_voiceeq",
+   "score": 3.52,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Hume Real World VoiceEQ\" chart: 3.52. (GPT-Live-1 3.93 not ingested: variant unstated.)"
+  },
+  {
+   "model": "xai/grok-voice-3.0",
+   "benchmark": "hume_real_world_voiceeq",
+   "score": 3.49,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Hume Real World VoiceEQ\" chart: 3.49. (GPT-Live-1 3.93 not ingested: variant unstated.)"
+  },
+  {
+   "model": "openai/gpt-realtime-2.1",
+   "benchmark": "hume_real_world_voiceeq",
+   "score": 3.47,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Hume Real World VoiceEQ\" chart: 3.47. (GPT-Live-1 3.93 not ingested: variant unstated.)"
+  },
+  {
+   "model": "openai/gpt-realtime-mini",
+   "benchmark": "hume_real_world_voiceeq",
+   "score": 3.44,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, \"Hume Real World VoiceEQ\" chart: 3.44. (GPT-Live-1 3.93 not ingested: variant unstated.)"
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "liveav_bench_overall",
+   "score": 72.8,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, LiveAV Index (Overall): 72.8. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "liveav_bench_overall",
+   "score": 66.6,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, LiveAV Index (Overall): 66.6. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "liveav_bench_overall",
+   "score": 62.3,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, LiveAV Index (Overall): 62.3. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "openai/gpt-realtime-2.1",
+   "benchmark": "liveav_bench_overall",
+   "score": 47.1,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, LiveAV Index (Overall): 47.1. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "liveav_bench_natural",
+   "score": 75.2,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Natural (turn-taking): 75.2. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "liveav_bench_natural",
+   "score": 60.2,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Natural (turn-taking): 60.2. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "liveav_bench_natural",
+   "score": 56.8,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Natural (turn-taking): 56.8. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "openai/gpt-realtime-2.1",
+   "benchmark": "liveav_bench_natural",
+   "score": 48.7,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Natural (turn-taking): 48.7. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "liveav_bench_smart",
+   "score": 62.3,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Smart (VQA & proactive): 62.3. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "liveav_bench_smart",
+   "score": 63.7,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Smart (VQA & proactive): 63.7. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "liveav_bench_smart",
+   "score": 60.9,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Smart (VQA & proactive): 60.9. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "openai/gpt-realtime-2.1",
+   "benchmark": "liveav_bench_smart",
+   "score": 51.0,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Smart (VQA & proactive): 51.0. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-live-duplex-1",
+   "benchmark": "liveav_bench_fast",
+   "score": 93.2,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Fast (response latency): 93.2. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-live-1",
+   "benchmark": "liveav_bench_fast",
+   "score": 88.7,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Fast (response latency): 88.7. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "liveav_bench_fast",
+   "score": 78.3,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Fast (response latency): 78.3. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "openai/gpt-realtime-2.1",
+   "benchmark": "liveav_bench_fast",
+   "score": 37.6,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+   "_note": "Gemini Live Duplex 1 / Live 1 evals PDFs, LiveAV-Bench chart, Fast (response latency): 37.6. (Qwen3.8-Omni bars not ingested: exact variant unclear.)"
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "omniinteract_global_ia_qtf1",
+   "score": 0.62,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf",
+   "_note": "Gemini 4 Live evals PDF, OmniInteract chart: Gemini 4 Live (High) 0.620 (MiniCPM-o 4.5 0.368, Aura 0.363, Qwen3.5-Omni Flash RT 0.323 per the paper)."
+  },
+  {
+   "model": "google/gemini-4-live",
+   "benchmark": "proactivevideoqa_pauc05",
+   "score": 49.8,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf",
+   "_note": "Gemini 4 Live evals PDF, ProactiveVideoQA chart: Gemini 4 Live (High) 49.8 (TML-Interaction-Small 33.5, Higgs Realtime Duplex 31.9 as reported by their makers)."
+  },
+  {
+   "model": "google/gemini-4-live-translate",
+   "benchmark": "live_translate_s2s_automqm",
+   "score": 0.64,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — S2S AutoMQM = 0.64. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-3.5-live-translate",
+   "benchmark": "live_translate_s2s_automqm",
+   "score": 0.54,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — S2S AutoMQM = 0.54. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "openai/gpt-realtime-translate",
+   "benchmark": "live_translate_s2s_automqm",
+   "score": 0.53,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — S2S AutoMQM = 0.53. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-4-live-translate",
+   "benchmark": "live_translate_utmosv2",
+   "score": 3.08,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — output UTMOSv2 = 3.08. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-3.5-live-translate",
+   "benchmark": "live_translate_utmosv2",
+   "score": 2.93,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — output UTMOSv2 = 2.93. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "openai/gpt-realtime-translate",
+   "benchmark": "live_translate_utmosv2",
+   "score": 2.72,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — output UTMOSv2 = 2.72. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-4-live-translate",
+   "benchmark": "live_translate_wavlm_similarity",
+   "score": 0.24,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — WavLM speaker similarity = 0.24. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-3.5-live-translate",
+   "benchmark": "live_translate_wavlm_similarity",
+   "score": 0.2,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — WavLM speaker similarity = 0.2. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "openai/gpt-realtime-translate",
+   "benchmark": "live_translate_wavlm_similarity",
+   "score": 0.12,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — WavLM speaker similarity = 0.12. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-4-live-translate",
+   "benchmark": "live_translate_wavlm_consistency",
+   "score": 0.7,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — WavLM voice consistency = 0.7. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-3.5-live-translate",
+   "benchmark": "live_translate_wavlm_consistency",
+   "score": 0.7,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — WavLM voice consistency = 0.7. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "openai/gpt-realtime-translate",
+   "benchmark": "live_translate_wavlm_consistency",
+   "score": 0.49,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — WavLM voice consistency = 0.49. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-4-live-translate",
+   "benchmark": "live_translate_start_offset_s_lower_better",
+   "score": 1.83,
+   "unit": "s",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — start offset (s, lower better) = 1.83. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-3.5-live-translate",
+   "benchmark": "live_translate_start_offset_s_lower_better",
+   "score": 3.2,
+   "unit": "s",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — start offset (s, lower better) = 3.2. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "openai/gpt-realtime-translate",
+   "benchmark": "live_translate_start_offset_s_lower_better",
+   "score": 2.72,
+   "unit": "s",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — start offset (s, lower better) = 2.72. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-4-live-translate",
+   "benchmark": "live_translate_s2s_yaal_s_lower_better",
+   "score": 4.81,
+   "unit": "s",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — S2S YAAL word latency (s, lower better) = 4.81. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-3.5-live-translate",
+   "benchmark": "live_translate_s2s_yaal_s_lower_better",
+   "score": 4.0,
+   "unit": "s",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — S2S YAAL word latency (s, lower better) = 4.0. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "openai/gpt-realtime-translate",
+   "benchmark": "live_translate_s2s_yaal_s_lower_better",
+   "score": 4.43,
+   "unit": "s",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf",
+   "_note": "Gemini 4 Live Translate evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-translate-model-evaluation.pdf) overall table: Live speech translation — S2S YAAL word latency (s, lower better) = 4.43. (Qwen 3.8 LiveTranslate and \"OpenAI GPT-Live-1\" columns not ingested: no matching model id / variant unstated.)"
+  },
+  {
+   "model": "google/gemini-transcribe-live-1",
+   "benchmark": "voice_arena_wer_lower_better",
+   "score": 6.1,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), Voice Arena tables (streaming): all-seven-accents WER 6.1%."
+  },
+  {
+   "model": "google/gemini-transcribe-live-1",
+   "benchmark": "voice_arena_entity_accuracy",
+   "score": 72.7,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), Voice Arena tables (streaming): all-seven-accents entity accuracy 72.7%."
+  },
+  {
+   "model": "google/gemini-transcribe-1",
+   "benchmark": "voice_arena_wer_lower_better",
+   "score": 6.0,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), Voice Arena tables (batch): all-seven-accents WER 6.0%."
+  },
+  {
+   "model": "google/gemini-transcribe-1",
+   "benchmark": "voice_arena_entity_accuracy",
+   "score": 72.7,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), Voice Arena tables (batch): all-seven-accents entity accuracy 72.7%."
+  },
+  {
+   "model": "google/gemini-3.5-transcribe-live",
+   "benchmark": "voice_arena_wer_lower_better",
+   "score": 7.0,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), Voice Arena tables (streaming): all-seven-accents WER 7.0%."
+  },
+  {
+   "model": "google/gemini-3.5-transcribe-live",
+   "benchmark": "voice_arena_entity_accuracy",
+   "score": 71.6,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), Voice Arena tables (streaming): all-seven-accents entity accuracy 71.6%."
+  },
+  {
+   "model": "google/gemini-transcribe-1",
+   "benchmark": "aa_wer_v2_lower_better",
+   "score": 2.2,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Artificial Analysis Batch Accuracy\" chart (AA-WER): 2.2%. Same series as existing AA-WER v2 values (Amazon Transcribe 4.1 matches)."
+  },
+  {
+   "model": "openai/gpt-4o-transcribe",
+   "benchmark": "aa_wer_v2_lower_better",
+   "score": 4.0,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Artificial Analysis Batch Accuracy\" chart (AA-WER): 4.0%. Same series as existing AA-WER v2 values (Amazon Transcribe 4.1 matches)."
+  },
+  {
+   "model": "google/gemini-transcribe-live-1",
+   "benchmark": "aa_wer_streaming_lower_better",
+   "score": 2.6,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Artificial Analysis Streaming Accuracy\" chart: 2.6%."
+  },
+  {
+   "model": "google/gemini-3.5-transcribe-live",
+   "benchmark": "aa_wer_streaming_lower_better",
+   "score": 4.0,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Artificial Analysis Streaming Accuracy\" chart: 4.0%."
+  },
+  {
+   "model": "openai/gpt-live-transcribe",
+   "benchmark": "aa_wer_streaming_lower_better",
+   "score": 3.9,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Artificial Analysis Streaming Accuracy\" chart: 3.9%."
+  },
+  {
+   "model": "openai/gpt-realtime-whisper",
+   "benchmark": "aa_wer_streaming_lower_better",
+   "score": 4.9,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Artificial Analysis Streaming Accuracy\" chart: 4.9%."
+  },
+  {
+   "model": "deepgram/nova-3",
+   "benchmark": "aa_wer_streaming_lower_better",
+   "score": 6.6,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Artificial Analysis Streaming Accuracy\" chart: 6.6%. (bar label \"Deepgram Nova-3 Realtime\")"
+  },
+  {
+   "model": "amazon/transcribe",
+   "benchmark": "aa_wer_streaming_lower_better",
+   "score": 5.1,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Artificial Analysis Streaming Accuracy\" chart: 5.1%. (bar label \"Amazon Transcribe Streaming\")"
+  },
+  {
+   "model": "google/gemini-transcribe-live-1",
+   "benchmark": "svq_streaming_wer_clean_lower_better",
+   "score": 10.34,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ clean: 10.34. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "google/gemini-3.5-transcribe-live",
+   "benchmark": "svq_streaming_wer_clean_lower_better",
+   "score": 10.82,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ clean: 10.82. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "openai/gpt-live-transcribe",
+   "benchmark": "svq_streaming_wer_clean_lower_better",
+   "score": 16.18,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ clean: 16.18. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "deepgram/nova-3",
+   "benchmark": "svq_streaming_wer_clean_lower_better",
+   "score": 19.46,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ clean: 19.46. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "microsoft/mai-transcribe-2",
+   "benchmark": "svq_streaming_wer_clean_lower_better",
+   "score": 10.94,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ clean: 10.94. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "xai/grok-voice-transcribe-2.0",
+   "benchmark": "svq_streaming_wer_clean_lower_better",
+   "score": 10.51,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ clean: 10.51. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "google/gemini-transcribe-live-1",
+   "benchmark": "svq_streaming_wer_background_speech_lower_better",
+   "score": 11.88,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ background_speech: 11.88. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "google/gemini-3.5-transcribe-live",
+   "benchmark": "svq_streaming_wer_background_speech_lower_better",
+   "score": 14.39,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ background_speech: 14.39. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "openai/gpt-live-transcribe",
+   "benchmark": "svq_streaming_wer_background_speech_lower_better",
+   "score": 30.46,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ background_speech: 30.46. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "deepgram/nova-3",
+   "benchmark": "svq_streaming_wer_background_speech_lower_better",
+   "score": 34.52,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ background_speech: 34.52. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "microsoft/mai-transcribe-2",
+   "benchmark": "svq_streaming_wer_background_speech_lower_better",
+   "score": 18.53,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ background_speech: 18.53. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "xai/grok-voice-transcribe-2.0",
+   "benchmark": "svq_streaming_wer_background_speech_lower_better",
+   "score": 20.07,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ background_speech: 20.07. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "google/gemini-transcribe-live-1",
+   "benchmark": "svq_streaming_wer_media_noise_lower_better",
+   "score": 11.18,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ media_noise: 11.18. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "google/gemini-3.5-transcribe-live",
+   "benchmark": "svq_streaming_wer_media_noise_lower_better",
+   "score": 12.21,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ media_noise: 12.21. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "openai/gpt-live-transcribe",
+   "benchmark": "svq_streaming_wer_media_noise_lower_better",
+   "score": 20.7,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ media_noise: 20.7. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "deepgram/nova-3",
+   "benchmark": "svq_streaming_wer_media_noise_lower_better",
+   "score": 23.9,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ media_noise: 23.9. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "microsoft/mai-transcribe-2",
+   "benchmark": "svq_streaming_wer_media_noise_lower_better",
+   "score": 12.7,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ media_noise: 12.7. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "xai/grok-voice-transcribe-2.0",
+   "benchmark": "svq_streaming_wer_media_noise_lower_better",
+   "score": 14.05,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ media_noise: 14.05. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "google/gemini-transcribe-live-1",
+   "benchmark": "svq_streaming_wer_traffic_noise_lower_better",
+   "score": 13.78,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ traffic_noise: 13.78. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "google/gemini-3.5-transcribe-live",
+   "benchmark": "svq_streaming_wer_traffic_noise_lower_better",
+   "score": 14.88,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ traffic_noise: 14.88. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "openai/gpt-live-transcribe",
+   "benchmark": "svq_streaming_wer_traffic_noise_lower_better",
+   "score": 22.36,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ traffic_noise: 22.36. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "deepgram/nova-3",
+   "benchmark": "svq_streaming_wer_traffic_noise_lower_better",
+   "score": 26.29,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ traffic_noise: 26.29. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "microsoft/mai-transcribe-2",
+   "benchmark": "svq_streaming_wer_traffic_noise_lower_better",
+   "score": 13.42,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ traffic_noise: 13.42. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "xai/grok-voice-transcribe-2.0",
+   "benchmark": "svq_streaming_wer_traffic_noise_lower_better",
+   "score": 17.39,
+   "unit": "%",
+   "_source": "https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf",
+   "_note": "Gemini Transcribe 1 evals PDF (https://storage.googleapis.com/deepmind-media/gemini/gemini_transcribe_1_model_evaluation.pdf), \"Noise Robustness (Streaming)\" table, SVQ traffic_noise: 17.39. Column labels: Gemini Transcribe Live 1 / Gemini 3.5 Transcribe Live / GPT-Live Transc. / Nova-3 Stream / MAI-2 Stream / Grok 2.0 Stream."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_t2i_visual_design_elo",
+   "score": 1015,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Visual Design (SxS Elo): 1015. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_t2i_visual_design_elo",
+   "score": 993,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Visual Design (SxS Elo): 993. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_t2i_visual_design_elo",
+   "score": 1012,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Visual Design (SxS Elo): 1012. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_t2i_color_control_elo",
+   "score": 1033,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Color Control (SxS Elo): 1033. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_t2i_color_control_elo",
+   "score": 879,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Color Control (SxS Elo): 879. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_t2i_color_control_elo",
+   "score": 1146,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Color Control (SxS Elo): 1146. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_t2i_font_control_elo",
+   "score": 1034,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Font Control (SxS Elo): 1034. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_t2i_font_control_elo",
+   "score": 926,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Font Control (SxS Elo): 926. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_t2i_font_control_elo",
+   "score": 1045,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Font Control (SxS Elo): 1045. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_t2i_world_knowledge",
+   "score": 0.776,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I World Knowledge (AutoRater): 0.776. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_t2i_world_knowledge",
+   "score": 0.6,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I World Knowledge (AutoRater): 0.6. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_t2i_world_knowledge",
+   "score": 0.738,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I World Knowledge (AutoRater): 0.738. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_t2i_text_rendering",
+   "score": 0.716,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Text Rendering (AutoRater): 0.716. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_t2i_text_rendering",
+   "score": 0.592,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Text Rendering (AutoRater): 0.592. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_t2i_text_rendering",
+   "score": 0.652,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Text Rendering (AutoRater): 0.652. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_t2i_transparency",
+   "score": 0.93,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Transparency (AutoRater): 0.93. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_t2i_transparency",
+   "score": 0.429,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Transparency (AutoRater): 0.429. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_t2i_transparency",
+   "score": 0.922,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Transparency (AutoRater): 0.922. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_t2i_agentic_thinking",
+   "score": 0.601,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Agentic Thinking (AutoRater): 0.601. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_t2i_agentic_thinking",
+   "score": 0.201,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Agentic Thinking (AutoRater): 0.201. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_t2i_agentic_thinking",
+   "score": 0.45,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Agentic Thinking (AutoRater): 0.45. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_t2i_layered_svg_elo",
+   "score": 1093,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Layered SVG (SxS Elo): 1093. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_t2i_layered_svg_elo",
+   "score": 994,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), T2I Layered SVG (SxS Elo): 994. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_edit_character_consistency_elo",
+   "score": 1053,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Character Consistency (SxS Elo): 1053. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_edit_character_consistency_elo",
+   "score": 960,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Character Consistency (SxS Elo): 960. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_edit_character_consistency_elo",
+   "score": 1016,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Character Consistency (SxS Elo): 1016. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_edit_mask_ink_elo",
+   "score": 1072,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Mask/Ink-Based Editing (SxS Elo): 1072. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_edit_mask_ink_elo",
+   "score": 972,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Mask/Ink-Based Editing (SxS Elo): 972. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_edit_mask_ink_elo",
+   "score": 1065,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Mask/Ink-Based Editing (SxS Elo): 1065. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_edit_layer_decomposition_elo",
+   "score": 1109,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Layer Decomposition (SxS Elo): 1109. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_edit_layer_decomposition_elo",
+   "score": 997,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Layer Decomposition (SxS Elo): 997. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_edit_product_consistency_elo",
+   "score": 1053,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Product Consistency (SxS Elo): 1053. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_edit_product_consistency_elo",
+   "score": 979,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Product Consistency (SxS Elo): 979. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_edit_product_consistency_elo",
+   "score": 1003,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Product Consistency (SxS Elo): 1003. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_edit_stylization_elo",
+   "score": 1040,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Stylization (SxS Elo): 1040. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_edit_stylization_elo",
+   "score": 1098,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Stylization (SxS Elo): 1098. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_edit_stylization_elo",
+   "score": 970,
+   "unit": "elo",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Stylization (SxS Elo): 970. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-3",
+   "benchmark": "gdm_image_eval_edit_precise_edit",
+   "score": 0.824,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Precise Edit (AutoRater): 0.824. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "google/nano-banana-2.1",
+   "benchmark": "gdm_image_eval_edit_precise_edit",
+   "score": 0.701,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Precise Edit (AutoRater): 0.701. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  },
+  {
+   "model": "openai/gpt-image-2.5-sunburst",
+   "benchmark": "gdm_image_eval_edit_precise_edit",
+   "score": 0.794,
+   "unit": "score",
+   "_source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Nano-Banana-3-Model-Card.pdf",
+   "_note": "Nano Banana 3 model card results (as of Dec 2026), Editing — Precise Edit (AutoRater): 0.794. Columns: Nano Banana 3 (Thinking) / Nano Banana 2.1 (Thinking) / GPT-Image-2.5 Sunburst. Elo CIs omitted."
+  }
+ ]
+}

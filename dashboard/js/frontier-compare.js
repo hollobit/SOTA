@@ -331,6 +331,9 @@ var FrontierCompare = {
     // the most recently-announced, most-tracked models appear first so they
     // land at the top of the heatmap by default (before sort).
     FRONTIER_MODELS: [
+        // 2026-12-18 S332
+        'google/gemini-helium',  // 2026-12-18 GA — fast Gemini (Hydrogen successor); base = xhigh: AAII v5.1 55, HLE-Diamond 64.7, ALE v1.1 (ALE-Claw) 74.3, AutomationBench v1.5 52.0, GraphWalks 256k-1M 86.8, TB 4.1 60.0; $1.50/$7.50
+        'google/gemini-titanium',  // 2026-12-16 — Fairwind Beacon-only cyber model: SEC-bench Pro 92.2, ExploitBench PLUS 63.5, CWE-Bench v2 77.1, WebExploitBench 65.9; $6/$30
         // 2026-11-18 S325
         'google/gemini-4-neon',  // 2026-11-18 — Gemini 4 Neon (adapted from Carbon); base = xhigh: AAII v5.0.1 61.4 (#3), AA Coding Agent Index 58.6 (#1, Antigravity CLI), Vals Index 70.87 (#2), SWE-sweep 39.0 (provider harness), GraphWalks 95.2, SEC-bench Pro 90.5, WebExploitBench 51.26, AA-Briefcase presentation 1771; $3/$15
         // 2026-11-17 S322
