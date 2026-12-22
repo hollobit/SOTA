@@ -300,7 +300,7 @@ var FrontierCompare = {
             // 2026-09-23 S282 — AAII v4.3 (Sol 47.5 / Luna 37.3 / Astra 52.7 / Grok 4.7 46.5) + GDPval-AA v2.1 re-based Elo / normalized win rate
             'aa_intelligence_index_v4_3', 'aa_intelligence_index_v5_0',
             // 2026-12-04 S327 — AA Index v5.0.2 (TB 4.1 replaces TB 4.0) + capability indices + Vals Index board of 2026-12-02
-            'aa_intelligence_index_v5_0_2', 'aa_capability_index_finance_accounting_v5_0_2', 'aa_capability_index_strategy_ops_v5_0_2', 'aa_capability_index_legal_v5_0_2', 'aa_capability_index_healthcare_medical_v5_0_2', 'aa_capability_index_engineering_v5_0_2', 'aa_capability_index_economics_v5_0_2', 'terminal_bench_4_1_aa', 'vals_index_v2_2_2612',
+            'aa_intelligence_index_v5_1', 'aa_intelligence_index_v5_0_2', 'aa_capability_index_finance_accounting_v5_0_2', 'aa_capability_index_strategy_ops_v5_0_2', 'aa_capability_index_legal_v5_0_2', 'aa_capability_index_healthcare_medical_v5_0_2', 'aa_capability_index_engineering_v5_0_2', 'aa_capability_index_economics_v5_0_2', 'terminal_bench_4_1_aa', 'vals_index_v2_2_2612',
             'vals_science_index', 'code_migration_v1_1_vals', 'aa_omniscience_v1_1_index', 'hle_diamond_aa', 'critpt_v2_hard_aa', 'vals_index_v2_2', 'gdpval_aa_v2_1_elo', 'gdpval_aa_v2_1',
             // 2026-12-04 S327b — AA FrontierPhysics (23 frontier models)
             'frontierphysics_aa',
@@ -331,6 +331,10 @@ var FrontierCompare = {
     // the most recently-announced, most-tracked models appear first so they
     // land at the top of the heatmap by default (before sort).
     FRONTIER_MODELS: [
+        // 2026-12-21 S333
+        'anthropic/claude-opus-5.6',  // 2026-12-21 — AA II v5.1 64.8 (#1, max), FrontierCode 2.0 57.6 (xhigh), TB 4.1 73.0, TB-Science 79.3, Harvey LAB 2.0 2219, BenchCAD 2.1 91.4, RoboDojo Sim 82.2, CVE Rediscovery 91.2; $4/$20
+        'anthropic/claude-sonnet-5.6',  // 2026-12-21 — AA II v5.1 59.1, FrontierCode 2.0 52.1 (xhigh), TB 4.1 67.9, TB-Science 74.9, Harvey LAB 2.0 2109; $2/$10; claude.ai Free default
+        'openai/gpt-ada',  // 2026-12-21 — OpenAI Voyager (limited access) — Epoch ECI 177.39 (#1), FrontierMath T1-3 v2 94.4 raw / T4 v2 100, GPQA 96.4 raw
         // 2026-12-18 S332
         'google/gemini-helium',  // 2026-12-18 GA — fast Gemini (Hydrogen successor); base = xhigh: AAII v5.1 55, HLE-Diamond 64.7, ALE v1.1 (ALE-Claw) 74.3, AutomationBench v1.5 52.0, GraphWalks 256k-1M 86.8, TB 4.1 60.0; $1.50/$7.50
         'google/gemini-titanium',  // 2026-12-16 — Fairwind Beacon-only cyber model: SEC-bench Pro 92.2, ExploitBench PLUS 63.5, CWE-Bench v2 77.1, WebExploitBench 65.9; $6/$30
@@ -688,7 +692,7 @@ var FrontierCompare = {
         composite_eci: ['epoch_capabilities_index', 'epoch_capabilities_index_swe'],
         // 2026-07-10 S179 — anchor must include v4.1 or models with only the current
         // AAII version (grok-4.5, gpt-5.6 family, glm-5.2, kimi-k2.7-code…) drop out of the pool
-        composite_aaii: ['aa_intelligence_index_v4_1', 'aa_intelligence_index']
+        composite_aaii: ['aa_intelligence_index_v5_1', 'aa_intelligence_index_v5_0_2', 'aa_intelligence_index_v5_0', 'aa_intelligence_index_v4_1', 'aa_intelligence_index']
     },
     _anchorsFor: function(category) {
         return this._ANCHORS_BY_CATEGORY[category] || [];

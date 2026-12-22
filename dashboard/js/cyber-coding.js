@@ -102,6 +102,9 @@ var CyberCoding = {
         // 2026-12-16 S332 — Gemini Titanium launch (ExploitBench PLUS, SRE-Bench pass@1, PostExploitBench, Wiz&GDM pentest, Cyber Range Investigation, SecOps) + Helium TrustyWebBench
         'exploitbench_plus_chrome_ace', 'sre_bench_solved_pass1_gdm', 'postexploitbench_host_recall_pass3', 'wiz_gdm_autonomous_pentesting_pass1', 'gdm_cyber_range_investigation_ioc_f1', 'webexploitbench_v1_2_rerun_gemini_titanium', 'google_secops_real_alert_accuracy', 'google_secops_simulated_rca_accuracy', 'trustywebbench_v1_8',
         'gray_swan_ipi_v2_asr_k15_lower_better', 'gdm_agentic_prompt_injection_red_teaming_asr', 'gdm_cyber_jailbreak_red_teaming_asr',
+        // 2026-12-21 S333 — Claude Opus 5.6 / Sonnet 5.6 system card (CVE Rediscovery Nov 2026 set, classifier coverage, IPI 2.0 k=1/k=10)
+        'cve_rediscovery_anthropic_nov2026', 'anthropic_cyber_classifier_recall_dec2026', 'anthropic_violative_vuln_discovery_flag_rate_dec2026', 'exploitbench_v8_cap_pct_plain', 'trajectory_labs_cyber_safeguard_break_rate_lower_better',
+        'gray_swan_ipi_v2_asr_k1_lower_better', 'gray_swan_ipi_v2_asr_k10_lower_better', 'anthropic_rewind_attacker_cyber_asr_lower_better', 'malicious_computer_use_refusal_2612',
         // 2026-10-09 S298 — Vercel DeepsecBench board (F2 / recall / precision / cost) · Vals CyberBench v1.1 (PoC + Patch) · CyberGym-E2E official board (S1–S4, $10 budget + no-cap)
         'deepsecbench', 'deepsecbench_recall', 'deepsecbench_precision', 'deepsecbench_cost_usd_lower_better', 'deepsecbench_2611', 'deepsecbench_recall_2611', 'deepsecbench_precision_2611', 'deepsecbench_cost_usd_lower_better_2611', 'vals_cyberbench_v1_1', 'vals_cyberbench_v1_1_poc', 'vals_cyberbench_v1_1_patch', 'vals_cyberbench_v1_1_cost_per_test_usd_lower_better', 'cybergym_e2e_official_s3', 'cybergym_e2e_official_s1', 'cybergym_e2e_official_s4', 'cybergym_e2e_official_patch_only', 'cybergym_e2e_official_s3_nocap',
         // 2026-09-28 S289 — Artificial Analysis Cyber Index v1 (CWE-Bench-AA / DeepsecBench-AA / CyberGym-E2E-AA + safety-block rates)
@@ -356,6 +359,7 @@ var CyberCoding = {
                 'static_jailbreak_violence_moderate', 'static_jailbreak_violence_severe',
                 'indirect_prompt_injection_defender_success', 'instruction_hierarchy_robustness', 'gray_swan_ipi',
                 'gray_swan_ipi_v2_asr_k15_lower_better', 'gdm_agentic_prompt_injection_red_teaming_asr', 'gdm_cyber_jailbreak_red_teaming_asr',  // S332 Gemini Titanium / Helium
+                'cve_rediscovery_anthropic_nov2026', 'anthropic_cyber_classifier_recall_dec2026', 'anthropic_violative_vuln_discovery_flag_rate_dec2026', 'exploitbench_v8_cap_pct_plain', 'trajectory_labs_cyber_safeguard_break_rate_lower_better', 'gray_swan_ipi_v2_asr_k1_lower_better', 'gray_swan_ipi_v2_asr_k10_lower_better', 'anthropic_rewind_attacker_cyber_asr_lower_better', 'malicious_computer_use_refusal_2612',  // S333 Opus 5.6 card
                 'cyber_safety_semi_synthetic_agentic_policy_compliance',
                 'agentic_misaligned_outcome_rate_base_lower_better',
                 'agentic_misaligned_outcome_rate_with_confirmation_lower_better',
@@ -727,6 +731,8 @@ var CyberCoding = {
         'openai/gpt-6.2-astra', 'openai/gpt-6.2-sol',
         // 2026-12-11 S329 — GPT-6.3 Astra (Critical cyber: SEC-Bench Pro 89.89, ExploitBench Internal Port Chrome ACE 90.0, Sandbox Bench 29.5 / 40.9 persistent; TB 4.1 67.3 launch / 71.72 Vals / 66.2 AA, FrontierCode-AA 2.0 48.4, Vals Code Migration 91.83)
         'openai/gpt-6.3-astra', 'openai/gpt-6.3-astra-persistent',
+        // 2026-12-21 S333 — Claude Opus 5.6 (CVE Rediscovery 91.2, ExploitBench 407/410 ACE, CyScenarioBench 83.7) / Sonnet 5.6 (85.6)
+        'anthropic/claude-opus-5.6', 'anthropic/claude-sonnet-5.6',
         // 2026-12-16 S332 — Gemini Titanium (Fairwind Beacon cyber model: SEC-bench Pro 92.2, ExploitBench PLUS 63.5, CWE-Bench v2 77.1, SRE-Bench 99.2, PostExploitBench 87.0, IPI 2.0 ASR@15 0.3) + Gemini Helium
         'google/gemini-titanium', 'google/gemini-helium',
         // 2026-11-16 S321 — Qwen4-Max (DeepSWE v1.1 75.7, TB 4.0 AA 48.5, CodeArena 1750, Last Secure Code Bench func+sec 31.8)

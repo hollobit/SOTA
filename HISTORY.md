@@ -1,5 +1,10 @@
 # LLM Benchmark SOTA Dashboard — Work History
 
+## 2026-12-23 (Session 333): Claude Opus 5.6 / Sonnet 5.6, GPT-Ada
+- Claude Opus 5.6 / Sonnet 5.6 (2026-12-21; launch blog tables + score-vs-cost SVGs, 276-page system card read in full by 6 parallel readers, AA v5.1 RSC objects for 34 models, OpenRouter prices) and GPT-Ada (OpenAI Voyager, Epoch page + ECI CSVs): 15 new models, 331 new benchmarks, 2,813 scores (406 equal-value duplicates skipped, 71 AA-board drift values not ingested, 16 earlier-model re-runs on `*_rerun_anthropic_dec2026`). System card PDF in resource/.
+- Highlights: Opus 5.6 AA II v5.1 64.8 (#1), FrontierCode 2.0 57.6 (xhigh), TB 4.1 73.0, TB-Science 79.3, Harvey LAB 2.0 2219, CVE Rediscovery (Nov 2026 set) 91.2; GPT-Ada Epoch ECI 177.39 (#1 of 273).
+- Dashboard: Frontier Compare / Timeline, Cyber-Coding, Agent, Resources, seed_sources; composite_aaii now anchors on v5.1 / v5.0.2.
+
 ## 2026-12-19 (Session 332): Gemini Titanium / Helium / Live / Transcribe / Nano Banana 3, Meta Muse Video 2 / Image 2
 - Google December releases (blog charts, 7 DeepMind evals-methodology PDFs, 6 model cards) and Meta Muse 2: 16 new models, 56 new benchmarks, 264 scores (16 equal-value duplicates skipped, 0 conflicts). All PDFs stored in resource/.
 

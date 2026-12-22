@@ -3,6 +3,11 @@
 ## Current Status: Session 292b — sweep follow-ups: April–May gap, leftover papers, official boards (2026-10-03)
 **3,677 models · 6,204 benchmarks · 46,885 scores** (export counts; S179–S259 entries live in git log / changelog.json)
 
+### 2026-12-23 Session 333 — Claude Opus 5.6 / Sonnet 5.6 + GPT-Ada (+15 models, +331 benchmarks, +2,813 scores)
+- Opus 5.6 / Sonnet 5.6 system card (cyber, safety `_2612` ids, alignment behavioral audit v2, welfare, capabilities 8.x, life sciences), launch blog effort points, AA v5.1 sub-benchmarks + capability indices + cost/time per task, OpenRouter prices, Epoch GPT-Ada (ECI 177.39).
+- Policy: AA-operated boards keep AA values (card-quoted drift skipped); Anthropic re-runs of earlier models on `*_rerun_anthropic_dec2026`; Gray Swan IPI 2.0 High-effort rows on base ids; inferred CursorBench values dropped.
+- Follow-ups: OpenAI Voyager page numbers (RISC-V 37.1 persistent, AgentX kernels, Higgsfield), 33 unlabeled figures (6.4.4.A–D, welfare 7.x, cost axes), AA unmapped models (Mistral 5 Flash, Muse Ember 1.1, Muse Glimmer 1.5), `aa_wer_v2_lower_better` metric.
+
 ### 2026-12-19 Session 332 — Gemini Titanium / Helium / Live audio / Transcribe / Nano Banana 3 + Meta Muse 2 (+16 models, +56 benchmarks, +264 scores)
 - Gemini Titanium (cyber, Fairwind Beacon, $6/$30): SEC-bench Pro, ExploitBench PLUS Chrome ACE (`exploitbench_plus_chrome_ace`), CWE-Bench v2, WebExploitBench v1.2 (+ `webexploitbench_v1_2_rerun_gemini_titanium` for Google's GPT-6.2 Astra max run 49.6), SRE-Bench pass@1 (`sre_bench_solved_pass1_gdm`, separate from pass@4), PostExploitBench, Wiz&GDM pentest, Cyber Range Investigation, red-teaming attacker ASR (prompt injection / jailbreak), Gray Swan IPI 2.0 ASR@15, SecOps alerts / RCA.
 - Gemini Helium (2026-12-18 GA, base = xhigh): AA II v5.1 (`aa_intelligence_index_v5_1`, new id), SWE-sweep (both harnesses), TB 4.1 cheating-adjusted, ALE v1.1 re-run channel, AutomationBench v1.5 Pass^5, MKA, Video-MME-v2, GraphWalks, TB-Science, HLE-Diamond, Arena WebDev / Agent Arena, AA-Briefcase, TrustyWebBench.

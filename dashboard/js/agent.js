@@ -424,6 +424,9 @@ var Agent = (function() {
                 // 2026-12-13 S331 — RSI-Exam 1.0 (80 tasks, 0/60/100 scale) + Mini-Frontier-Lab (Meta, 29 LLM R&D tasks on 8 GPUs)
                 'rsi_exam_v1_0_full', 'rsi_exam_v1_0_public', 'rsi_exam_v1_0_private', 'rsi_exam_v1_0_visible_to_hidden_drop_pct_lower_better', 'rsi_exam_v1_0_avg_spend_usd_lower_better',
                 'mfl_frontier_score', 'mfl_frontier_rate_pass1', 'mfl_fullloop_mini_aa_index', 'mfl_metatask_mean_change',
+                // 2026-12-21 S333 — Claude Opus 5.6 / Sonnet 5.6 card + AA v5.1 agentic sub-benchmarks
+                'terminal_bench_4_1', 'legal_agent_benchmark_2_0_harvey_elo', 'automationbench_aa_v1_5', 'inboxbench_aa', 'atlas_finance_aa', 'gdp_pdf_v1_1_aa', 'wandr_soft_f1_anthropic_offline_dec2026',
+                'anthropic_agent_team_miplib_100_agents', 'anthropic_agent_team_lean_fsg_100_agents', 'anthropic_agent_team_oneshot_classifier_100_agents',
                 'rsi_index', 'internal_research_debugging', 'kernelgen_1p', 'big_finance_bench', 'management_consulting_tasks_internal',
                 // 2026-07-10 S180 — backfilled arxiv agentic benches (CoffeeBench in coding; these two here)
                 'rng_bench', 'mapf_frozenlake',
@@ -531,6 +534,8 @@ var Agent = (function() {
         'minimax/m4',
         'zhipu/glm-5.4',
         'bytedance/doubao-seed-evolving',
+        // 2026-12-21 S333 — Claude Opus 5.6 (TB 4.1 73.0, Harvey LAB 2.0 2219, AA II v5.1 64.8 #1) / Sonnet 5.6; GPT-Ada (OpenAI Voyager, ECI 177.4 #1)
+        'anthropic/claude-opus-5.6', 'anthropic/claude-sonnet-5.6', 'openai/gpt-ada',
         // 2026-10-23 S314 — Kimi K3.1 Pro (GDPval-AA 1846 #3, AutomationBench-AA 73.3, OfficeQA Pro v2 64.4, BrowseComp 92.1)
         'moonshot/kimi-k3.1-pro',
         // 2026-06-09 S65 — Claude Fable 5 + Mythos 5 (Toolathlon 61.7 NEW SOTA, OSWorld 85 NEW SOTA, BrowseComp 88)
