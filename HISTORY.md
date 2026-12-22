@@ -1,5 +1,10 @@
 # LLM Benchmark SOTA Dashboard — Work History
 
+## 2026-12-23 (Session 334): GPT-Ada system card addendum, Vals model pages
+- GPT-Ada system card addendum (102 pp + 8 interactive web tables from data-evalchart JSON) and Vals AI model-page data (GPT-Ada, Claude Opus 5.6 / Sonnet 5.6, Muse Glimmer 1.5 30B): 2 new models (openai/gpt-ada-persistent, meta/muse-glimmer-1.5-30b), 44 new benchmarks, 443 scores (619 equal-value + 60 equal-to-GPT-6.3-rerun skipped; 27 earlier-model re-scores on `*_rerun_openai_ada_card`). PDF in resource/.
+- Highlights: GPT-Ada #1 on SEC-Bench Pro 91.44, ExploitBench Internal Port 95.0, Sandbox Bench v2 59.1, KernelGen 1P 95.19, NanoGPT 94.63, PostTrainBench Lite 84.35; OECI v1.3 176.9; Opus 5.6 Vals RSI Index 43.42 (#1).
+- Dashboard: Cyber-Coding, Agent, Resources, seed_sources.
+
 ## 2026-12-23 (Session 333): Claude Opus 5.6 / Sonnet 5.6, GPT-Ada
 - Claude Opus 5.6 / Sonnet 5.6 (2026-12-21; launch blog tables + score-vs-cost SVGs, 276-page system card read in full by 6 parallel readers, AA v5.1 RSC objects for 34 models, OpenRouter prices) and GPT-Ada (OpenAI Voyager, Epoch page + ECI CSVs): 15 new models, 331 new benchmarks, 2,813 scores (406 equal-value duplicates skipped, 71 AA-board drift values not ingested, 16 earlier-model re-runs on `*_rerun_anthropic_dec2026`). System card PDF in resource/.
 - Highlights: Opus 5.6 AA II v5.1 64.8 (#1), FrontierCode 2.0 57.6 (xhigh), TB 4.1 73.0, TB-Science 79.3, Harvey LAB 2.0 2219, CVE Rediscovery (Nov 2026 set) 91.2; GPT-Ada Epoch ECI 177.39 (#1 of 273).

@@ -3,6 +3,11 @@
 ## Current Status: Session 292b — sweep follow-ups: April–May gap, leftover papers, official boards (2026-10-03)
 **3,677 models · 6,204 benchmarks · 46,885 scores** (export counts; S179–S259 entries live in git log / changelog.json)
 
+### 2026-12-23 Session 334 — GPT-Ada card addendum + Vals model pages (+2 models, +44 benchmarks, +443 scores)
+- Preparedness (Tables 2–5, Figs 5–18 labels, external evals: SecureBio, UK AISI, Irregular, Epoch, Vals), safeguards / safety Tables 6–22, alignment Table 24 + Figs 25–37, Vals modelCardView data.
+- Policy: Table 3 GPT-Ada "best across efforts" values kept as notes; prose max-budget values on base id, Persistent on `openai/gpt-ada-persistent`. Earlier-model re-scores on `*_rerun_openai_ada_card` (60 already matched `*_rerun_gpt63_card`). Figure 37 oversight-gaming chart values on new `oversight_gaming_rate_aligned_runs_fig_*` ids (Table 24 values stay on the existing ids).
+- Follow-ups: GPT-6 Sol Chat / Advanced Voice / GPT-Live-1.x comparator columns (no clean DB ids), unlabeled monitorability Figs 40–48, Vals Muse Ember 1.1 page.
+
 ### 2026-12-23 Session 333 — Claude Opus 5.6 / Sonnet 5.6 + GPT-Ada (+15 models, +331 benchmarks, +2,813 scores)
 - Opus 5.6 / Sonnet 5.6 system card (cyber, safety `_2612` ids, alignment behavioral audit v2, welfare, capabilities 8.x, life sciences), launch blog effort points, AA v5.1 sub-benchmarks + capability indices + cost/time per task, OpenRouter prices, Epoch GPT-Ada (ECI 177.39).
 - Policy: AA-operated boards keep AA values (card-quoted drift skipped); Anthropic re-runs of earlier models on `*_rerun_anthropic_dec2026`; Gray Swan IPI 2.0 High-effort rows on base ids; inferred CursorBench values dropped.
