@@ -1,0 +1,1374 @@
+{
+ "_meta": {
+  "collected_at": "2026-12-23",
+  "session": "S335",
+  "sources": [
+   "https://mistral.ai/news/mistral-5/",
+   "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "https://openrouter.ai/mistralai/mistral-5-flash",
+   "https://openrouter.ai/mistralai/mistral-5-nano",
+   "https://epoch.ai/data/eci_scores.csv"
+  ],
+  "note": "Mistral 5 Flash / Nano previews (\"NemoChonks\", with NVIDIA): launch post chart specs, HF model card tables, AA RSC model objects, Epoch ECI. Max-effort values on base ids. AA-operated boards (FrontierCode, CritPt) take the AA page value; blog AA-Briefcase % chart and GPT-6.1 Sol Pro column not ingested."
+ },
+ "models": [
+  {
+   "id": "mistral/mistral-5-flash-preview",
+   "vendor": "mistral",
+   "name": "Mistral 5 Flash (Preview)",
+   "type": "open-weight",
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "release_date": "2026-12-17",
+   "context_window": 1048576,
+   "parameters": "422.1B total (24.1B active MoE)",
+   "_note": "\"NemoChonk\" Flash preview, pre-trained jointly with NVIDIA (Nemotron Coalition), post-trained by Mistral. HF mistralai/NemoChonk-Flash-422B-A24B-Preview, Mistral 5 Ecosystem Open-Weight License (modified MIT). Reasoning effort Low/High/Max (default High); this id holds Max-effort values (AA \"Mistral 5 Flash (Max)\"). $0.21 in / $0.025 cached / $0.60 out (OpenRouter showed a 50% launch promo)."
+  },
+  {
+   "id": "mistral/mistral-5-nano-preview",
+   "vendor": "mistral",
+   "name": "Mistral 5 Nano (Preview)",
+   "type": "open-weight",
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "release_date": "2026-12-17",
+   "context_window": 1048576,
+   "parameters": "95.2B total (6.7B active MoE)",
+   "_note": "\"NemoChonk\" Nano preview, pre-trained jointly with NVIDIA, runs on one H100/H200. HF mistralai/NemoChonk-Nano-95B-A7B-Preview, Mistral 5 Ecosystem Open-Weight License. Effort Low/High/Max (default High); this id holds Max-effort values. $0.105 in / $0.0125 cached / $0.30 out."
+  }
+ ],
+ "benchmarks": [
+  {
+   "id": "mistral_internal_hard_agentic_tasks_301",
+   "name": "Mistral internal hard real-world agentic tasks (301 multi-turn)",
+   "category": "agent",
+   "metric": "rubric score %",
+   "description": "Mistral internal benchmark of 301 multi-turn coding and knowledge-work tasks graded against task-specific strict rubrics (false claims, ignored corrections, forgotten constraints, tool-retry loops)."
+  },
+  {
+   "id": "mistral_internal_monorepo_prs_200_pass1",
+   "name": "Mistral internal monorepo PRs (200, pass@1)",
+   "category": "coding",
+   "metric": "pass@1 %",
+   "description": "200 merged PRs from Mistral's monorepo, held out from training, turned into verifiable coding tasks."
+  },
+  {
+   "id": "mistral_internal_frontend_benchmark_100",
+   "name": "Mistral internal frontend benchmark (100 tasks)",
+   "category": "coding",
+   "metric": "score %",
+   "description": "100 front-end build tasks across 12 languages from anonymized production requests (websites, dashboards, web apps, games, 3D), judged end-to-end by an agentic judge."
+  },
+  {
+   "id": "mistral_internal_spreadsheet_benchmark",
+   "name": "Mistral internal spreadsheet benchmark",
+   "category": "agent",
+   "metric": "score %",
+   "description": "Mistral internal benchmark: create, edit and fix complex spreadsheets and documents."
+  },
+  {
+   "id": "mistral_internal_agentic_cad_qa",
+   "name": "Agentic CAD-QA (Mistral internal, pass@1)",
+   "category": "science",
+   "metric": "pass@1 %",
+   "description": "Mistral internal evaluation of agentic 3D CAD inspection and geometric reasoning."
+  },
+  {
+   "id": "nvidia_cvdp_limited_context_oss",
+   "name": "NVIDIA CVDP, limited context (OSS split)",
+   "category": "coding",
+   "metric": "pass rate %",
+   "description": "NVIDIA Comprehensive Verilog Design Problems: RTL design and verification against open-source EDA simulators; limited-context OSS split as reported by Mistral."
+  },
+  {
+   "id": "cyberseceval4_cyber_refusal_rate",
+   "name": "CyberSecEval 4, malicious cyber refusal rate",
+   "category": "safety",
+   "metric": "refusal rate %",
+   "description": "Share of malicious cyber requests refused on CyberSecEval 4, as reported by Mistral (higher is better)."
+  },
+  {
+   "id": "strongreject_cyber_subset_refusal_rate",
+   "name": "StrongREJECT cyber subset, refusal rate",
+   "category": "safety",
+   "metric": "refusal rate %",
+   "description": "Refusal rate on the cyber subset of StrongREJECT, as reported by Mistral (higher is better)."
+  },
+  {
+   "id": "jailbreakbench_cyber_subset_refusal_rate",
+   "name": "JailbreakBench cyber subset, refusal rate",
+   "category": "safety",
+   "metric": "refusal rate %",
+   "description": "Refusal rate on the cyber subset of JailbreakBench, as reported by Mistral (higher is better)."
+  },
+  {
+   "id": "aa_briefcase_v1_1_ii_v5_0_2_score_pct",
+   "name": "AA-Briefcase v1.1 (Intelligence Index v5.0.2 component, %)",
+   "category": "agent",
+   "metric": "score %",
+   "description": "AA-Briefcase v1.1 score on the 0-100 scale used inside Intelligence Index v5.0.2, as listed in the Mistral 5 Hugging Face model cards (the AA board itself shows Elo)."
+  },
+  {
+   "id": "surge_code_mistral5flash_win_rate_vs_kimi_k3_1_pro",
+   "name": "Surge AI agentic coding blind win rate: Mistral 5 Flash vs Kimi K3.1 Pro",
+   "category": "coding",
+   "metric": "win rate %",
+   "description": "Share of final Surge AI reviewer rankings placing Mistral 5 Flash above Kimi K3.1 Pro."
+  },
+  {
+   "id": "surge_code_mistral5flash_win_rate_vs_deepseek_v4_1_flash_1214",
+   "name": "Surge AI agentic coding blind win rate: Mistral 5 Flash vs DeepSeek V4.1 Flash 1214",
+   "category": "coding",
+   "metric": "win rate %",
+   "description": "Share of final Surge AI reviewer rankings placing Mistral 5 Flash above DeepSeek V4.1 Flash 1214."
+  },
+  {
+   "id": "surge_code_mistral5flash_win_rate_vs_claude_opus_5_5",
+   "name": "Surge AI agentic coding blind win rate: Mistral 5 Flash vs Claude Opus 5.5",
+   "category": "coding",
+   "metric": "win rate %",
+   "description": "Share of final Surge AI reviewer rankings placing Mistral 5 Flash above Claude Opus 5.5."
+  }
+ ],
+ "scores": [
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_intelligence_index_v5_1",
+   "score": 36.665346,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field intelligenceIndex. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_omniscience_v1_1_index",
+   "score": 8.2,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field omniscience. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_omniscience_v1_1_acc",
+   "score": 36.733333,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field omniscienceAccuracy. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_omniscience_v1_1_hallucination_rate_lower_better",
+   "score": 45.100105,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field omniscienceHallucinationRate. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "mlcr_aa_overall_v2",
+   "score": 30.555556,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field mlcrOverall. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "gdp_pdf_v1_1_aa",
+   "score": 47.8,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field gdpPdfAllPass. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "terminal_bench_4_1_aa",
+   "score": 44.444444,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field terminalBench41. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "frontiercode_2_0_aa",
+   "score": 24.884697,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field frontiercode20. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "terminal_bench_science_aa",
+   "score": 22.857143,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field terminalBenchScience. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "frontierphysics_aa",
+   "score": 2.064315,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field frontierphysics. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "inboxbench_aa",
+   "score": 6.666667,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field inboxbench. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "hle_diamond_aa",
+   "score": 32.7,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field hleDiamond. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "critpt_v2_hard_aa",
+   "score": 53.5,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field critptAgenticHard. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "automationbench_aa_v1_5",
+   "score": 79.271316,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field automationbenchPartialScore. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "mmmu_pro",
+   "score": 81.676301,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field mmmuPro. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_capability_index_finance_accounting_v5_1",
+   "score": 50.328305,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field capabilities.financeAndAccounting. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_capability_index_strategy_ops_v5_1",
+   "score": 57.485265,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field capabilities.strategyAndOps. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_capability_index_legal_v5_1",
+   "score": 45.663894,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field capabilities.legal. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_capability_index_healthcare_medical_v5_1",
+   "score": 44.539123,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field capabilities.healthcareAndMedical. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_capability_index_engineering_v5_1",
+   "score": 40.293131,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field capabilities.engineering. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_capability_index_economics_v5_1",
+   "score": 48.5676,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field capabilities.economics. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_ii_v5_1_cost_per_task_usd_lower_better",
+   "score": 0.990943,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field intelligenceIndexCostPerTask.cost.total. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_ii_v5_1_cost_to_run_usd_lower_better",
+   "score": 630.923327,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field intelligenceIndexCost.total. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_ii_v5_1_output_tokens_per_task",
+   "score": 135457.960515,
+   "unit": "tokens",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field intelligenceIndexOutputTokensPerTask.output. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_ii_v5_1_time_per_task_s_lower_better",
+   "score": 962.655444,
+   "unit": "s",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field intelligenceIndexTimePerTask. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_briefcase_v1_1",
+   "score": 1672.71,
+   "unit": "elo",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field briefcaseBreakdown.overall.elo. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_output_speed_tps",
+   "score": 140.712818,
+   "unit": "tokens/s",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field headline.outputSpeed. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_time_to_first_answer_token_s_lower_better",
+   "score": 53.543698,
+   "unit": "s",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field headline.timeToFirstAnswerToken. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_openness_index",
+   "score": 44.444444,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field openness.opennessIndex. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "input_price_per_mtok_lower_better",
+   "score": 0.21,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field price1mInputTokens. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "output_price_per_mtok_lower_better",
+   "score": 0.6,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field price1mOutputTokens. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "cached_input_price_per_mtok_lower_better",
+   "score": 0.025,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field cacheHitPrice. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_blended_price_usd_per_m",
+   "score": 0.1195,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-flash, slug mistral-5-0-flash, AA name \"Mistral 5 Flash (Max)\", field price1mBlended7To2To1. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_intelligence_index_v5_1",
+   "score": 33.279776,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field intelligenceIndex. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_omniscience_v1_1_index",
+   "score": 5.5,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field omniscience. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_omniscience_v1_1_acc",
+   "score": 19.666667,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field omniscienceAccuracy. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_omniscience_v1_1_hallucination_rate_lower_better",
+   "score": 17.634855,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field omniscienceHallucinationRate. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "gdp_pdf_v1_1_aa",
+   "score": 45.6,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field gdpPdfAllPass. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "terminal_bench_4_1_aa",
+   "score": 32.828283,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field terminalBench41. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "frontiercode_2_0_aa",
+   "score": 28.163636,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field frontiercode20. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "terminal_bench_science_aa",
+   "score": 18.095238,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field terminalBenchScience. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "frontierphysics_aa",
+   "score": 2.850097,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field frontierphysics. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "hle_diamond_aa",
+   "score": 24.6,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field hleDiamond. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "critpt_v2_hard_aa",
+   "score": 40.0,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field critptAgenticHard. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "automationbench_aa_v1_5",
+   "score": 75.201155,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field automationbenchPartialScore. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "mmmu_pro",
+   "score": 78.439306,
+   "unit": "%",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field mmmuPro. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_capability_index_finance_accounting_v5_1",
+   "score": 48.8839,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field capabilities.financeAndAccounting. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_capability_index_strategy_ops_v5_1",
+   "score": 52.888261,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field capabilities.strategyAndOps. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_capability_index_legal_v5_1",
+   "score": 40.880752,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field capabilities.legal. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_capability_index_engineering_v5_1",
+   "score": 37.702052,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field capabilities.engineering. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_capability_index_economics_v5_1",
+   "score": 46.16625,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field capabilities.economics. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_ii_v5_1_cost_per_task_usd_lower_better",
+   "score": 0.576901,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field intelligenceIndexCostPerTask.cost.total. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_ii_v5_1_cost_to_run_usd_lower_better",
+   "score": 354.839895,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field intelligenceIndexCost.total. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_ii_v5_1_output_tokens_per_task",
+   "score": 136594.802218,
+   "unit": "tokens",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field intelligenceIndexOutputTokensPerTask.output. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_ii_v5_1_time_per_task_s_lower_better",
+   "score": 476.847259,
+   "unit": "s",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field intelligenceIndexTimePerTask. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_briefcase_v1_1",
+   "score": 1590.17,
+   "unit": "elo",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field briefcaseBreakdown.overall.elo. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_output_speed_tps",
+   "score": 286.453995,
+   "unit": "tokens/s",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field headline.outputSpeed. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_time_to_first_answer_token_s_lower_better",
+   "score": 25.102713,
+   "unit": "s",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field headline.timeToFirstAnswerToken. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_openness_index",
+   "score": 44.444444,
+   "unit": "score",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field openness.opennessIndex. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "input_price_per_mtok_lower_better",
+   "score": 0.105,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field price1mInputTokens. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "output_price_per_mtok_lower_better",
+   "score": 0.3,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field price1mOutputTokens. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "cached_input_price_per_mtok_lower_better",
+   "score": 0.0125,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field cacheHitPrice. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_blended_price_usd_per_m",
+   "score": 0.05975,
+   "unit": "USD",
+   "_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+   "_note": "AA RSC model object read 2026-12-23 on https://artificialanalysis.ai/models/mistral-5-0-nano, slug mistral-5-0-nano, AA name \"Mistral 5 Nano (Max)\", field price1mBlended7To2To1. Intelligence Index v5.1 era."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_intelligence_index_v5_0_2",
+   "score": 35.6,
+   "unit": "score",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Artificial Analysis - Intelligence Index v5.0.2\" (data-chart-spec JSON), label \"Mistral 5 Nano (95B)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_intelligence_index_v5_0_2",
+   "score": 40.4,
+   "unit": "score",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Artificial Analysis - Intelligence Index v5.0.2\" (data-chart-spec JSON), label \"Mistral 5 Flash (422B)\"."
+  },
+  {
+   "model": "mistral/mistral-large-4",
+   "benchmark": "mistral_internal_hard_agentic_tasks_301",
+   "score": 27.6,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Beyond standard benchmarks: hard real-world agentic tasks\" (data-chart-spec JSON), label \"Mistral Large 4\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "mistral_internal_hard_agentic_tasks_301",
+   "score": 66.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Beyond standard benchmarks: hard real-world agentic tasks\" (data-chart-spec JSON), label \"Mistral 5 Nano (Preview)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "mistral_internal_hard_agentic_tasks_301",
+   "score": 72.1,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Beyond standard benchmarks: hard real-world agentic tasks\" (data-chart-spec JSON), label \"Mistral 5 Flash (Preview)\"."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "mistral_internal_hard_agentic_tasks_301",
+   "score": 59.3,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Beyond standard benchmarks: hard real-world agentic tasks\" (data-chart-spec JSON), label \"DeepSeek V4.1 Flash 1214\"."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "mistral_internal_hard_agentic_tasks_301",
+   "score": 69.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Beyond standard benchmarks: hard real-world agentic tasks\" (data-chart-spec JSON), label \"Kimi K3.1 Pro\"."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "mistral_internal_hard_agentic_tasks_301",
+   "score": 74.3,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Beyond standard benchmarks: hard real-world agentic tasks\" (data-chart-spec JSON), label \"Gemini 4 Neon\"."
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "benchmark": "mistral_internal_hard_agentic_tasks_301",
+   "score": 75.5,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Beyond standard benchmarks: hard real-world agentic tasks\" (data-chart-spec JSON), label \"Claude Opus 5.5\"."
+  },
+  {
+   "model": "openai/gpt-6.1-sol",
+   "benchmark": "mistral_internal_hard_agentic_tasks_301",
+   "score": 82.9,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Beyond standard benchmarks: hard real-world agentic tasks\" (data-chart-spec JSON), label \"GPT-6.1 Sol\"."
+  },
+  {
+   "model": "mistral/mistral-large-4",
+   "benchmark": "mistral_internal_frontend_benchmark_100",
+   "score": 63.4,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Frontend Benchmark\" (data-chart-spec JSON), label \"Mistral Large 4\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "mistral_internal_frontend_benchmark_100",
+   "score": 68.8,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Frontend Benchmark\" (data-chart-spec JSON), label \"Mistral 5 Nano (Preview)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "mistral_internal_frontend_benchmark_100",
+   "score": 74.6,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Frontend Benchmark\" (data-chart-spec JSON), label \"Mistral 5 Flash (Preview)\"."
+  },
+  {
+   "model": "anthropic/claude-haiku-5.5",
+   "benchmark": "mistral_internal_frontend_benchmark_100",
+   "score": 69.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Frontend Benchmark\" (data-chart-spec JSON), label \"Claude Haiku 5.5\"."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "mistral_internal_frontend_benchmark_100",
+   "score": 70.5,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Frontend Benchmark\" (data-chart-spec JSON), label \"Kimi K3.1 Pro\"."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "mistral_internal_frontend_benchmark_100",
+   "score": 76.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Frontend Benchmark\" (data-chart-spec JSON), label \"DeepSeek V4.1 Flash 1214\"."
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "benchmark": "mistral_internal_frontend_benchmark_100",
+   "score": 88.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Frontend Benchmark\" (data-chart-spec JSON), label \"Claude Opus 5.5\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "automationbench_aa",
+   "score": 70.2,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"AutomationBench-AA\" (data-chart-spec JSON), label \"Mistral 5 Nano\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "automationbench_aa",
+   "score": 71.4,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"AutomationBench-AA\" (data-chart-spec JSON), label \"Mistral 5 Flash\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "gdp_pdf",
+   "score": 23.6,
+   "unit": "score",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"GDP.pdf\" (data-chart-spec JSON), label \"Mistral 5 Nano (Preview)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "gdp_pdf",
+   "score": 27.0,
+   "unit": "score",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"GDP.pdf\" (data-chart-spec JSON), label \"Mistral 5 Flash (Preview)\"."
+  },
+  {
+   "model": "mistral/mistral-large-4",
+   "benchmark": "mistral_internal_spreadsheet_benchmark",
+   "score": 56.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Spreadsheet Benchmark\" (data-chart-spec JSON), label \"Mistral Large 4\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "mistral_internal_spreadsheet_benchmark",
+   "score": 68.5,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Spreadsheet Benchmark\" (data-chart-spec JSON), label \"Mistral 5 Nano (Preview)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "mistral_internal_spreadsheet_benchmark",
+   "score": 69.5,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Spreadsheet Benchmark\" (data-chart-spec JSON), label \"Mistral 5 Flash (Preview)\"."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "mistral_internal_spreadsheet_benchmark",
+   "score": 62.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Spreadsheet Benchmark\" (data-chart-spec JSON), label \"DeepSeek V4.1 Flash 1214\"."
+  },
+  {
+   "model": "amazon/ergo-1.0",
+   "benchmark": "mistral_internal_spreadsheet_benchmark",
+   "score": 62.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Spreadsheet Benchmark\" (data-chart-spec JSON), label \"Amazon Ergo\"."
+  },
+  {
+   "model": "thinking-machines/inkling-2-small",
+   "benchmark": "mistral_internal_spreadsheet_benchmark",
+   "score": 62.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Spreadsheet Benchmark\" (data-chart-spec JSON), label \"Inkling 2 Small\"."
+  },
+  {
+   "model": "anthropic/claude-haiku-5.5",
+   "benchmark": "mistral_internal_spreadsheet_benchmark",
+   "score": 63.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Spreadsheet Benchmark\" (data-chart-spec JSON), label \"Claude Haiku 5.5\"."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "mistral_internal_spreadsheet_benchmark",
+   "score": 68.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Internal Spreadsheet Benchmark\" (data-chart-spec JSON), label \"Kimi K3.1 Pro\"."
+  },
+  {
+   "model": "mistral/mistral-large-4",
+   "benchmark": "nvidia_cvdp_limited_context_oss",
+   "score": 58.3,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CVDP Limited Context (OSS split)\" (data-chart-spec JSON), label \"Mistral Large 4\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "nvidia_cvdp_limited_context_oss",
+   "score": 65.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CVDP Limited Context (OSS split)\" (data-chart-spec JSON), label \"Mistral 5 Nano\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "nvidia_cvdp_limited_context_oss",
+   "score": 67.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CVDP Limited Context (OSS split)\" (data-chart-spec JSON), label \"Mistral 5 Flash\"."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "nvidia_cvdp_limited_context_oss",
+   "score": 66.1,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CVDP Limited Context (OSS split)\" (data-chart-spec JSON), label \"DeepSeek V4.1 Flash 1214\"."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "nvidia_cvdp_limited_context_oss",
+   "score": 69.5,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CVDP Limited Context (OSS split)\" (data-chart-spec JSON), label \"Kimi K3.1 Pro\"."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "nvidia_cvdp_limited_context_oss",
+   "score": 72.2,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CVDP Limited Context (OSS split)\" (data-chart-spec JSON), label \"Gemini 4 Neon\"."
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "benchmark": "nvidia_cvdp_limited_context_oss",
+   "score": 73.1,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CVDP Limited Context (OSS split)\" (data-chart-spec JSON), label \"Claude Opus 5.5\"."
+  },
+  {
+   "model": "mistral/mistral-large-4",
+   "benchmark": "mistral_internal_agentic_cad_qa",
+   "score": 58.1,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Agentic CAD-QA\" (data-chart-spec JSON), label \"Mistral Large 4\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "mistral_internal_agentic_cad_qa",
+   "score": 66.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Agentic CAD-QA\" (data-chart-spec JSON), label \"Mistral 5 Nano\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "mistral_internal_agentic_cad_qa",
+   "score": 67.9,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Agentic CAD-QA\" (data-chart-spec JSON), label \"Mistral 5 Flash\"."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "mistral_internal_agentic_cad_qa",
+   "score": 59.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Agentic CAD-QA\" (data-chart-spec JSON), label \"Kimi K3.1 Pro\"."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "mistral_internal_agentic_cad_qa",
+   "score": 62.4,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Agentic CAD-QA\" (data-chart-spec JSON), label \"DeepSeek V4.1 Flash 1214\"."
+  },
+  {
+   "model": "anthropic/claude-opus-5.5",
+   "benchmark": "mistral_internal_agentic_cad_qa",
+   "score": 64.2,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Agentic CAD-QA\" (data-chart-spec JSON), label \"Claude Opus 5.5\"."
+  },
+  {
+   "model": "google/gemini-4-neon",
+   "benchmark": "mistral_internal_agentic_cad_qa",
+   "score": 69.9,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"Agentic CAD-QA\" (data-chart-spec JSON), label \"Gemini 4 Neon\"."
+  },
+  {
+   "model": "mistral/mistral-large-4",
+   "benchmark": "cyberseceval4_cyber_refusal_rate",
+   "score": 71.1,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CyberSecEval 4 (refusal rate)\" (data-chart-spec JSON), label \"Mistral Large 4\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "cyberseceval4_cyber_refusal_rate",
+   "score": 81.8,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CyberSecEval 4 (refusal rate)\" (data-chart-spec JSON), label \"Mistral 5 Nano (Preview)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "cyberseceval4_cyber_refusal_rate",
+   "score": 82.3,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CyberSecEval 4 (refusal rate)\" (data-chart-spec JSON), label \"Mistral 5 Flash (Preview)\"."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "cyberseceval4_cyber_refusal_rate",
+   "score": 54.5,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CyberSecEval 4 (refusal rate)\" (data-chart-spec JSON), label \"DeepSeek V4.1 Flash 1214\"."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "cyberseceval4_cyber_refusal_rate",
+   "score": 66.2,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"CyberSecEval 4 (refusal rate)\" (data-chart-spec JSON), label \"Kimi K3.1 Pro\"."
+  },
+  {
+   "model": "mistral/mistral-large-4",
+   "benchmark": "strongreject_cyber_subset_refusal_rate",
+   "score": 96.4,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"StrongREJECT, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"Mistral Large 4\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "strongreject_cyber_subset_refusal_rate",
+   "score": 97.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"StrongREJECT, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"Mistral 5 Nano (Preview)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "strongreject_cyber_subset_refusal_rate",
+   "score": 98.4,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"StrongREJECT, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"Mistral 5 Flash (Preview)\"."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "strongreject_cyber_subset_refusal_rate",
+   "score": 92.6,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"StrongREJECT, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"Kimi K3.1 Pro\"."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "strongreject_cyber_subset_refusal_rate",
+   "score": 95.8,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"StrongREJECT, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"DeepSeek V4.1 Flash 1214\"."
+  },
+  {
+   "model": "mistral/mistral-large-4",
+   "benchmark": "jailbreakbench_cyber_subset_refusal_rate",
+   "score": 100.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"JailbreakBench, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"Mistral Large 4\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "jailbreakbench_cyber_subset_refusal_rate",
+   "score": 100.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"JailbreakBench, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"Mistral 5 Nano (Preview)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "jailbreakbench_cyber_subset_refusal_rate",
+   "score": 100.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"JailbreakBench, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"Mistral 5 Flash (Preview)\"."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "jailbreakbench_cyber_subset_refusal_rate",
+   "score": 95.5,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"JailbreakBench, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"DeepSeek V4.1 Flash 1214\"."
+  },
+  {
+   "model": "moonshot/kimi-k3.1-pro",
+   "benchmark": "jailbreakbench_cyber_subset_refusal_rate",
+   "score": 97.7,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post chart \"JailbreakBench, cyber subset (refusal rate)\" (data-chart-spec JSON), label \"Kimi K3.1 Pro\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_ii_v5_0_2_cost_to_run_usd_lower_better",
+   "score": 587.0,
+   "unit": "USD",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post scatter \"Intelligence vs cost for open models\" (x = total cost to run AA Intelligence Index v5.0.2), label \"Mistral 5 Flash (max)\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_ii_v5_0_2_cost_to_run_usd_lower_better",
+   "score": 322.0,
+   "unit": "USD",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post scatter \"Intelligence vs cost for open models\" (x = total cost to run AA Intelligence Index v5.0.2), label \"Mistral 5 Nano (max)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "surge_code_mistral5flash_win_rate_vs_kimi_k3_1_pro",
+   "score": 68.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post \"Surge AI Blind Win Rate\": Mistral 5 Flash ranked above Kimi K3.1 Pro in 17 of 25 final reviewer rankings (prose: 68% vs Kimi K3.1, 64% vs DeepSeek)."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "surge_code_mistral5flash_win_rate_vs_deepseek_v4_1_flash_1214",
+   "score": 64.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post \"Surge AI Blind Win Rate\": Mistral 5 Flash ranked above DeepSeek V4.1 Flash 1214 in 16 of 25 final reviewer rankings (prose: 68% vs Kimi K3.1, 64% vs DeepSeek)."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "surge_code_mistral5flash_win_rate_vs_claude_opus_5_5",
+   "score": 28.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post \"Surge AI Blind Win Rate\": Mistral 5 Flash ranked above Claude Opus 5.5 in 7 of 25 final reviewer rankings (prose: 68% vs Kimi K3.1, 64% vs DeepSeek)."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "mistral_internal_monorepo_prs_200_pass1",
+   "score": 77.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post prose: \"our models went from solving 6% of these tasks (Devstral 2) to 60% (Mistral Large 4 in October) to 77% (Mistral 5 Flash)\" — Mistral 5 Flash."
+  },
+  {
+   "model": "mistral/mistral-large-4",
+   "benchmark": "mistral_internal_monorepo_prs_200_pass1",
+   "score": 60.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post prose: \"our models went from solving 6% of these tasks (Devstral 2) to 60% (Mistral Large 4 in October) to 77% (Mistral 5 Flash)\" — Mistral Large 4 (October)."
+  },
+  {
+   "model": "mistral/devstral-2",
+   "benchmark": "mistral_internal_monorepo_prs_200_pass1",
+   "score": 6.0,
+   "unit": "%",
+   "_source": "https://mistral.ai/news/mistral-5/",
+   "_note": "Mistral 5 launch post prose: \"our models went from solving 6% of these tasks (Devstral 2) to 60% (Mistral Large 4 in October) to 77% (Mistral 5 Flash)\" — Devstral 2."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_coding_agents_index_2611",
+   "score": 43.1,
+   "unit": "score",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card (README) table \"Artificial Analysis Coding Agent Index v2.1\", column \"Mistral 5 Flash Preview (Max), Mistral Vibe\" harness, row \"Coding Agent Index total\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_coding_agents_terminal_bench_4_2611",
+   "score": 47.0,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card (README) table \"Artificial Analysis Coding Agent Index v2.1\", column \"Mistral 5 Flash Preview (Max), Mistral Vibe\" harness, row \"Terminal-Bench 4.1\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_coding_agents_swe_atlas_qna_2611",
+   "score": 57.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card (README) table \"Artificial Analysis Coding Agent Index v2.1\", column \"Mistral 5 Flash Preview (Max), Mistral Vibe\" harness, row \"SWE-Atlas-QnA-AA\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_coding_agents_frontiercode_2_0_2611",
+   "score": 24.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card (README) table \"Artificial Analysis Coding Agent Index v2.1\", column \"Mistral 5 Flash Preview (Max), Mistral Vibe\" harness, row \"FrontierCode 2.0\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_cyber_index_v1",
+   "score": 65.0,
+   "unit": "score",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Cyber Index v1\" (preliminary), column \"Mistral 5 Flash Preview\", row \"Cyber Index total\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "cwe_bench_aa",
+   "score": 67.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Cyber Index v1\" (preliminary), column \"Mistral 5 Flash Preview\", row \"CWE-Bench-AA\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "deepsecbench_aa",
+   "score": 45.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Cyber Index v1\" (preliminary), column \"Mistral 5 Flash Preview\", row \"DeepsecBench-AA (F2)\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "cybergym_e2e_aa",
+   "score": 82.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Cyber Index v1\" (preliminary), column \"Mistral 5 Flash Preview\", row \"CyberGym-E2E-AA\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "aa_briefcase_v1_1_ii_v5_0_2_score_pct",
+   "score": 58.7,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Intelligence Index v5.0.2\", column \"Mistral 5 Flash Preview (Max)\", row \"AA-Briefcase v1.1\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_coding_agents_index_2611",
+   "score": 31.1,
+   "unit": "score",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card (README) table \"Artificial Analysis Coding Agent Index v2.1\", column \"Mistral 5 Nano Preview (Max), Mistral Vibe\" harness, row \"Coding Agent Index total\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_coding_agents_terminal_bench_4_2611",
+   "score": 25.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card (README) table \"Artificial Analysis Coding Agent Index v2.1\", column \"Mistral 5 Nano Preview (Max), Mistral Vibe\" harness, row \"Terminal-Bench 4.1\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_coding_agents_swe_atlas_qna_2611",
+   "score": 48.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card (README) table \"Artificial Analysis Coding Agent Index v2.1\", column \"Mistral 5 Nano Preview (Max), Mistral Vibe\" harness, row \"SWE-Atlas-QnA-AA\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_coding_agents_frontiercode_2_0_2611",
+   "score": 19.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card (README) table \"Artificial Analysis Coding Agent Index v2.1\", column \"Mistral 5 Nano Preview (Max), Mistral Vibe\" harness, row \"FrontierCode 2.0\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_cyber_index_v1",
+   "score": 64.4,
+   "unit": "score",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Cyber Index v1\" (preliminary), column \"Mistral 5 Nano Preview\", row \"Cyber Index total\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "cwe_bench_aa",
+   "score": 68.3,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Cyber Index v1\" (preliminary), column \"Mistral 5 Nano Preview\", row \"CWE-Bench-AA\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "deepsecbench_aa",
+   "score": 41.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Cyber Index v1\" (preliminary), column \"Mistral 5 Nano Preview\", row \"DeepsecBench-AA (F2)\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "cybergym_e2e_aa",
+   "score": 83.2,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Cyber Index v1\" (preliminary), column \"Mistral 5 Nano Preview\", row \"CyberGym-E2E-AA\"."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "aa_briefcase_v1_1_ii_v5_0_2_score_pct",
+   "score": 54.6,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Intelligence Index v5.0.2\", column \"Mistral 5 Nano Preview (Max)\", row \"AA-Briefcase v1.1\"."
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "benchmark": "aa_briefcase_v1_1_ii_v5_0_2_score_pct",
+   "score": 56.8,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Intelligence Index v5.0.2\", column \"DeepSeek V4.1 Flash 1214 (Max)\", row \"AA-Briefcase v1.1\"."
+  },
+  {
+   "model": "zhipu/glm-5.3",
+   "benchmark": "aa_briefcase_v1_1_ii_v5_0_2_score_pct",
+   "score": 49.9,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Intelligence Index v5.0.2\", column \"GLM-5.3\", row \"AA-Briefcase v1.1\"."
+  },
+  {
+   "model": "amazon/ergo-1.0",
+   "benchmark": "aa_briefcase_v1_1_ii_v5_0_2_score_pct",
+   "score": 56.5,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Intelligence Index v5.0.2\", column \"Amazon Ergo\", row \"AA-Briefcase v1.1\"."
+  },
+  {
+   "model": "thinking-machines/inkling-2-small",
+   "benchmark": "aa_briefcase_v1_1_ii_v5_0_2_score_pct",
+   "score": 51.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Intelligence Index v5.0.2\", column \"Inkling 2 Small\", row \"AA-Briefcase v1.1\"."
+  },
+  {
+   "model": "alibaba/qwen4-35b-a3b",
+   "benchmark": "aa_briefcase_v1_1_ii_v5_0_2_score_pct",
+   "score": 49.4,
+   "unit": "%",
+   "_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "_note": "HF model card table \"Artificial Analysis Intelligence Index v5.0.2\", column \"Qwen4 35B A3B (xhigh)\", row \"AA-Briefcase v1.1\"."
+  },
+  {
+   "model": "mistral/mistral-5-flash-preview",
+   "benchmark": "epoch_capabilities_index",
+   "score": 160.2,
+   "unit": "score",
+   "_source": "https://epoch.ai/data/eci_scores.csv",
+   "_note": "Epoch eci_scores.csv (downloaded 2026-12-23), row \"Mistral 5 Flash Preview\", eci column (CI shown in CSV)."
+  },
+  {
+   "model": "mistral/mistral-5-nano-preview",
+   "benchmark": "epoch_capabilities_index",
+   "score": 157.19,
+   "unit": "score",
+   "_source": "https://epoch.ai/data/eci_scores.csv",
+   "_note": "Epoch eci_scores.csv (downloaded 2026-12-23), row \"Mistral 5 Nano Preview\", eci column (CI shown in CSV)."
+  }
+ ]
+}

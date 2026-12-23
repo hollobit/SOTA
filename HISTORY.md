@@ -1,5 +1,10 @@
 # LLM Benchmark SOTA Dashboard — Work History
 
+## 2026-12-23 (Session 335): Mistral 5 Flash / Nano previews (missing from timeline)
+- Mistral 5 "NemoChonk" previews (2026-12-17, co-pretrained with NVIDIA) were never ingested — S333 raw AA/Epoch data named them but they had no DB id. Added mistral/mistral-5-flash-preview (422.1B/24.1B) and mistral/mistral-5-nano-preview (95.2B/6.7B): 13 new benchmarks, 154 scores from the launch post's 17 chart specs, HF model card tables, AA RSC model objects and Epoch ECI.
+- Highlights: AA Cyber Index 65.0 / 64.4 (top open models), AAII v5.0.2 40.4 / 35.6 (v5.1 36.7 / 33.3), CritPt v2 hard 53.5 (Flash), Coding Agent Index v2.1 (Mistral Vibe) 43.1 / 31.1, ECI 160.2 / 157.19.
+- Dashboard: Timeline / Frontier Compare, Sovereign (FR), Cyber-Coding, Agent, Resources, seed_sources.
+
 ## 2026-12-23 (Session 334): GPT-Ada system card addendum, Vals model pages
 - GPT-Ada system card addendum (102 pp + 8 interactive web tables from data-evalchart JSON) and Vals AI model-page data (GPT-Ada, Claude Opus 5.6 / Sonnet 5.6, Muse Glimmer 1.5 30B): 2 new models (openai/gpt-ada-persistent, meta/muse-glimmer-1.5-30b), 44 new benchmarks, 443 scores (619 equal-value + 60 equal-to-GPT-6.3-rerun skipped; 27 earlier-model re-scores on `*_rerun_openai_ada_card`). PDF in resource/.
 - Highlights: GPT-Ada #1 on SEC-Bench Pro 91.44, ExploitBench Internal Port 95.0, Sandbox Bench v2 59.1, KernelGen 1P 95.19, NanoGPT 94.63, PostTrainBench Lite 84.35; OECI v1.3 176.9; Opus 5.6 Vals RSI Index 43.42 (#1).

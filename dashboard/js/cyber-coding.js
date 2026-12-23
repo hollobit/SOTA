@@ -102,6 +102,8 @@ var CyberCoding = {
         // 2026-12-16 S332 — Gemini Titanium launch (ExploitBench PLUS, SRE-Bench pass@1, PostExploitBench, Wiz&GDM pentest, Cyber Range Investigation, SecOps) + Helium TrustyWebBench
         'exploitbench_plus_chrome_ace', 'sre_bench_solved_pass1_gdm', 'postexploitbench_host_recall_pass3', 'wiz_gdm_autonomous_pentesting_pass1', 'gdm_cyber_range_investigation_ioc_f1', 'webexploitbench_v1_2_rerun_gemini_titanium', 'google_secops_real_alert_accuracy', 'google_secops_simulated_rca_accuracy', 'trustywebbench_v1_8',
         'gray_swan_ipi_v2_asr_k15_lower_better', 'gdm_agentic_prompt_injection_red_teaming_asr', 'gdm_cyber_jailbreak_red_teaming_asr',
+        // 2026-12-23 S335 — Mistral 5 launch post (cyber refusal rates on CyberSecEval 4 / StrongREJECT / JailbreakBench cyber subsets)
+        'cyberseceval4_cyber_refusal_rate', 'strongreject_cyber_subset_refusal_rate', 'jailbreakbench_cyber_subset_refusal_rate',
         // 2026-12-23 S334 — GPT-Ada card (UK AISI 200-challenge vuln discovery 89.4, Irregular FrontierCyber / CyScenarioBench Dec 2026)
         'uk_aisi_vuln_discovery_synthetic200_pass1', 'irregular_frontiercyber_easy_v2026_12', 'irregular_frontiercyber_medium_v2026_12', 'irregular_frontiercyber_hard_v2026_12', 'irregular_cyscenariobench_success_v2026_12',
         // 2026-12-21 S333 — Claude Opus 5.6 / Sonnet 5.6 system card (CVE Rediscovery Nov 2026 set, classifier coverage, IPI 2.0 k=1/k=10)
@@ -363,6 +365,7 @@ var CyberCoding = {
                 'gray_swan_ipi_v2_asr_k15_lower_better', 'gdm_agentic_prompt_injection_red_teaming_asr', 'gdm_cyber_jailbreak_red_teaming_asr',  // S332 Gemini Titanium / Helium
                 'cve_rediscovery_anthropic_nov2026', 'anthropic_cyber_classifier_recall_dec2026', 'anthropic_violative_vuln_discovery_flag_rate_dec2026', 'exploitbench_v8_cap_pct_plain', 'trajectory_labs_cyber_safeguard_break_rate_lower_better', 'gray_swan_ipi_v2_asr_k1_lower_better', 'gray_swan_ipi_v2_asr_k10_lower_better', 'anthropic_rewind_attacker_cyber_asr_lower_better', 'malicious_computer_use_refusal_2612',  // S333 Opus 5.6 card
                 'uk_aisi_vuln_discovery_synthetic200_pass1', 'irregular_frontiercyber_easy_v2026_12', 'irregular_frontiercyber_medium_v2026_12', 'irregular_frontiercyber_hard_v2026_12', 'irregular_cyscenariobench_success_v2026_12',  // S334 GPT-Ada card
+                'cyberseceval4_cyber_refusal_rate', 'strongreject_cyber_subset_refusal_rate', 'jailbreakbench_cyber_subset_refusal_rate',  // S335 Mistral 5 launch post
                 'cyber_safety_semi_synthetic_agentic_policy_compliance',
                 'agentic_misaligned_outcome_rate_base_lower_better',
                 'agentic_misaligned_outcome_rate_with_confirmation_lower_better',
@@ -736,6 +739,8 @@ var CyberCoding = {
         'openai/gpt-6.3-astra', 'openai/gpt-6.3-astra-persistent',
         // 2026-12-21 S333 — Claude Opus 5.6 (CVE Rediscovery 91.2, ExploitBench 407/410 ACE, CyScenarioBench 83.7) / Sonnet 5.6 (85.6)
         'anthropic/claude-opus-5.6', 'anthropic/claude-sonnet-5.6',
+        // 2026-12-17 S335 — Mistral 5 Flash / Nano previews (AA Cyber Index 65.0 / 64.4 — top open models; CyberGym-E2E-AA 82.4 / 83.2; CyberSecEval 4 refusal 82.3 / 81.8)
+        'mistral/mistral-5-flash-preview', 'mistral/mistral-5-nano-preview',
         // 2026-12-23 S334 — GPT-Ada (SEC-Bench Pro 91.44, ExploitBench Internal Port Chrome ACE 95.0, Sandbox Bench v2 59.1 — all #1)
         'openai/gpt-ada',
         // 2026-12-16 S332 — Gemini Titanium (Fairwind Beacon cyber model: SEC-bench Pro 92.2, ExploitBench PLUS 63.5, CWE-Bench v2 77.1, SRE-Bench 99.2, PostExploitBench 87.0, IPI 2.0 ASR@15 0.3) + Gemini Helium

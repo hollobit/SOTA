@@ -3,6 +3,10 @@
 ## Current Status: Session 292b — sweep follow-ups: April–May gap, leftover papers, official boards (2026-10-03)
 **3,677 models · 6,204 benchmarks · 46,885 scores** (export counts; S179–S259 entries live in git log / changelog.json)
 
+### 2026-12-23 Session 335 — Mistral 5 Flash / Nano previews (+2 models, +13 benchmarks, +154 scores)
+- Cause of the timeline gap: models missing from DB (AA slugs mistral-5-0-flash / -nano were unmapped in S333). Blog charts via data-chart-spec JSON; AA-operated boards (FrontierCode, CritPt) keep the AA page value.
+- Follow-ups: blog AA-Briefcase % comparators and GPT-6.1 Sol Pro column not ingested; Low/High effort variants not published yet.
+
 ### 2026-12-23 Session 334 — GPT-Ada card addendum + Vals model pages (+2 models, +44 benchmarks, +443 scores)
 - Preparedness (Tables 2–5, Figs 5–18 labels, external evals: SecureBio, UK AISI, Irregular, Epoch, Vals), safeguards / safety Tables 6–22, alignment Table 24 + Figs 25–37, Vals modelCardView data.
 - Policy: Table 3 GPT-Ada "best across efforts" values kept as notes; prose max-budget values on base id, Persistent on `openai/gpt-ada-persistent`. Earlier-model re-scores on `*_rerun_openai_ada_card` (60 already matched `*_rerun_gpt63_card`). Figure 37 oversight-gaming chart values on new `oversight_gaming_rate_aligned_runs_fig_*` ids (Table 24 values stay on the existing ids).
