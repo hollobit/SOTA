@@ -331,6 +331,9 @@ var FrontierCompare = {
     // the most recently-announced, most-tracked models appear first so they
     // land at the top of the heatmap by default (before sort).
     FRONTIER_MODELS: [
+        // 2026-12-23 S335
+        'mistral/mistral-5-flash-preview',  // 2026-12-17 — open-weight NemoChonk preview (422B/24B, with NVIDIA): AAII v5.0.2 40.4 / v5.1 36.7, AA Cyber Index 65.0 (#1 open), CritPt v2 hard 53.5, Epoch ECI 160.2; $0.21/$0.60
+        'mistral/mistral-5-nano-preview',  // 2026-12-17 — 95B/7B single-GPU preview: AAII v5.0.2 35.6 / v5.1 33.3, AA Cyber Index 64.4, Epoch ECI 157.19; $0.105/$0.30
         // 2026-12-21 S333
         'anthropic/claude-opus-5.6',  // 2026-12-21 — AA II v5.1 64.8 (#1, max), FrontierCode 2.0 57.6 (xhigh), TB 4.1 73.0, TB-Science 79.3, Harvey LAB 2.0 2219, BenchCAD 2.1 91.4, RoboDojo Sim 82.2, CVE Rediscovery 91.2; $4/$20
         'anthropic/claude-sonnet-5.6',  // 2026-12-21 — AA II v5.1 59.1, FrontierCode 2.0 52.1 (xhigh), TB 4.1 67.9, TB-Science 74.9, Harvey LAB 2.0 2109; $2/$10; claude.ai Free default

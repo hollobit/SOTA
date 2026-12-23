@@ -429,6 +429,8 @@ var Agent = (function() {
                 'anthropic_agent_team_miplib_100_agents', 'anthropic_agent_team_lean_fsg_100_agents', 'anthropic_agent_team_oneshot_classifier_100_agents',
                 // 2026-12-23 S334 — GPT-Ada card (Research Execution) + Vals CUA-bench Work
                 'openai_research_execution', 'cua_work_vals',
+                // 2026-12-23 S335 — Mistral 5 launch post internal agentic boards
+                'mistral_internal_hard_agentic_tasks_301', 'mistral_internal_spreadsheet_benchmark',
                 'rsi_index', 'internal_research_debugging', 'kernelgen_1p', 'big_finance_bench', 'management_consulting_tasks_internal',
                 // 2026-07-10 S180 — backfilled arxiv agentic benches (CoffeeBench in coding; these two here)
                 'rng_bench', 'mapf_frozenlake',
@@ -540,6 +542,8 @@ var Agent = (function() {
         'anthropic/claude-opus-5.6', 'anthropic/claude-sonnet-5.6', 'openai/gpt-ada',
         // 2026-12-23 S334 — Muse Glimmer 1.5 30B (open-weight, Vals Index 56.8, HLAB-Vals-1.1 17.5)
         'meta/muse-glimmer-1.5-30b',
+        // 2026-12-23 S335 — Mistral 5 Flash / Nano previews (AutomationBench-AA 71.4 / 70.2, Coding Agent Index v2.1 43.1 / 31.1, internal hard agentic tasks 72.1 / 66.7)
+        'mistral/mistral-5-flash-preview', 'mistral/mistral-5-nano-preview',
         // 2026-10-23 S314 — Kimi K3.1 Pro (GDPval-AA 1846 #3, AutomationBench-AA 73.3, OfficeQA Pro v2 64.4, BrowseComp 92.1)
         'moonshot/kimi-k3.1-pro',
         // 2026-06-09 S65 — Claude Fable 5 + Mythos 5 (Toolathlon 61.7 NEW SOTA, OSWorld 85 NEW SOTA, BrowseComp 88)

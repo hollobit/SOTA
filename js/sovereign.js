@@ -75,6 +75,8 @@ var Sovereign = {
             note: '프랑스 sovereign frontier — Mistral 풀라인업 (Mistral 7B·Mixtral·Nemo·Saba·Codestral·Mathstral·Pixtral·Magistral·Devstral·Ministral·Voxtral) + PleIAs · Lucie · CroissantLLM · HuggingFace SmolLM',
             models: [
                 // Mistral — flagship & frontier
+                'mistral/mistral-5-flash-preview',  // 2026-12-17 S335 — Mistral 5 "NemoChonk" Flash preview, 422B/24B open-weight, co-pretrained with NVIDIA; AAII v5.0.2 40.4, AA Cyber Index 65.0
+                'mistral/mistral-5-nano-preview',  // 2026-12-17 S335 — Mistral 5 Nano preview, 95B/7B, single H100; AAII v5.0.2 35.6, AA Cyber Index 64.4
                 'mistral/mistral-large-4',  // 2026-10-29 S316 — open-weight GA (HF Mistral-Large-4-1T-A52B); Vals Index 56.42, AAII v5 26.0
                 'mistral/mistral-large-4-preview',  // 2026-10-06 S296 — 1T / 52B-active MoE trained on 3,800 Grace Blackwell GPUs in Mistral's EU datacenters; AAII 38.4, Vals Index 48.05, Cybench 93
                 'mistral/mistral-large-3', 'mistral/mistral-medium-3.5', 'mistral/mistral-medium-3.5-eagle', 'mistral/mistral-medium-3.1', 'mistral/mistral-medium-3',
